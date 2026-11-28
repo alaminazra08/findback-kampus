@@ -20,7 +20,7 @@
     {{-- CSS USER --}}
 
     
-<link rel="stylesheet" href="{{ asset('css/user/campus.css') }}?v=4">
+<link rel="stylesheet" href="{{ asset('css/user/campus.css') }}?v=5">
 
     <link rel="stylesheet" href="{{ asset('css/user/navbar-premium.css') }}?v=18">
     @if (request()->routeIs('user.claims.show'))
@@ -77,7 +77,7 @@
     @endif
 
     {{-- Gaya Chat User dimuat sebelum halaman ditampilkan --}}
-    @if (request()->routeIs('user.chat.index'))
+    @if (request()->routeIs('user.chat.index') || (request()->routeIs('user.claims.show') && request()->boolean('chat')))
         <link rel="stylesheet" href="{{ asset('css/chat/chat-ui.css') }}?v=2">
         <link rel="stylesheet" href="{{ asset('css/chat/user-chat-modal.css') }}?v=14">
         <link rel="stylesheet" href="{{ asset('css/chat/findback-chat-compact.css') }}?v=7">
@@ -99,9 +99,13 @@
     <link rel="stylesheet" href="{{ asset('css/user/activity-tabs-polish.css') }}?v=20261127-3">
 @endif
 
-@if (request()->routeIs('user.reports.index'))
-    <link rel="stylesheet" href="{{ asset('css/user/my-reports-premium.css') }}?v=20261127-5">
+@if (request()->routeIs('user.reports.index', 'user.claims.index'))
+    <link rel="stylesheet" href="{{ asset('css/user/my-reports-premium.css') }}?v=20261127-10">
 @endif
+
+    @if (request()->routeIs('user.reports.show', 'user.claims.show'))
+        <link rel="stylesheet" href="{{ asset('css/user/activity-detail-navigation.css') }}?v=1">
+    @endif
 
     @include('partials.findback-brand-theme')
 
@@ -153,6 +157,10 @@
 
     <link rel="stylesheet" href="{{ asset('css/user/mobile-nav-stable.css') }}?v=20261127-center-locked-v7">
 
+@if (request()->routeIs('user.reports.lost.*', 'user.reports.found.*', 'user.items.show'))
+<link rel="stylesheet" href="{{ asset('css/user/catalog-premium.css') }}?v=compact-detail-1">
+@endif
+    <link rel="stylesheet" href="{{ asset('css/user/white-page-background.css') }}?v=1">
 </head>
 
 
@@ -206,9 +214,9 @@ href="{{ route('dashboard') }}"
                 {{-- BERANDA --}}
 
                 <a
-                    class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                    class="{{ (request()->routeIs('dashboard', 'user.items.index') || (request()->routeIs('user.items.show') && !in_array(request()->query('catalog'), ['lost', 'found'], true))) ? 'active' : '' }}"
                     href="{{ route('dashboard') }}"
-                    @if (request()->routeIs('dashboard')) aria-current="page" @endif
+                    @if (request()->routeIs('dashboard', 'user.items.index') || (request()->routeIs('user.items.show') && !in_array(request()->query('catalog'), ['lost', 'found'], true))) aria-current="page" @endif
                 >
                     <svg class="fb-nav-icon" viewBox="0 0 24 24"
                          fill="none" stroke="currentColor"
@@ -224,7 +232,7 @@ href="{{ route('dashboard') }}"
                 
 {{-- LAPOR BARANG --}}
 <details class="cu-dropdown cu-report-dropdown">
-    <summary class="{{ request()->routeIs('user.reports.*create') ? 'active' : '' }}">
+    <summary class="{{ (request()->routeIs('user.reports.lost.*', 'user.reports.found.*') || (request()->routeIs('user.items.show') && in_array(request()->query('catalog'), ['lost', 'found'], true))) ? 'active' : '' }}">
         <svg class="fb-nav-icon" viewBox="0 0 24 24"
              fill="none" stroke="currentColor"
              stroke-width="1.8" stroke-linecap="round"
@@ -234,9 +242,9 @@ href="{{ route('dashboard') }}"
         </svg>
 
         <span>
-            {{ request()->routeIs('user.reports.lost.create')
+            {{ (request()->routeIs('user.reports.lost.*') || (request()->routeIs('user.items.show') && request()->query('catalog') === 'lost'))
                 ? 'Barang Hilang'
-                : (request()->routeIs('user.reports.found.create')
+                : ((request()->routeIs('user.reports.found.*') || (request()->routeIs('user.items.show') && request()->query('catalog') === 'found'))
                     ? 'Barang Ditemukan'
                     : 'Lapor Barang') }}
         </span>
@@ -268,7 +276,7 @@ href="{{ route('dashboard') }}"
 
                 <a
                    
-class="{{ request()->routeIs('user.reports.index', 'user.claims.*') ? 'active' : '' }}"
+class="{{ request()->routeIs('user.reports.index', 'user.reports.show', 'user.claims.*') ? 'active' : '' }}"
   
                     
 href="{{ route('user.reports.index') }}" 
@@ -301,30 +309,7 @@ href="{{ route('user.reports.index') }}"
                     <section class="cu-notice-panel fb-notice-preview" aria-labelledby="cu-notice-heading">
                         <h2 id="cu-notice-heading" class="fb-notice-preview-head">Notifikasi</h2>
                         <ul class="fb-notice-preview-list">
-                            @forelse ($navUser->notifications()->latest()->limit(4)->get() as $notice)
-                                @php
-                                    $noticeData = $notice->data;
-                                    $noticeTitle = \App\Support\WorkflowStatus::notificationText($noticeData['title'] ?? 'Pemberitahuan');
-                                @endphp
-                                <li data-notice-id="{{ $notice->id }}" class="fb-notice-preview-row {{ $notice->read_at === null ? 'is-unread' : '' }}">
-                                    <a class="fb-notice-preview-row-link" href="{{ route('user.notifications.open', $notice->id) }}" aria-label="Buka notifikasi: {{ $noticeTitle }}">
-                                        <div class="fb-notice-preview-copy">
-                                            <strong>{{ $noticeTitle }}</strong>
-                                            @if (!empty($notice->data['message']))
-                                                <p>{{ \App\Support\WorkflowStatus::notificationText($notice->data['message']) }}</p>
-                                            @endif
-                                            <div class="cu-notice-meta">
-                                                <time datetime="{{ $notice->created_at->toIso8601String() }}">{{ $notice->created_at->locale('id')->diffForHumans() }}</time>
-                                                @if ($notice->read_at === null)
-                                                    <span class="cu-notice-unread">Belum dibaca</span>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                            @empty
-                                <li>Belum ada notifikasi.</li>
-                            @endforelse
+                            @include('user.components.notification-preview-list')
                         </ul>
                         <a class="cu-notice-all fb-notice-preview-all" href="{{ route('user.notifications.index') }}">Lihat semua notifikasi <span aria-hidden="true">→</span></a>
                     </section>
@@ -465,5 +450,46 @@ href="{{ route('user.reports.index') }}"
 {{-- Navigasi standar digunakan pada semua halaman agar status navbar
      desktop dan mobile selalu dirender konsisten oleh server. --}}
 
+<script>
+(() => {
+    const panel = document.querySelector('.cu-notice-preview');
+    if (!panel) return;
+    const bell = panel.querySelector('.cu-bell');
+    const list = panel.querySelector('.fb-notice-preview-list');
+    let busy = false;
+    const seenApprovals = new Set();
+    async function refresh() {
+        if (busy || document.hidden) return;
+        busy = true;
+        try {
+            const response = await fetch(@json(route('user.notifications.feed')), {headers: {'Accept': 'application/json'}, cache: 'no-store'});
+            if (!response.ok) return;
+            const data = await response.json();
+            for (const approval of (data.approvals || []).slice(0, 1)) {
+                const key = 'fb:approval:{{ auth()->id() }}:' + approval.id;
+                try { if (localStorage.getItem(key)) continue; localStorage.setItem(key, '1'); } catch (_) { if (seenApprovals.has(key)) continue; }
+                seenApprovals.add(key);
+                const toast = document.createElement('div');
+                toast.className = 'cu-alert success'; toast.setAttribute('role', 'status');
+                const link = document.createElement('a'); link.href = approval.url; link.textContent = 'Klaim telah disetujui · Lihat detail';
+                toast.append(link); document.querySelector('.cu-toast-stack')?.append(toast);
+                setTimeout(() => toast.remove(), 5000);
+            }
+            let badge = bell.querySelector('b');
+            if (data.count) {
+                if (!badge) { badge = document.createElement('b'); badge.setAttribute('aria-hidden', 'true'); bell.append(badge); }
+                badge.textContent = Math.min(data.count, 99);
+            } else if (badge) badge.remove();
+            bell.setAttribute('aria-label', `Notifikasi, ${data.count} belum dibaca`);
+            if (!list.contains(document.activeElement)) list.innerHTML = data.html;
+        } catch (_) { /* Keep the existing preview if the connection is interrupted. */ }
+        finally { busy = false; }
+    }
+    refresh();
+    setInterval(refresh, 5000);
+    panel.addEventListener('toggle', () => { if (panel.open) refresh(); });
+    document.addEventListener('visibilitychange', refresh);
+})();
+</script>
 </body>
 </html>

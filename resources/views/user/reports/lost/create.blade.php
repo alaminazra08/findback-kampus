@@ -19,6 +19,7 @@
     <script src="{{ asset('js/shared/view-interactions.js') }}"></script>
 <!-- FINDBACK_TYPOGRAPHY_V1 -->
 <link rel="stylesheet" href="{{ asset('css/shared/typography.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/user/white-page-background.css') }}?v=1">
 </head>
 
 <body class="fb-user-body fp-body fp-existing">

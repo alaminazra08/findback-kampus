@@ -103,7 +103,7 @@
                     'verified' => 'Terverifikasi',
                     'rejected' => 'Ditolak',
                     'claimed' => 'Diklaim',
-                    'returned' => 'Dikembalikan',
+                    'returned' => 'Selesai / Dikembalikan',
                 ];
             @endphp
             {{ $statusLabels[request('status')] ?? 'Semua status' }}
@@ -137,8 +137,8 @@
             <tr>
                 <th>No.</th>
                 <th>Barang</th>
-                <th>Jenis</th>
                 <th>Tanggal</th>
+                <th>Jenis</th>
                 <th>Status</th>
                 <th>Aksi</th>
             </tr>
@@ -174,22 +174,22 @@
         <div class="fb-report-item-info">
             <strong>{{ $report->title }}</strong>
             <small class="fb-report-location">
-                <span class="fb-report-location-pin" aria-hidden="true">⌖</span>
+                <span class="fb-report-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                 <span>{{ $report->location ?: 'Lokasi tidak tersedia' }}</span>
             </small>
         </div>
     </div>
 </td>
 
-                    <td data-label="Jenis">
-                        <span class="fb-report-type {{ $report->type === 'lost' ? 'lost' : 'found' }}">
-                            {{ $report->type === 'lost' ? 'Hilang' : 'Ditemukan' }}
-                        </span>
-                    </td>
                     <td data-label="Tanggal" class="fb-report-date-cell">
                         <span class="fb-report-date">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2"/></svg>
                             {{ $report->event_date?->locale('id')->translatedFormat('j M Y') }}
+                        </span>
+                    </td>
+                    <td data-label="Jenis">
+                        <span class="fb-report-type {{ $report->type === 'lost' ? 'lost' : 'found' }}">
+                            {{ $report->type === 'lost' ? 'Hilang' : 'Ditemukan' }}
                         </span>
                     </td>
                     <td data-label="Status">
@@ -198,7 +198,7 @@
                         @elseif ($report->status === 'pending' && $report->awaiting_revision)
                             <span class="cu-badge amber">Menunggu perbaikan Anda</span>
                         @else
-                            @include('user.components.status', ['status' => $report->status])
+                            @include('user.components.status', ['status' => $report->status, 'reportType' => $report->type])
                         @endif
                     </td>
                     <td data-label="Aksi" class="fb-activity-action-cell">
@@ -237,7 +237,7 @@
                 <div class="fb-activity-mobile-title">
                     <strong>{{ $report->title }}</strong>
                     <small class="fb-report-location">
-                        <span class="fb-report-location-pin" aria-hidden="true">⌖</span>
+                        <span class="fb-report-location-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                         <span>{{ $report->location ?: 'Lokasi tidak tersedia' }}</span>
                     </small>
                     <small class="fb-activity-mobile-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{{ $report->event_date?->locale('id')->translatedFormat('j M Y') }}</small>
@@ -253,7 +253,7 @@
                 @elseif ($report->status === 'pending' && $report->awaiting_revision)
                     <span class="cu-badge amber">Menunggu perbaikan Anda</span>
                 @else
-                    @include('user.components.status', ['status' => $report->status])
+                    @include('user.components.status', ['status' => $report->status, 'reportType' => $report->type])
                 @endif
             </div>
         </article>

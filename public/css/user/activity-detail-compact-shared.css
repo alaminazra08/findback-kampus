@@ -1,0 +1,23 @@
+/* Shared detail layout: identical navigation and content edges. */
+.cu-main:has(> .fb-claim-user-detail), .cu-main:has(> .fb-report-compact) {padding-top:12px!important;}
+.fb-claim-user-detail, .fb-detail-page.fb-report-compact {width:100%;max-width:1200px;margin-inline:auto;padding-inline:0!important;box-sizing:border-box;}
+.fb-claim-user-detail > .fb-activity-back-top, .fb-detail-page.fb-report-compact > .fb-activity-back-top {display:flex;justify-content:flex-start;margin:0 0 8px!important;padding:0;}
+.fb-claim-user-detail > .fb-activity-back-top > a.fb-activity-back, .fb-detail-page.fb-report-compact > .fb-activity-back-top > a.fb-activity-back {display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:auto!important;min-height:44px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#800d30!important;font-size:13px!important;font-weight:600!important;line-height:1.4;text-decoration:none;transform:none!important;}
+.fb-activity-back-top > a.fb-activity-back svg {width:18px!important;height:18px!important;flex:none;}
+.fb-activity-back-top > a.fb-activity-back:hover span {text-decoration:underline;}
+.fb-claim-user-detail .fb-claim-summary, .fb-report-compact .fb-detail-heading {margin:0 0 12px!important;}
+.fb-claim-user-detail .fb-claim-user-detail-grid {margin-top:0;}
+.fb-claim-user-detail {--fb-claim-thumb:80px;}
+.fb-claim-user-detail .fb-claim-left .fb-claim-item,.fb-claim-user-detail .fb-claim-proof-row {align-items:center;}
+.fb-claim-user-detail .fb-claim-photo-trigger {height:var(--fb-claim-thumb);}
+.fb-claim-user-detail .fb-claim-photo-label {position:absolute;right:3px;bottom:3px;width:26px;height:26px;min-height:0;padding:0;background:#800d30;color:#fff;border-radius:6px;border:1px solid #fff;}
+.fb-claim-user-detail .fb-claim-photo-label svg {width:15px;height:15px;}
+.fb-claim-user-detail .fb-claim-photo-trigger:hover .fb-claim-photo-label {background:#a51c48;}
+.fb-claim-user-detail .fb-claim-left {gap:10px;}
+.fb-claim-user-detail .fb-claim-subsection {padding-top:10px;}
+@media(max-width:760px){
+ .fb-claim-user-detail {--fb-claim-thumb:72px;}
+ .fb-claim-user-detail .fb-claim-section,.fb-claim-user-detail .fb-report-timeline {padding:14px;}
+ .fb-claim-user-detail .fb-claim-user-detail-grid {gap:12px!important;}
+ .fb-claim-user-detail > .fb-activity-back-top,.fb-detail-page.fb-report-compact > .fb-activity-back-top {margin-bottom:6px!important;}
+}

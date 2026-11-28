@@ -3,19 +3,19 @@
 <style>
     /* Barang hilang = marun */
     .cu-form-wrap {
-        --main: #8b0a33;
-        --dark: #6d0726;
-        --soft: #fbe6ec;
-        --line: #dcb4c1;
+        --main: #990d3d;
+        --dark: #851333;
+        --soft: #fff1f3;
+        --line: #f0ced8;
         --glow: rgba(139, 10, 51, 0.16);
         --title: #3b0a1a;
     }
     /* Barang ditemukan = HIJAU terang */
     .cu-form-wrap.found {
-        --main: #16a34a;
-        --dark: #15803d;
-        --soft: #d5f5e0;
-        --line: #a6d8b6;
+        --main: #21734c;
+        --dark: #174c35;
+        --soft: #edf7f1;
+        --line: #cde6d6;
         --glow: rgba(22, 163, 74, 0.18);
         --title: #14401f;
     }
@@ -154,39 +154,84 @@
         background-color: transparent !important;
         background-image: none !important;
         box-shadow: none !important;
-        color: #15803d !important;
+        color: #174c35 !important;
     }
     .cu-form-wrap.found .cu-steps li.active span {
-        background: #16a34a !important;
+        background: #21734c !important;
         color: #fff !important;
     }
     /* Nomor langkah yang belum aktif */
     .cu-form-wrap.found .cu-steps li:not(.active) span {
-        background: #e4f5e9 !important;
-        color: #16a34a !important;
+        background: #e2f2e7 !important;
+        color: #21734c !important;
     }
 
     /* Kotak "Informasi Barang" */
     .cu-form-wrap.found .cu-sechead {
-        background: #d5f5e0 !important;
-        background-color: #d5f5e0 !important;
+        background: #edf7f1 !important;
+        background-color: #edf7f1 !important;
         background-image: none !important;
-        border-left: 5px solid #16a34a !important;
+        border-left: 5px solid #21734c !important;
     }
     .cu-form-wrap.found .cu-sechead .cu-chip {
         background: #ffffff !important;
-        color: #16a34a !important;
+        color: #21734c !important;
     }
     .cu-form-wrap.found .cu-sechead h2 {
-        color: #15803d !important;
+        color: #174c35 !important;
     }
     .cu-form-wrap.found .cu-sechead p,
     .cu-form-wrap.found .cu-sechead .cu-muted {
         color: #3f5f4a !important;
     }
+
+    /* Compact layout shared by both report types; no wizard behavior changes. */
+    .cu-form-wrap { --main:#781330; --dark:#5c1025; --soft:#fbf3f5; --line:#ead5dc; --title:#781330; max-width:840px; min-width:0; }
+    .cu-form-wrap.found { --main:#245345; --dark:#183d32; --soft:#f0f6f3; --line:#d5e4dc; --title:#245345; }
+    .cu-form-wrap .fbc-back { display:inline-flex; width:auto; max-width:100%; min-height:44px; padding:8px 12px; margin:0 0 16px; font-size:13px; color:var(--main)!important; border-color:var(--line)!important; }
+    .cu-form-wrap .cu-title { margin:0 0 18px!important; gap:12px; align-items:center; }
+    .cu-form-wrap .cu-title h1 { font-size:clamp(21px, 3vw, 28px)!important; margin:0 0 4px!important; line-height:1.25; }
+    .cu-form-wrap .cu-title p { font-size:13px!important; line-height:1.5; margin:0!important; }
+    .cu-form-wrap .cu-title .cu-round { width:46px; height:46px; flex:0 0 46px; }
+    .cu-form-wrap form.cu-report-form { padding:22px!important; border-radius:18px!important; box-shadow:0 4px 18px #00000008!important; }
+    .cu-form-wrap .cu-steps { margin:0 0 16px!important; padding:0 0 14px!important; gap:8px; }
+    .cu-form-wrap .cu-steps li { justify-content:center; min-width:0; font-size:12px; }
+    .cu-form-wrap .cu-steps li span { flex:none; width:26px; height:26px; }
+    .cu-form-wrap.found .cu-steps li.active span { background:var(--main)!important; }
+    .cu-form-wrap.found .cu-steps li:not(.active) span { background:var(--soft)!important; color:var(--main)!important; }
+    .cu-form-wrap .cu-sechead, .cu-form-wrap.found .cu-sechead { padding:10px 12px; gap:10px; margin-bottom:16px; background:var(--soft)!important; border-left:3px solid var(--main)!important; }
+    .cu-form-wrap .cu-sechead .cu-chip { width:36px; height:36px; flex:0 0 36px; color:var(--main)!important; }
+    .cu-form-wrap .cu-sechead h2 { font-size:17px!important; color:var(--main)!important; }
+    .cu-form-wrap .cu-sechead p { font-size:12px!important; line-height:1.5; }
+    .cu-form-wrap .cu-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0; }
+    .cu-form-wrap .cu-fields label { min-width:0; font-size:13px!important; line-height:1.4; }
+    .cu-form-wrap .cu-ic { margin-top:6px; }
+    .cu-form-wrap .cu-fields input, .cu-form-wrap .cu-fields textarea { box-sizing:border-box; min-width:0; max-width:100%; min-height:46px!important; padding:10px 12px 10px 38px!important; font-size:14px!important; border-radius:10px!important; }
+    .cu-form-wrap .cu-fields textarea { min-height:88px!important; resize:vertical; }
+    .cu-form-wrap .cu-ic > .cu-svg { left:12px; top:13px; width:18px; height:18px; }
+    .cu-form-wrap .cu-actions { margin-top:16px; padding-top:14px; gap:8px; }
+    .cu-form-wrap .cu-actions .cu-btn { min-height:44px; padding:9px 16px; border-radius:10px!important; }
+    .cu-form-wrap .cu-upload { padding:18px; margin:12px 0; gap:8px; }
+    .cu-form-wrap .cu-upload > .cu-icon { color:var(--main); }
+    .cu-form-wrap .cu-upload input::file-selector-button { background:var(--main); }
+    .cu-form-wrap .cu-preview:not([hidden]) { display:block; max-height:200px; }
+    .cu-form-wrap .cu-review div { grid-template-columns:minmax(100px, 30%) minmax(0,1fr); gap:8px; padding:8px 0; }
+    .cu-form-wrap .cu-note:not([role="alert"]) { background:var(--soft); border-color:var(--line); color:var(--dark); padding:12px; margin:14px 0; }
+    .cu-form-wrap .cu-check input { accent-color:var(--main); }
+    @media(max-width:640px) {
+        .cu-form-wrap { padding-bottom:16px; }
+        .cu-form-wrap form.cu-report-form { padding:14px!important; }
+        .cu-form-wrap .cu-fields { grid-template-columns:minmax(0,1fr); gap:12px; }
+        .cu-form-wrap .cu-fields input, .cu-form-wrap .cu-fields textarea { font-size:16px!important; }
+        .cu-form-wrap .cu-steps li { flex-direction:column; gap:5px; font-size:11px; text-align:center; }
+        .cu-form-wrap .cu-actions { justify-content:stretch; flex-wrap:wrap; }
+        .cu-form-wrap .cu-actions > :not([hidden]) { flex:1 1 auto; }
+        .cu-form-wrap .cu-review div { grid-template-columns:minmax(0,1fr); gap:3px; }
+    }
 </style>
 
-<div class="cu-form-wrap {{ $kind === 'found' ? 'found' : '' }}">
+<div class="cu-form-wrap fb-category-{{ $kind }} {{ $kind === 'found' ? 'found' : '' }}">
+    <a class="fbc-back fbc-outline" href="{{ route('user.reports.' . $kind . '.create') }}">← Kembali ke Barang {{ $kind === 'found' ? 'Ditemukan' : 'Hilang' }}</a>
     <header class="cu-title cu-title-icon"><span
             class="cu-round {{ $kind === 'found' ? 'green' : 'red' }}">@include('user.components.icon', ['icon' => $kind === 'found' ? 'box' : 'search'])</span>
         <div>
@@ -222,10 +267,10 @@
                 </div>
             </div>
             <div class="cu-fields">
-                <label>Nama barang <span class="req">*</span>
+                <label class="full">Nama barang <span class="req">*</span>
                     <span class="cu-ic"><svg class="cu-svg" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
                     <input name="title" required maxlength="255" value="{{ old('title') }}"
-                        placeholder="Contoh: Dompet kulit cokelat merek Eiger"></span>
+                        placeholder="Contoh: Dompet kulit Eiger"></span>
                 </label>
                 <label class="full">Deskripsi barang <span class="req">*</span>
                     <span class="cu-ic"><svg class="cu-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
@@ -235,7 +280,7 @@
                 <label>Lokasi {{ $kind === 'found' ? 'ditemukan' : 'terakhir' }} <span class="req">*</span>
                     <span class="cu-ic"><svg class="cu-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     <input name="location" required maxlength="255" value="{{ old('location') }}"
-                        placeholder="Contoh: Lab Komputer lantai 2, dekat tangga"></span>
+                        placeholder="Contoh: Lab Komputer lantai 2"></span>
                 </label>
                 <label>Tanggal {{ $kind === 'found' ? 'ditemukan' : 'hilang' }} <span class="req">*</span>
                     <span class="cu-ic"><svg class="cu-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>

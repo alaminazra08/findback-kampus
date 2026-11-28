@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const overlay = $("fb-chat-overlay");
     if (!overlay) return;
+    document.body.append(overlay);
 
     const stream = $("fb-modal-stream");
     const form = $("fb-chat-form");
@@ -42,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
    POSISI SCROLL BERDASARKAN PESAN
    ========================================== */
 
-const claimId = new URLSearchParams(location.search)
+const claimId = overlay.dataset.claimId || new URLSearchParams(location.search)
     .get("claim_id") || "default";
 
 const chatScrollKey = `findback:chat:position:${claimId}`;

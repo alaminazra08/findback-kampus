@@ -107,13 +107,15 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     // 02. CARI BARANG
     // --------------------------------------------------------
 
-    Route::get('/cari-barang', [UserItemController::class, 'index'])->name('user.items.index');
+    Route::get('/barang', [UserItemController::class, 'index'])->name('user.items.index');
+    Route::get('/cari-barang', fn (\Illuminate\Http\Request $request) => redirect()->route('user.items.index', $request->only(['search', 'type', 'location', 'date', 'sort', 'page'])));
 
     // --------------------------------------------------------
     // 03. DETAIL BARANG
     // --------------------------------------------------------
 
-    Route::get('/cari-barang/{item}', [UserItemController::class, 'show'])
+    Route::get('/cari-barang/{item}', fn (\Illuminate\Http\Request $request, $item) => redirect()->route('user.items.show', ['item' => $item] + $request->only(['from', 'catalog', 'search', 'type', 'location', 'date', 'sort', 'page'])))->whereNumber('item');
+    Route::get('/barang/{item}', [UserItemController::class, 'show'])
         ->whereNumber('item')
         ->name('user.items.show');
 
@@ -518,6 +520,7 @@ Route::middleware(['auth', 'role:user'])->group(function () {
         \App\Http\Controllers\User\CampusController::class,
         'notifications',
     ])->name('user.notifications.index');
+    Route::get('/notifikasi/feed', [\App\Http\Controllers\User\CampusController::class, 'notificationFeed'])->name('user.notifications.feed');
     Route::get('/notifikasi/{id}/buka', [
         \App\Http\Controllers\User\CampusController::class,
         'openNotification',

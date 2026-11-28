@@ -23,6 +23,8 @@
 <!-- FINDBACK_TYPOGRAPHY_V1 -->
 <link rel="stylesheet" href="{{ asset('css/shared/typography.css') }}">
     @include('partials.findback-brand-theme')
+    <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth-consistency.css') }}?v=20261128-3">
 </head>
 
 <body class="fb-responsive fb-auth-page fb-register-page">
@@ -122,28 +124,7 @@
 
                 {{-- Identitas alternatif lama disembunyikan karena mobile sudah memiliki brand pada hero --}}
 
-                <div class="fb-auth-mobile-brand" aria-label="FindBack Kampus">
-
-                    <span class="fb-auth-mobile-brand__icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                            stroke-linecap="round" stroke-linejoin="round">
-
-                            <circle cx="10.5" cy="10.5" r="6.5" />
-
-                            <path d="m15.5 15.5 5 5" />
-
-                            <path d="M8.5 8.5a2.5 2.5 0 0 1 4.4 1.7c0 1.5-2.4 1.8-2.4 3" />
-
-                            <path d="M10.5 15.7h.01" />
-
-                        </svg>
-
-                    </span>
-
-                    <span><strong>{{ $fbBrand['site_name'] }}</strong><small>LOST &amp; FOUND KAMPUS</small></span>
-
-                </div>
+                <div class="fb-login-mobile-brand" aria-label="FindBack Kampus"><img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="" width="30" height="30"><span>FINDBACK KAMPUS</span></div>
 
                 <header class="fb-auth-heading">
 
@@ -181,7 +162,7 @@
 
                             <input id="name" name="name" type="text" value="{{ old('name') }}"
                                 autocomplete="name" placeholder="Masukkan nama lengkap" maxlength="255" required
-                                autofocus aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
+                                aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
                                 @error('name') aria-describedby="name-error" @enderror>
 
                         </div>
@@ -354,7 +335,6 @@
 
     <script src="{{ asset('js/pages/auth/register.js') }}"></script>
 
-    <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
     <script src="{{ asset('js/shared/responsive-viewport.js') }}?v=20261111" defer></script>
 </body>
 

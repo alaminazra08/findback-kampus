@@ -61,13 +61,21 @@ class ClaimChatService
                     403,
                     'Chat hanya tersedia untuk klaim disetujui yang belum selesai.',
                 );
-                return ChatMessage::create([
+                $message = ChatMessage::create([
                     'user_id' => $locked->user_id,
                     'claim_id' => $locked->id,
                     'sender_id' => $sender->id,
                     'message' => $data['message'] ?? null,
                     'attachment_path' => $path,
                 ]);
+                if ($sender->role === 'admin') {
+                    User::findOrFail($locked->user_id)->notify(new \App\Notifications\AdminMessageNotification(
+                        'Pesan baru dari admin',
+                        'Admin mengirim pesan terkait klaim K'.$locked->id.'. Buka percakapan untuk melihat pesan.',
+                        'chat', $message->id, ['claim_id' => $locked->id, 'chat_message_id' => $message->id]
+                    ));
+                }
+                return $message;
             }, 3);
         } catch (\Throwable $exception) {
             if ($path) {

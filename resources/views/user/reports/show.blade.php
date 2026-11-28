@@ -4,69 +4,65 @@
 @section('title', 'Detail Laporan Saya')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/report-cycle.css') }}?v=12">
+<link rel="stylesheet" href="{{ asset('css/report-cycle.css') }}?v=13">
 <script src="{{ asset('js/report-history-live.js') }}?v=1" defer></script>
 <link rel="stylesheet" href="{{ asset('css/report-history-timeline.css') }}?v=1">
 
-<div class="fb-detail-page">
+<link rel="stylesheet" href="{{ asset('css/user/report-detail-compact.css') }}?v=20261128-1">
+<link rel="stylesheet" href="{{ asset('css/user/activity-detail-compact-shared.css') }}?v=20261128-1">
+<div class="fb-detail-page fb-report-compact">
 
-    {{-- Breadcrumb --}}
-    <nav class="fb-detail-breadcrumb" aria-label="Breadcrumb">
-        <a href="{{ route('user.reports.index') }}">Aktivitas Saya</a>
-        <span>›</span>
-        <a href="{{ route('user.reports.index') }}">Riwayat Laporan</a>
-        <span>›</span>
-        <strong>Laporan {{ \App\Support\WorkflowStatus::code((int) $report->id) }}</strong>
-    </nav>
+    @include('user.components.activity-back', ['backRoute' => 'user.reports.index', 'backLabel' => 'Kembali ke Riwayat Laporan'])
 
-    {{-- Header halaman --}}
-    <div class="fb-detail-heading">
-        <div class="fb-detail-heading-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="3" width="14" height="18" rx="2"/>
-                <path d="M9 8h6M9 12h6M9 16h4"/>
-            </svg>
-        </div>
-
+    <header class="fb-detail-heading">
         <div>
-            <h1>Detail Laporan</h1>
-            <p>Informasi lengkap laporan barang yang kamu buat.</p>
-        </div>
-    </div>
-
-    {{-- Informasi laporan dan riwayat --}}
-    <div class="fb-detail-grid">
-
-        {{-- Kartu informasi barang --}}
-        <section class="fb-detail-card fb-detail-information">
-
-            <div class="fb-detail-card-top">
-                <span class="fb-detail-number">
-                    Laporan {{ \App\Support\WorkflowStatus::code((int) $report->id) }}
-                </span>
-
+            <div class="fb-report-title-row">
+                <h1>Detail Laporan</h1>
                 @if ($report->status === 'pending' && $report->revisions->whereNull('closed_at')->isNotEmpty())
                     <span class="fb-detail-status amber">
                         Menunggu perbaikan Anda
                     </span>
                 @else
                     @include('user.components.status', [
-                        'status' => $report->status
+                        'status' => $report->status, 'reportType' => $report->type
                     ])
                 @endif
             </div>
+            <p>Laporan {{ \App\Support\WorkflowStatus::code((int) $report->id) }} · {{ $report->created_at?->copy()->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y') }}</p>
+        </div>
+    </header>
 
+    @php
+        $openRevision = $report->status === 'pending'
+            ? $report->revisions->firstWhere('closed_at', null)
+            : null;
+
+        $canFixRejected = $report->status === 'rejected' && (!$report->revision_expires_at || now()->lessThanOrEqualTo($report->revision_expires_at));
+    @endphp
+
+    {{-- Informasi laporan dan riwayat --}}
+    <div class="fb-detail-grid">
+
+        {{-- Kartu informasi barang --}}
+        <div class="fb-report-left">
+        <section class="fb-detail-card fb-detail-information">
+
+            <h2 class="fb-report-section-title">Informasi Laporan</h2>
+
+            @if ($report->status === 'returned')
+                <p role="status" style="color:#176342;overflow-wrap:anywhere;margin:12px 0;">
+                    {{ $report->type === 'lost' ? 'Barang berhasil dikembalikan. Laporan selesai dan tetap tersimpan dalam riwayat Anda.' : 'Barang telah diserahterimakan kepada pemilik. Laporan tetap tersimpan dalam riwayat Anda.' }}
+                </p>
+            @endif
             <div class="fb-detail-item">
 
                 {{-- Foto barang --}}
                 <div class="fb-detail-photo">
                     @if ($report->photo_path)
-                        <img
-                            src="{{ asset('storage/' . $report->photo_path) }}"
-                            alt="{{ $report->title }}"
-                        >
+                        <a class="fb-report-photo-trigger" href="{{ asset('storage/' . $report->photo_path) }}" data-claim-preview="Foto Barang" aria-haspopup="dialog" aria-label="Perbesar foto barang" title="Perbesar foto barang">
+                            <img src="{{ asset('storage/' . $report->photo_path) }}" alt="{{ $report->title }}">
+                            <span class="fb-report-photo-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span>
+                        </a>
                     @else
                         <div class="fb-detail-placeholder">
                             <span>Foto belum tersedia</span>
@@ -172,37 +168,13 @@
 
         </section>
 
-        {{-- Riwayat verifikasi --}}
-        <div class="fb-detail-history">
-            @include('shared.report-history', [
-                'historyTitle' => 'Lacak Laporan',
-                'historyDescription' => 'Riwayat aktivitas laporan Anda.',
-            ])
-        </div>
-
-    </div>
-
-    {{-- Tombol kembali --}}
-    <a class="fb-detail-back" href="{{ route('user.reports.index') }}">
-        <span>←</span>
-        Kembali ke Riwayat Laporan
-    </a>
-
-    {{-- Form perbaikan laporan --}}
-    @php
-        $openRevision = $report->status === 'pending'
-            ? $report->revisions->firstWhere('closed_at', null)
-            : null;
-
-        $canFixRejected = $report->status === 'rejected' && (!$report->revision_expires_at || now()->lessThanOrEqualTo($report->revision_expires_at));
-    @endphp
-
     @if ($openRevision || $canFixRejected)
 
         <section class="fb-cycle-form fb-detail-revision">
 
             <h2>Perbaiki dan Kirim Ulang Laporan</h2>
 
+            @if (!$canFixRejected)
             <p class="fb-cycle-notice">
                 {{ $canFixRejected ? $report->rejection_reason : $openRevision->note }}
 
@@ -221,6 +193,7 @@
                     WIB
                 </small>
             </p>
+            @endif
 
             <p>
                 Jenis laporan dan pemilik tidak dapat diubah.
@@ -267,7 +240,7 @@
                         >
                     </label>
 
-                    <label>
+                    <label class="wide">
                         Tanggal kejadian
                         <input
                             type="date"
@@ -335,5 +308,15 @@
 
     @endif
 
+        </div>
+        <div class="fb-detail-history">
+            @include('shared.report-history', [
+                'historyTitle' => 'Lacak Laporan',
+                'historyDescription' => 'Riwayat aktivitas laporan Anda.',
+            ])
+        </div>
+    </div>
+
+    @include('user.components.activity-photo-preview')
 </div>
 @endsection

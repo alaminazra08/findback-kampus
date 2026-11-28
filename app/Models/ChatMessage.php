@@ -65,6 +65,10 @@ class ChatMessage extends Model
             $incoming->where('sender_id', $incomingSender);
         }
         $incoming->update(['read_at' => now()]);
+        if ($incomingSender === null) {
+            $seenIds = (clone $scope)->whereIn('id', $data['seen'])->where('sender_id', '!=', $request->user()->id)->whereNotNull('read_at')->pluck('id');
+            $request->user()->unreadNotifications()->where('data->category', 'chat')->whereIn('data->chat_message_id', $seenIds)->update(['read_at' => now()]);
+        }
 
         $receipts = $scope->where('sender_id', $request->user()->id)
             ->whereIn('id', $data['outgoing'])->whereNotNull('read_at')->get(['id', 'read_at'])

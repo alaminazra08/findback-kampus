@@ -1063,3 +1063,125 @@ body.fb-activity-page .fb-report-list-premium .fb-report-item-info .fb-report-lo
         height: 58px !important;
     }
 }
+
+/* Mobile: extend the existing accessible detail link over the entire card. */
+@media (max-width: 760px) {
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-card {
+        position: relative !important;
+        isolation: isolate;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-card-main,
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-chevron {
+        position: static !important;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-chevron {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-chevron::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        border-radius: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-chevron:active::after {
+        background: rgba(148, 16, 63, .045);
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-activity-mobile-chevron:focus-visible::after {
+        outline: 2px solid #94103f;
+        outline-offset: -3px;
+    }
+}
+
+
+/* Keep the summary and list visually separated on both activity pages. */
+body.fb-activity-page .fb-activity-summary {
+    margin-bottom: 36px !important;
+}
+body.fb-activity-page .fb-activity-summary + .fb-report-list-premium {
+    margin-top: 0 !important;
+}
+/* Summary cards are informational: keep their outer geometry stable. */
+body.fb-activity-page .fb-activity-summary > .fb-activity-stat:hover,
+body.fb-activity-page .fb-activity-summary > .fb-activity-stat:active {
+    transform: none;
+    box-shadow: 0 7px 18px rgba(62, 25, 38, .065);
+}
+@media (max-width: 760px) {
+    body.fb-activity-page .fb-activity-summary {
+        margin-bottom: 28px !important;
+    }
+}
+
+/* Keep desktop zebra stripes stable, including when the pointer crosses a row. */
+@media (min-width: 761px) {
+    body.fb-activity-page .fb-report-list-premium .fb-report-table thead th {
+        background: #f6e7ed;
+        color: #8d1039;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-report-table tbody tr,
+    body.fb-activity-page .fb-report-list-premium .fb-report-table tbody tr:hover {
+        background: transparent;
+        box-shadow: none;
+        transform: none;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-report-table tbody tr:nth-child(odd) td,
+    body.fb-activity-page .fb-report-list-premium .fb-report-table tbody tr:nth-child(odd):hover td {
+        background: #ffffff;
+        border-bottom-color: #efe3e8;
+    }
+    body.fb-activity-page .fb-report-list-premium .fb-report-table tbody tr:nth-child(even) td,
+    body.fb-activity-page .fb-report-list-premium .fb-report-table tbody tr:nth-child(even):hover td {
+        background: #fcf8fa;
+        border-bottom-color: #efe3e8;
+    }
+}
+
+/* Shared activity list: quiet numbering and readable location labels. */
+body.fb-activity-page .fb-report-list-premium .fb-report-number {
+    width: auto;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border: 1px solid #eedce3;
+    border-radius: 10px;
+    background: #f8edf1;
+    color: #960d3d;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: none;
+    cursor: default;
+}
+body.fb-activity-page .fb-report-list-premium .fb-report-location {
+    gap: 6px !important;
+    color: #796670 !important;
+    line-height: 1.5 !important;
+}
+body.fb-activity-page .fb-report-list-premium .fb-report-location-pin {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    min-width: 16px !important;
+    max-width: 16px !important;
+    height: 16px !important;
+    color: #960d3d !important;
+}
+body.fb-activity-page .fb-report-list-premium .fb-report-location-pin svg {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+    flex: none !important;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+body.fb-activity-page .fb-report-list-premium .fb-report-location span:last-child {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    overflow: hidden !important;
+}

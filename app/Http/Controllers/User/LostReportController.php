@@ -7,18 +7,26 @@ use App\Http\Requests\StoreReportRequest;
 use App\Models\LostFoundItem;
 use App\Services\ReportSubmissionService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class LostReportController extends Controller
 {
-    public function create(): View
+    public function create(Request $request): View
     {
-        $items = LostFoundItem::where('status', 'verified')
-            ->where('type', 'lost')
-            ->latest()
-            ->paginate(12);
+        $search = is_string($request->query('search')) ? mb_substr(trim($request->query('search')), 0, 100) : '';
+        $sort = $request->query('sort') === 'oldest' ? 'oldest' : 'newest';
+        $items = LostFoundItem::where('status', 'verified')->where('type', 'lost')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('title', 'like', "%{$search}%")
+                        ->orWhere('location', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('event_date', $sort === 'oldest' ? 'asc' : 'desc')
+            ->orderBy('id', 'desc')->paginate(12)->appends(compact('search', 'sort'));
 
-        return view('user.reports.gallery', ['items' => $items, 'kind' => 'lost']);
+        return view('user.reports.gallery', ['items' => $items, 'kind' => 'lost', 'search' => $search, 'sort' => $sort]);
     }
     public function form(): View
     {

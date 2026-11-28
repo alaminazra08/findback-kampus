@@ -24,11 +24,28 @@ class ChatController extends Controller
 
     public function index(Request $request)
     {
+        if (!$request->boolean('legacy')) {
+            if (!$request->filled('claim_id')) {
+                return redirect()->route('user.claims.index');
+            }
+            $claim = \App\Models\ItemClaim::whereKey($request->integer('claim_id'))
+                ->where('user_id', $request->user()->id)->firstOrFail();
+            return redirect()->route('user.claims.show', ['claim' => $claim->id, 'chat' => 1, 'page' => $request->integer('page', 1)]);
+        }
         $activeClaims = $this->activeClaims();
         $claimOptions = \App\Models\ItemClaim::with('item')
             ->where('user_id', auth()->id())
             ->latest('id')
             ->get();
+        // Ringkasan hanya untuk percakapan milik pengguna yang sedang login.
+        $visibleMessages = ChatMessage::where('user_id', auth()->id())
+            ->where('hidden_for_user', false)->whereNotNull('claim_id');
+        $latestIds = (clone $visibleMessages)->selectRaw('MAX(id) as id')->groupBy('claim_id')->pluck('id');
+        $latestMessages = ChatMessage::whereIn('id', $latestIds)->get()->keyBy('claim_id');
+        $unreadCounts = (clone $visibleMessages)->where('sender_id', '!=', auth()->id())
+            ->whereNull('read_at')->whereNull('recalled_at')->selectRaw('claim_id, COUNT(*) as total')
+            ->groupBy('claim_id')->pluck('total', 'claim_id');
+        $claimOptions = $claimOptions->sortByDesc(fn ($option) => $latestMessages->get($option->id)?->id ?? 0)->values();
         $selectedClaim = $claimOptions->firstWhere('id', $request->integer('claim_id'));
         
         
@@ -69,6 +86,8 @@ $messages = ChatMessage::with('sender')
                 'hasHistory',
                 'selectedClaim',
                 'claimOptions',
+                'latestMessages',
+                'unreadCounts',
             ),
         );
     }
@@ -163,9 +182,7 @@ if ($request->expectsJson()) {
 
 // Tetap mendukung pengiriman formulir biasa.
 return redirect()
-    ->route('user.chat.index', [
-        'claim_id' => $claim->id
-    ])
+    ->route('user.claims.show', ['claim' => $claim->id, 'chat' => 1])
     ->with(
         'success',
         'Pesan berhasil dikirim.'
@@ -283,7 +300,7 @@ private function ownedMessage(ChatMessage $message): ChatMessage
         && \App\Models\ItemClaim::whereKey(
             $message->claim_id
         )
-            ->where('user_id', auth()->id())
+            ->where('user_id', auth()->id())->where('status', 'approved')
             ->exists(),
         403,
         'Tidak berhak mengubah pesan ini.'
@@ -368,9 +385,9 @@ public function hide(Request $request, ChatMessage $message)
     abort_unless(
         (int) $message->user_id === (int) auth()->id()
         && (
-            $message->claim_id === null
-            || \App\Models\ItemClaim::whereKey($message->claim_id)
-                ->where('user_id', auth()->id())
+            $message->claim_id !== null
+            && \App\Models\ItemClaim::whereKey($message->claim_id)
+                ->where('user_id', auth()->id())->where('status', 'approved')
                 ->exists()
         ),
         403,

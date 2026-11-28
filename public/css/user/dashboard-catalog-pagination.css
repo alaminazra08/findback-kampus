@@ -1,0 +1,69 @@
+.fb-home-v4 #barang-terbaru {scroll-margin-top: 110px;}
+.fb-home-v4 #barang-terbaru .cu-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;}
+.fb-home-v4 #barang-terbaru .cu-empty {grid-column:1/-1;}
+.fb-catalog-filter {display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px;margin:0 0 18px;padding:14px;border:1px solid #eadbe0;border-radius:14px;background:#fff;}
+.fb-catalog-filter label {display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0;}
+.fb-catalog-filter select,.fb-catalog-filter button {min-height:44px;border:1px solid #eadbe0;border-radius:9px;padding:8px 12px;background:white;color:#38252d;min-width:0;width:100%;}
+.fb-catalog-filter button {background:#811033;color:white;cursor:pointer;font-weight:600;}
+.fb-catalog-pagination {text-align:center;margin:20px 0;color:#655b60;font-size:13px;}
+.fb-catalog-pagination nav {display:flex;justify-content:center;gap:8px;margin-top:10px;}
+.fb-catalog-pagination a {display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #eadbe0;border-radius:9px;color:#811033;text-decoration:none;}
+.fb-catalog-pagination a[aria-current=page] {background:#811033;color:white;}
+@media(max-width:767px){.fb-home-v4 #barang-terbaru .cu-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.fb-catalog-filter {grid-template-columns:repeat(2,minmax(0,1fr));}.fb-catalog-filter button {grid-column:1/-1;}}
+
+/* Scoped compact dashboard catalog; keep full images visible. */
+.fb-home-v4 #barang-terbaru .cu-section-title {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin:22px 0 12px;}
+.fb-home-v4 #barang-terbaru .cu-section-title > div {min-width:0;}
+.fb-home-v4 #barang-terbaru .cu-section-title h2 {margin:0 0 5px;line-height:1.25;}
+.fb-home-v4 #barang-terbaru .cu-section-title > a {margin:0;min-height:36px;white-space:normal;text-align:right;justify-content:flex-end;max-width:120px;}
+.fb-home-v4 #barang-terbaru .cu-item-photo {height:clamp(110px,12vw,160px);margin:8px 8px 0;}
+.fb-home-v4 #barang-terbaru .cu-item-copy {padding:10px 12px;gap:3px;}
+.fb-home-v4 #barang-terbaru .cu-item h3 {margin:0 0 3px;line-height:1.35;}
+.fb-home-v4 #barang-terbaru .cu-item-copy p {margin:2px 0;line-height:1.4;}
+.fb-home-v4 #barang-terbaru .cu-card-link {margin-top:auto;padding:6px 0 0;min-height:36px;}
+.fb-catalog-tools {margin:0 0 12px;}
+.fb-catalog-tools summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:44px;padding:8px 12px;border:1px solid #eadbe0;border-radius:10px;color:#811033;font-weight:600;font-size:13px;list-style:none;}
+.fb-catalog-tools summary::-webkit-details-marker {display:none;}
+.fb-catalog-tools[open] summary {margin-bottom:8px;}
+.fb-catalog-tools[open] summary span {transform:rotate(180deg);}
+.fb-catalog-tools .fb-catalog-filter {margin:0;}
+@media(max-width:767px){
+.fb-home-v4 #barang-terbaru .cu-section-title h2 {font-size:19px;}
+.fb-home-v4 #barang-terbaru .cu-section-title > a {font-size:12px;max-width:105px;min-height:44px;}
+.fb-home-v4 #barang-terbaru .cu-item-photo {height:112px;}
+.fb-home-v4 #barang-terbaru .cu-item-copy {padding:9px;}
+.fb-home-v4 #barang-terbaru .cu-item h3 {font-size:13px;}
+.fb-home-v4 #barang-terbaru .cu-card-link {min-height:44px;}
+}
+
+.fb-browse {padding-bottom:24px;color:#30252b;}
+.fb-browse h1 {font-size:clamp(25px,3vw,36px);margin:12px 0 6px;line-height:1.2;color:#401429;}
+.fb-browse > p {margin:0 0 20px;color:#665d62;}
+.fb-browse-back {display:inline-flex;align-items:center;min-height:44px;color:#811033;font-weight:600;}
+.fb-browse-form {display:grid;gap:12px;padding:16px;border:1px solid #eadbe0;border-radius:16px;background:#fff;}
+.fb-browse-search {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+.fb-browse-form input:not([type=radio]),.fb-browse-form select {width:100%;min-width:0;min-height:44px;border:1px solid #eadbe0;border-radius:9px;background:white;padding:8px 12px;color:#30252b;box-sizing:border-box;font:inherit;}
+.fb-browse-form button {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:9px;background:#811033;color:white;padding:8px 16px;font-weight:600;cursor:pointer;}
+.fb-browse-types {display:flex;gap:8px;flex-wrap:wrap;}
+.fb-browse-types label {position:relative;cursor:pointer;}
+.fb-browse-types input {position:absolute;opacity:0;width:1px;height:1px;}
+.fb-browse-types span {display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #eadbe0;border-radius:10px;font-weight:600;color:#811033;}
+.fb-browse-types input:checked + span {background:#811033;color:white;border-color:#811033;}
+.fb-browse-types input:focus-visible + span {outline:2px solid #811033;outline-offset:3px;}
+.fb-browse-form summary {cursor:pointer;color:#811033;font-weight:600;padding:8px 0;}
+.fb-browse-extra {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fb-browse-extra label {display:grid;gap:5px;min-width:0;}
+.fb-browse-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.fb-browse-actions label {display:flex;align-items:center;gap:8px;margin-right:auto;}
+.fb-browse-actions a {color:#811033;min-height:44px;display:flex;align-items:center;}
+.fb-browse-count {margin:20px 0 12px;font-weight:600;scroll-margin-top:115px;}
+.fb-browse .cu-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;}
+.fb-browse-item {display:flex;min-width:0;scroll-margin-top:115px;}
+.fb-browse .cu-item {display:flex;flex-direction:column;width:100%;min-width:0;box-shadow:none;}
+.fb-browse .cu-item-photo {height:clamp(120px,15vw,190px);margin:8px 8px 0;background:#f5f5f5;border-radius:10px;}
+.fb-browse .cu-item-photo img {width:100%;height:100%;object-fit:contain!important;padding:8px;box-sizing:border-box;}
+.fb-browse .cu-item-copy {display:flex;flex-direction:column;flex:1;min-width:0;padding:12px;gap:4px;overflow-wrap:anywhere;}
+.fb-browse .cu-card-link {margin-top:auto;min-height:44px;}
+.fb-browse .cu-empty {grid-column:1/-1;}
+@media(max-width:900px){.fb-browse .cu-cards,.fb-home-v4 #barang-terbaru .cu-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+@media(max-width:767px){.fb-browse {padding-bottom:100px;}.fb-browse-form {padding:12px;}.fb-browse-extra {grid-template-columns:1fr;}.fb-browse-actions label {width:100%;}.fb-browse-actions button {flex:1;}.fb-browse .cu-item-photo {height:112px;}.fb-browse .cu-item-copy {padding:9px;}.fb-browse .cu-item h3 {font-size:13px;}.fb-browse .cu-item-copy p {font-size:11px;}.fb-browse-types span {padding:0 12px;}.fb-browse-form input:not([type=radio]),.fb-browse-form select {font-size:16px;}}

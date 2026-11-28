@@ -1,0 +1,16 @@
+/* White canvas only: preserve cards, banners, navigation and status colors. */
+html:has(body.cu-body),
+html:has(body.fb-user-body),
+body.cu-body,
+body.fb-user-body,
+body.cu-body > .cu-main,
+body.cu-body > .cu-footer,
+body.cu-body.cu-account-hub-page,
+body.cu-body.cu-account-hub-page .cu-main,
+body.cu-body.cu-account-hub-page .cu-footer {
+    background: #ffffff !important;
+}
+/* Outer header canvas; the maroon navigation is on its inner wrapper. */
+body.cu-body > .cu-header {
+    background: #ffffff !important;
+}

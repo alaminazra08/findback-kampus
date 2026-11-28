@@ -93,6 +93,10 @@ class MyClaimController extends Controller
         $claim->load(['item', 'claimant', 'reviewer', 'handoverOfficer']);
         $history = ClaimHistory::forClaim($claim);
 
-        return view('user.claims.show', compact('claim', 'history'));
+        $openChat = $request->boolean('chat') && in_array($claim->status, ['approved', 'returned'], true);
+        $messages = $openChat ? \App\Models\ChatMessage::with('sender')
+            ->where('user_id', $request->user()->id)->where('claim_id', $claim->id)
+            ->where('hidden_for_user', false)->latest('id')->paginate(50)->withQueryString() : null;
+        return view('user.claims.show', compact('claim', 'history', 'openChat', 'messages'));
     }
 }

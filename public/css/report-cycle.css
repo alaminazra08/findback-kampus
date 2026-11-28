@@ -2930,3 +2930,10 @@
 .fb-detail-page .fb-detail-breadcrumb > :nth-last-child(2) {
     display: none !important;
 }
+
+/* Report detail: single, accessible return action above heading. */
+.fb-detail-page .fb-report-back-top { display:flex; justify-content:flex-start; margin:0 0 24px; }
+.fb-detail-page .fb-report-back-top .fb-detail-back { box-sizing:border-box; margin:0 !important; min-height:48px !important; width:auto; max-width:100%; color:#960D3D; background:#fff; border-radius:10px !important; transform:none !important; transition:background-color .18s,color .18s; }
+@media (hover:hover) { .fb-detail-page .fb-report-back-top .fb-detail-back:hover { background:#960D3D; color:#fff; } }
+.fb-detail-page .fb-report-back-top .fb-detail-back:focus-visible { outline:2px solid #960D3D; outline-offset:3px; }
+@media (max-width:760px) { .fb-detail-page .fb-report-back-top { margin-bottom:18px; } .fb-detail-page .fb-report-back-top .fb-detail-back { width:100%; } }

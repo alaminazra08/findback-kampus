@@ -2,7 +2,7 @@
      Pil penanda aktif mengikuti atribut aria-current / aria-expanded. --}}
 <nav class="cu-mobile-nav" aria-label="Navigasi mobile">
     <a data-cu-tab="home" href="{{ route('dashboard') }}"
-       @if (request()->routeIs('dashboard')) aria-current="page" @endif>
+       @if ((request()->routeIs('dashboard', 'user.items.index') || (request()->routeIs('user.items.show') && !in_array(request()->query('catalog'), ['lost', 'found'], true)))) aria-current="page" @endif>
         <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
             <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" />
         </svg>
@@ -10,7 +10,7 @@
     </a>
     <button type="button" data-cu-tab="report" id="cu-mobile-report-open"
             aria-haspopup="dialog" aria-controls="cu-mobile-report" aria-expanded="false"
-            @if (request()->routeIs('user.reports.*create')) aria-current="true" @endif>
+            @if ((request()->routeIs('user.reports.lost.*', 'user.reports.found.*') || (request()->routeIs('user.items.show') && in_array(request()->query('catalog'), ['lost', 'found'], true)))) aria-current="true" @endif>
         <svg class="cu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <rect x="4" y="4" width="16" height="16" rx="4" />
             <path d="M8 12h8m-4-4v8" />
@@ -18,7 +18,7 @@
         <span class="cu-mobile-nav-label">Lapor</span>
     </button>
     <a data-cu-tab="activity" href="{{ route('user.reports.index') }}"
-       @if (request()->routeIs('user.reports.index', 'user.claims.*')) aria-current="page" @endif>
+       @if (request()->routeIs('user.reports.index', 'user.reports.show', 'user.claims.*')) aria-current="page" @endif>
         @include('user.components.icon', ['icon' => 'clock'])
         <span class="cu-mobile-nav-label">Aktivitas</span>
     </a>

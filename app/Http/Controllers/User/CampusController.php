@@ -175,6 +175,16 @@ class CampusController extends Controller
      * Membuka notifikasi, otomatis menandainya sudah dibaca,
      * lalu mengarahkan pengguna ke halaman aktivitas terkait.
      */
+    public function notificationFeed(Request $request)
+    {
+        $user = $request->user();
+        return response()->json([
+            'count' => $user->unreadNotifications()->count(),
+            'approvals' => $user->unreadNotifications()->latest()->limit(30)->get()->filter(fn ($n) => ($n->data['status'] ?? null) === 'approved' && !empty($n->data['claim_id']))->map(fn ($n) => ['id' => $n->id, 'url' => route('user.notifications.open', $n->id)])->values(),
+            'html' => view('user.components.notification-preview-list', ['navUser' => $user])->render(),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
     public function openNotification(Request $request, string $id)
     {
         $notification = $request->user()
@@ -188,13 +198,18 @@ class CampusController extends Controller
 
         $data = $notification->data ?? [];
         $matchAction = $data['match_action'] ?? null;
+        if (($data['category'] ?? null) === 'chat' && !empty($data['claim_id'])) {
+            $claim = ItemClaim::whereKey($data['claim_id'])->where('user_id', $request->user()->id)->firstOrFail();
+            return redirect()->route('user.claims.show', ['claim' => $claim->id, 'chat' => 1]);
+        }
 
         if ($matchAction === 'claim' && !empty($data['item_id'])) {
             return redirect()->route('user.items.show', (int) $data['item_id']);
         }
 
         if (!empty($data['claim_id'])) {
-            return redirect()->route('user.claims.index');
+            $claim = ItemClaim::whereKey($data['claim_id'])->where('user_id', $request->user()->id)->firstOrFail();
+            return redirect()->route('user.claims.show', $claim);
         }
 
         if (!empty($data['item_id'])) {

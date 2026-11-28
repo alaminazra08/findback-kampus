@@ -18,9 +18,27 @@
 <link rel="stylesheet" href="{{ asset('css/shared/typography.css') }}">
     <script src="{{ asset('js/pages/auth/admin-tab-login.js') }}"></script>
     @include('partials.findback-brand-theme')
+    <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth-consistency.css') }}?v=20261128-3">
 </head>
 
 <body class="fb-responsive fb-auth-page fb-login-page">
+    @if (session('logout_success'))
+        <div id="fb-logout-toast" class="fb-auth-toast">
+            <span class="fb-auth-toast__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+            <div class="fb-auth-toast__copy" role="status"><strong>Berhasil keluar</strong><p>{{ session('logout_success') }}</p></div>
+            <button type="button" class="fb-auth-toast__close" aria-label="Tutup notifikasi">&times;</button>
+            <span class="fb-auth-toast__progress" aria-hidden="true"></span>
+        </div>
+        <script>
+            (() => {
+                const toast = document.getElementById('fb-logout-toast');
+                const timer = setTimeout(() => toast.remove(), 5000);
+                toast.querySelector('button').addEventListener('click', () => { clearTimeout(timer); toast.remove(); });
+            })();
+        </script>
+    @endif
+
     <main class="fb-auth-shell">
         {{-- Panel kiri khusus Login; gambar tidak berisi teks bawaan. --}}
         <section class="fb-auth-brand fb-login-visual" aria-label="Fakultas Sains dan Teknologi UIN Imam Bonjol Padang">
@@ -246,7 +264,6 @@
     <script src="{{ asset('js/pages/auth/login.js') }}"></script>
 
     <script src="{{ asset('js/pages/auth/recovery-modal.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
     <script src="{{ asset('js/shared/responsive-viewport.js') }}?v=20261111" defer></script>
 </body>
 

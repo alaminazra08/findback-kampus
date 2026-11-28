@@ -20,46 +20,20 @@ class ItemController extends Controller
             'location' => ['nullable', 'string', 'max:100'],
             'date' => ['nullable', 'date_format:Y-m-d'],
         ]);
-
-        // Hanya barang yang sudah diverifikasi admin.
-        $baseQuery = LostFoundItem::query()->where('status', 'verified');
-
-        // Statistik keseluruhan barang terverifikasi.
-        $totalItems = (clone $baseQuery)->count();
-
-        $totalLost = (clone $baseQuery)->where('type', 'lost')->count();
-
-        $totalFound = (clone $baseQuery)->where('type', 'found')->count();
-
-        // Query pencarian.
-        $query = clone $baseQuery;
-
-        if (!empty($filters['search'])) {
-            $search = trim($filters['search']);
-
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%")
-                    ->orWhere('location', 'like', "%{$search}%");
-            });
+        $filters['search'] = trim($filters['search'] ?? '');
+        $filters['location'] = trim($filters['location'] ?? '');
+        $query = \App\Services\PublicItemSearch::query($filters['search']);
+        if ($filters['location'] !== '') {
+            $query->where('location', 'like', "%{$filters['location']}%");
         }
-
-        if (!empty($filters['type'])) {
-            $query->where('type', $filters['type']);
-        }
-
-        if (!empty($filters['location'])) {
-            $query->where('location', 'like', '%' . $filters['location'] . '%');
-        }
-        if (!empty($filters['date'])) {
-            $query->whereDate('event_date', $filters['date']);
-        }
-        $items = $query->latest('created_at')->paginate(12)->withQueryString();
-
-        return view(
-            'user.items.index',
-            compact('items', 'filters', 'totalItems', 'totalLost', 'totalFound'),
-        );
+        if (!empty($filters['type'])) $query->where('type', $filters['type']);
+        if (!empty($filters['date'])) $query->whereDate('event_date', $filters['date']);
+        $sort = $request->validate(['sort' => ['nullable', 'in:new,old']])['sort'] ?? 'new';
+        $direction = $sort === 'old' ? 'asc' : 'desc';
+        $query->orderBy('created_at', $direction)->orderBy('id', $direction);
+        $perPage = (int) ($request->validate(['per_page' => ['nullable', 'in:8,9,12']])['per_page'] ?? 12);
+        $items = $query->paginate($perPage)->withQueryString()->fragment('daftar-barang');
+        return view('user.items.index', compact('items', 'filters', 'sort'));
     }
 
     /**

@@ -75,6 +75,7 @@ class ClaimHandoverService
                     ])
                     ->save();
                 $item->update(['status' => 'returned']);
+                app(ReportClosureService::class)->synchronize($lockedClaim, $item);
                 $others = ItemClaim::query()
                     ->where('lost_found_item_id', $item->id)
                     ->where('id', '!=', $lockedClaim->id)

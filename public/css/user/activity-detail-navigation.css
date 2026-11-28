@@ -1,0 +1,21 @@
+/* Shared return action, scoped to activity detail pages. */
+.fb-activity-back-top { display:flex; justify-content:flex-start; margin:0 0 24px; }
+.fb-activity-back-top .fb-activity-back { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; max-width:100%; box-sizing:border-box; padding:0 20px; border:1px solid #960d3d; border-radius:10px; background:#fff; color:#960d3d; font-size:13px; font-weight:600; text-decoration:none; transform:none; transition:background-color .18s,color .18s; }
+.fb-activity-back svg { width:19px; height:19px; flex:none; }
+.fb-activity-back:focus-visible { outline:2px solid #960d3d; outline-offset:3px; }
+@media (hover:hover) { .fb-activity-back-top .fb-activity-back:hover { background:#960d3d; color:#fff; } }
+@media (max-width:760px) {
+  .fb-detail-page, .fb-claim-user-detail { width:100%; max-width:100%; min-width:0; padding-inline:0 !important; box-sizing:border-box; }
+  .fb-detail-page .fb-activity-back-top, .fb-claim-user-detail .fb-activity-back-top { margin-bottom:12px; }
+  .fb-detail-page .fb-activity-back-top .fb-activity-back, .fb-claim-user-detail .fb-activity-back-top .fb-activity-back { width:auto !important; min-height:44px !important; padding:0 8px !important; border:0 !important; background:transparent !important; color:#960d3d !important; justify-content:flex-start !important; }
+  .fb-detail-page .fb-detail-grid, .fb-claim-user-detail-grid { grid-template-columns:minmax(0,1fr) !important; gap:16px !important; }
+  .fb-detail-page .fb-detail-card, .fb-detail-page .fb-detail-history .fb-cycle-history { padding:16px !important; height:auto !important; min-height:0 !important; }
+  .fb-detail-page .fb-detail-item { grid-template-columns:minmax(0,1fr) !important; gap:16px !important; }
+  .fb-detail-page .fb-detail-photo { height:220px !important; min-height:0 !important; }
+  .fb-detail-page .fb-detail-photo img { height:100% !important; width:100% !important; object-fit:contain !important; }
+  .fb-detail-page .fb-detail-heading h1 { font-size:20px !important; }
+  .fb-detail-page .fb-detail-item-content h2 { font-size:18px !important; }
+  .fb-detail-page .fb-detail-card-top { margin-bottom:12px; }
+  .fb-detail-page .fb-detail-facts dd { min-width:0; overflow-wrap:anywhere; }
+  .fb-detail-page, .fb-claim-user-detail { padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+}

@@ -1311,3 +1311,5 @@ body > #fb-edit-overlay .fb-dialog-card {
         height: 17px;
     }
 }
+
+.fb-chat-overlay:has(.fb-chat-status) .fb-chat-options,.fb-chat-overlay:has(.fb-chat-status) .fb-chat-message-menu {display:none!important;}

@@ -4,7 +4,7 @@
         <div class="fb-pages-info">
             Menampilkan
             <strong>{{ $paginator->firstItem() ?? 0 }}–{{ $paginator->lastItem() ?? 0 }}</strong>
-            dari <strong>{{ $paginator->total() }}</strong> laporan
+            dari <strong>{{ $paginator->total() }}</strong> {{ $itemLabel ?? 'laporan' }}
         </div>
 
         <div class="fb-pages-navigation">

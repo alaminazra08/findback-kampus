@@ -98,7 +98,7 @@
         </a>
     </nav>
 
-    <form class="fba-logout" method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Yakin ingin keluar dari akun FindBack Kampus?');">
+    <form class="fba-logout" method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit">
             <span class="fba-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg></span>

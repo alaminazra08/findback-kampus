@@ -112,8 +112,13 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function dashboard(): View
+    public function dashboard(Request $request): View|RedirectResponse
     {
+        // Redirect old dashboard catalog links to the single catalog.
+        if ($request->boolean('all') || $request->filled('type') || $request->filled('location') || $request->filled('date')) {
+            return redirect()->route('user.items.index', $request->only(['search', 'type', 'location', 'date', 'sort', 'page']));
+        }
+        $search = trim($request->validate(['search' => ['nullable', 'string', 'max:100']])['search'] ?? '');
         $userId = Auth::id();
 
         /*
@@ -210,14 +215,15 @@ class AuthController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $latestItems = \App\Models\LostFoundItem::where('status', 'verified')
-            ->latest()
-            ->limit(4)
-            ->get();
+        $publicItems = \App\Services\PublicItemSearch::query($search)
+            ->latest('created_at')->orderByDesc('id');
+        $latestItems = $search === '' ? $publicItems->limit(4)->get()
+            : $publicItems->paginate(12)->withQueryString()->fragment('barang-terbaru');
         return view(
             'user.dashboard',
             compact(
                 'latestItems',
+                'search',
                 'totalReports',
                 'lostReports',
                 'foundReports',
@@ -247,7 +253,7 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()
-            ->route('home')
-            ->with('success', 'Anda berhasil keluar dari FindBack Kampus.');
+            ->route('login')
+            ->with('logout_success', 'Anda berhasil keluar dari FindBack Kampus.');
     }
 }

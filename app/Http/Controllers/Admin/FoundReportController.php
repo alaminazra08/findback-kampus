@@ -22,8 +22,7 @@ class FoundReportController extends Controller
         if ($search !== '') {
             $query->where(function ($q) use ($search): void {
                 $q->where('title', 'like', '%' . $search . '%')
-                    ->orWhere('location', 'like', '%' . $search . '%')
-                    ->orWhere('category', 'like', '%' . $search . '%');
+                    ->orWhere('location', 'like', '%' . $search . '%');
 
                 if (ctype_digit($search)) {
                     $q->orWhere('id', (int) $search);

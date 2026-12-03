@@ -123,9 +123,6 @@ private function chatPayload(ChatMessage $message): array
         'recalled_at' =>
             $message->recalled_at?->toIso8601String(),
 
-        'edited_at' =>
-            $message->edited_at?->toIso8601String(),
-
         'sent_at' => $message->created_at->toIso8601String(),
         'created_at' =>
             $message->created_at
@@ -257,9 +254,6 @@ public function messages(Request $request)
                 'recalled_at' =>
                     $message->recalled_at?->toIso8601String(),
 
-                'edited_at' =>
-                    $message->edited_at?->toIso8601String(),
-
                 'attachment_photo_ratio' => $message->attachmentPhotoRatio(),
                 'attachment_url' =>
                     !$message->recalled_at
@@ -307,58 +301,6 @@ private function ownedMessage(ChatMessage $message): ChatMessage
     );
 
     return $message;
-}
-
-/**
- * Edit pesan milik sendiri.
- */
-public function update(Request $request, ChatMessage $message)
-{
-    $message = $this->ownedMessage($message);
-
-    abort_if(
-        $message->recalled_at || $message->hidden_for_user,
-        422,
-        'Pesan tidak dapat diedit.'
-    );
-
-    abort_if(
-        !$message->message,
-        422,
-        'Pesan tanpa teks tidak dapat diedit.'
-    );
-
-    $data = $request->validate([
-        'message' => [
-            'required',
-            'string',
-            'max:3000',
-        ],
-    ]);
-
-    $updated = ChatMessage::whereKey($message->id)
-        ->whereNull('recalled_at')
-        ->where('hidden_for_user', false)
-        ->update([
-            'message' => trim($data['message']),
-            'edited_at' => now(),
-        ]);
-    abort_unless($updated, 422, 'Pesan tidak dapat diedit.');
-
-    
-if ($request->expectsJson()) {
-    return response()->json([
-        'message' => $this->chatPayload(
-            $message->fresh()
-        ),
-    ]);
-}
-
-return back()->with(
-    'success',
-    'Pesan berhasil diedit.'
-);
-
 }
 
 /**

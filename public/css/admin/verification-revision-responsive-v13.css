@@ -1,0 +1,47 @@
+/* FindBack — final responsive alignment for the configurable revision deadline */
+.fb-v-panel--revision .fb-panel-head p {
+    line-height: 1.65;
+}
+.fb-v-panel--revision .fb-revision-deadline {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+.fb-v-panel--revision .fb-revision-countdown {
+    font-variant-numeric: tabular-nums;
+    min-width: 88px;
+}
+.fb-v-panel--revision .fb-revision-countdown.is-expired {
+    background: #fcebed;
+    color: #a51d43;
+    border-color: #efc5cf;
+}
+@media (min-width: 721px) {
+    .fb-v-panel--revision .fb-v25-table-wrap {
+        overflow-x: auto !important;
+        overscroll-behavior-inline: contain;
+    }
+}
+@media (max-width: 720px) {
+    .fb-v-panel--revision .fb-panel-head p {
+        max-width: 100%;
+    }
+    .fb-v-panel--revision .fb-v25-table tbody tr.fb-v25-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fb-v-panel--revision .fb-v25-table tbody tr.fb-v25-row > td[data-label="Batas Perbaikan"],
+    .fb-v-panel--revision .fb-v25-table tbody tr.fb-v25-row > td[data-label="Sisa Waktu"] {
+        min-width: 0;
+    }
+    .fb-v-panel--revision .fb-revision-countdown {
+        min-width: 0;
+        text-align: left;
+        justify-content: flex-start;
+    }
+}
+@media (max-width: 380px) {
+    .fb-v-panel--revision .fb-v25-table tbody tr.fb-v25-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

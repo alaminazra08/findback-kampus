@@ -11,23 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const input = $("fb-chat-textarea");
     const file = $("fb-chat-file");
     const errorBox = $("fb-chat-ajax-error");
-
-    const editOverlay = $("fb-edit-overlay");
-    const editText = $("fb-edit-textarea");
-    const editHelp = $("fb-edit-help");
-
-    const sendButton = form?.querySelector(
+const sendButton = form?.querySelector(
         'button[type="submit"]'
     );
 
     const csrf =
         document.querySelector('meta[name="csrf-token"]')?.content ||
         form?.querySelector('[name="_token"]')?.value ||
-        document.querySelector('#fb-chat-edit-form [name="_token"]')?.value;
+        null;
 
     let activeMenu = null;
-    let editingButton = null;
-    let busy = false;
+let busy = false;
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -35,10 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pagehide", () => {
         document.body.style.overflow = originalOverflow;
     });
-
-    // Dialog selalu berada di atas modal utama.
-    if (editOverlay) document.body.append(editOverlay);
-
 /* ==========================================
    POSISI SCROLL BERDASARKAN PESAN
    ========================================== */
@@ -204,14 +194,7 @@ window.addEventListener("pagehide", () => {
 
         activeMenu = null;
     }
-
-    function closeDialogs() {
-        if (editOverlay) editOverlay.hidden = true;
-
-        editingButton = null;
-    }
-
-    function openMenu(row, point) {
+function openMenu(row, point) {
         if (!row) return;
 
         const menu = row.querySelector("[data-message-menu]");
@@ -292,20 +275,7 @@ window.addEventListener("pagehide", () => {
             return stream.dataset[`${type}Url`]
                 ?.replace("__MESSAGE_ID__", String(message.id));
         };
-
-        if (message.is_mine && !message.recalled_at && message.message) {
-            const edit = document.createElement("button");
-
-            edit.type = "button";
-            edit.className = "fb-chat-edit-btn";
-            edit.textContent = "✎ Edit pesan";
-            edit.dataset.text = message.message;
-            edit.dataset.update = url("update");
-
-            content.append(edit);
-        }
-
-        menu.append(content);
+menu.append(content);
         row.append(menu);
     }
 
@@ -396,85 +366,10 @@ window.addEventListener("pagehide", () => {
     });
     stream.addEventListener("fb:chat-recalled", (event) => updateBubble(event.target, event.detail));
 
-    // Membuka dialog edit.
+    // Menu pesan hanya menyediakan pemilihan untuk tindakan hapus/tarik.
     stream.addEventListener("click", event => {
         const options = event.target.closest("[data-user-chat-options]");
-        if (options) {
-            openMenu(options.closest(".fb-chat-bubble-row"));
-            return;
-        }
-        const edit = event.target.closest(".fb-chat-edit-btn");
-
-        if (edit) {
-            editingButton = edit;
-
-            if (editOverlay && editText) {
-                editText.value = edit.dataset.text || "";
-                editOverlay.hidden = false;
-                closeMenu();
-                editText.focus({ preventScroll: true });
-            }
-
-            return;
-        }
-
-    });
-
-    // Simpan perubahan Edit melalui AJAX.
-    $("fb-edit-save")?.addEventListener("click", async () => {
-        if (busy || !editingButton) return;
-
-        const value = editText.value.trim();
-
-        if (!value || value.length > 3000) {
-            if (editHelp) {
-                editHelp.textContent =
-                    "Isi pesan wajib diisi (maksimal 3000 karakter).";
-            }
-            return;
-        }
-
-        busy = true;
-
-        const save = $("fb-edit-save");
-        save.disabled = true;
-
-        const row = editingButton.closest(".fb-chat-bubble-row");
-        const url = editingButton.dataset.update;
-
-        const body = new FormData();
-        body.append("_method", "PATCH");
-        body.append("message", value);
-
-        try {
-            const result = await sendAjax(url, body);
-
-            if (row && result.message) {
-                updateBubble(row, result.message);
-            }
-
-            closeDialogs();
-            showError("");
-        } catch (error) {
-            if (editHelp) {
-                editHelp.textContent = error.message;
-            }
-        } finally {
-            busy = false;
-            save.disabled = false;
-        }
-    });
-
-    // Menutup dialog.
-    [
-        "fb-edit-cancel",
-        "fb-edit-close"
-    ].forEach(id => {
-        $(id)?.addEventListener("click", closeDialogs);
-    });
-
-    editOverlay?.addEventListener("click", event => {
-        if (event.target === editOverlay) closeDialogs();
+        if (options) openMenu(options.closest(".fb-chat-bubble-row"));
     });
 
     document.addEventListener("pointerdown", event => {

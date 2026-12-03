@@ -388,7 +388,8 @@
     @endunless
     <script src="{{ asset('js/admin/notification-stats-live.js') }}?v=10" defer></script>
     <script src="{{ asset('js/admin/settings-score.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/admin/settings-smart-save.js') }}?v=18" defer></script>
+    <script src="{{ asset('js/admin/settings-smart-save.js') }}?v=19-ajax-no-reload" defer></script>
+    <script src="{{ asset('js/revision-deadline-live.js') }}?v=1" defer></script>
     <script src="{{ asset('js/admin/claims-toast.js') }}?v=2" defer></script>
     <script defer src="{{ asset('js/admin/statistics-cards-consistency.js') }}?v=1"></script>
     <script defer src="{{ asset('js/admin/statistics-download-menu.js') }}?v=5"></script>

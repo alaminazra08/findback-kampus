@@ -1,0 +1,99 @@
+/* FindBack — responsive deadline notice in user report detail */
+.fb-revision-deadline-notice {
+    display: grid;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid #f0d8a8;
+    border-left: 4px solid #bd8422;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fffaf0 0%, #fff 100%);
+    color: #573b16;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.fb-revision-deadline-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+.fb-revision-deadline-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #96610f;
+    background: #fff0cf;
+}
+.fb-revision-deadline-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+.fb-revision-deadline-heading > div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+.fb-revision-deadline-heading strong {
+    color: #694713;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.fb-revision-deadline-heading small {
+    color: #92764c;
+    font-size: 11px;
+    line-height: 1.45;
+}
+.fb-revision-deadline-notice p {
+    margin: 0;
+    color: #69583e;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.fb-revision-deadline-date strong {
+    color: #543815;
+}
+.fb-revision-deadline-remaining {
+    padding-top: 10px;
+    border-top: 1px solid rgba(189, 132, 34, .18);
+}
+.fb-revision-deadline-remaining strong {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    color: #8b5a0d;
+    font-weight: 800;
+}
+.fb-revision-deadline-remaining strong.is-urgent,
+.fb-revision-deadline-remaining strong.is-expired {
+    color: #a51d43;
+}
+@media (max-width: 640px) {
+    .fb-revision-deadline-notice {
+        gap: 10px;
+        padding: 14px;
+        border-radius: 12px;
+    }
+    .fb-revision-deadline-heading {
+        align-items: flex-start;
+    }
+    .fb-revision-deadline-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+    .fb-revision-deadline-heading strong {
+        font-size: 13px;
+    }
+    .fb-revision-deadline-heading small {
+        font-size: 10.5px;
+    }
+    .fb-revision-deadline-notice p {
+        font-size: 12px;
+    }
+}

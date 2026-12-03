@@ -11,7 +11,7 @@ final class WorkflowStatus
             'verified' => 'Disetujui',
             'rejected' => 'Laporan Ditolak',
             'claimed' => 'Dalam Proses Klaim (status lama)',
-            'returned' => 'Barang Dikembalikan',
+            'returned' => 'Selesai',
         ];
     }
 

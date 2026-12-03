@@ -22,6 +22,11 @@
                     <p class="fb-eyebrow">ADMINISTRASI · FINDBACK KAMPUS</p>
                     <div class="fb-dashboard-title-row">
                         <h1>Dashboard <span>Admin</span></h1>
+                        @if (!empty($adminSettings['contact_email']))
+                            <p class="fb-eyebrow">
+                                Email kontak: {{ $adminSettings['contact_email'] }}
+                            </p>
+                        @endif
                         <span class="fb-date-label fb-date-premium fb-pm-date" id="fb-live-date"
                             aria-label="Tanggal hari ini">
                             <svg class="fb-date-premium-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"

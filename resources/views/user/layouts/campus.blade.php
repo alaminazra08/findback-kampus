@@ -20,11 +20,16 @@
     {{-- CSS USER --}}
 
     
-<link rel="stylesheet" href="{{ asset('css/user/campus.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('css/user/campus.css') }}?v=6">
+<link rel="stylesheet" href="{{ asset('css/user/card-detail-link-consistency-v1.css') }}?v=1">
 
     <link rel="stylesheet" href="{{ asset('css/user/navbar-premium.css') }}?v=18">
+    <link rel="stylesheet" href="{{ asset('css/user/report-picker-mobile-polish-v1.css') }}?v=1">
+    @if (request()->routeIs('user.items.show'))
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/public-item-detail.css') }}?v=20261203-route-head-1">
+    @endif
     @if (request()->routeIs('user.claims.show'))
-    <link rel="stylesheet" href="{{ asset('css/user/user-claims.css') }}?v=4">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/user-claims.css') }}?v=4">
     @endif
     <link rel="stylesheet" href="{{ asset('css/shared/view-utilities.css') }}">
 
@@ -36,7 +41,7 @@
 
     {{-- JAVASCRIPT --}}
 
-    <script src="{{ asset('js/user/campus.js') }}?v=4" defer></script>
+    <script src="{{ asset('js/user/campus.js') }}?v=20261203-wizard-spa-v1" defer></script>
     <script src="{{ asset('js/user/mobile-navigation-behavior.js') }}?v=20261127-center-locked-v7" defer></script>
     <script src="{{ asset('js/shared/view-interactions.js') }}"></script>
 
@@ -78,9 +83,9 @@
 
     {{-- Gaya Chat User dimuat sebelum halaman ditampilkan --}}
     @if (request()->routeIs('user.chat.index') || (request()->routeIs('user.claims.show') && request()->boolean('chat')))
-        <link rel="stylesheet" href="{{ asset('css/chat/chat-ui.css') }}?v=2">
-        <link rel="stylesheet" href="{{ asset('css/chat/user-chat-modal.css') }}?v=14">
-        <link rel="stylesheet" href="{{ asset('css/chat/findback-chat-compact.css') }}?v=7">
+        <link rel="stylesheet" data-fb-route-style href="{{ asset('css/chat/chat-ui.css') }}?v=2">
+        <link rel="stylesheet" data-fb-route-style href="{{ asset('css/chat/user-chat-modal.css') }}?v=14">
+        <link rel="stylesheet" data-fb-route-style href="{{ asset('css/chat/findback-chat-compact.css') }}?v=7">
         <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
         @include('shared.chat-tools-style')
     @endif
@@ -93,18 +98,18 @@
     'user.reports.found.create',
     'user.claims.*'
 ))
-    <link rel="stylesheet" href="{{ asset('css/report-cycle.css') }}?v=13">
-    <link rel="stylesheet" href="{{ asset('css/user/activity-consistency.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/user/activity-refresh.css') }}?v=20261127-4">
-    <link rel="stylesheet" href="{{ asset('css/user/activity-tabs-polish.css') }}?v=20261127-3">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/report-cycle.css') }}?v=13">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/activity-consistency.css') }}?v=3">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/activity-refresh.css') }}?v=20261127-4">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/activity-tabs-polish.css') }}?v=20261127-3">
 @endif
 
 @if (request()->routeIs('user.reports.index', 'user.claims.index'))
-    <link rel="stylesheet" href="{{ asset('css/user/my-reports-premium.css') }}?v=20261127-10">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/my-reports-premium.css') }}?v=20261127-10">
 @endif
 
     @if (request()->routeIs('user.reports.show', 'user.claims.show'))
-        <link rel="stylesheet" href="{{ asset('css/user/activity-detail-navigation.css') }}?v=1">
+        <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/activity-detail-navigation.css') }}?v=1">
     @endif
 
     @include('partials.findback-brand-theme')
@@ -158,9 +163,33 @@
     <link rel="stylesheet" href="{{ asset('css/user/mobile-nav-stable.css') }}?v=20261127-center-locked-v7">
 
 @if (request()->routeIs('user.reports.lost.*', 'user.reports.found.*', 'user.items.show'))
-<link rel="stylesheet" href="{{ asset('css/user/catalog-premium.css') }}?v=compact-detail-1">
+<link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/catalog-premium.css') }}?v=compact-detail-1">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/catalog-mobile-2x2.css') }}?v=20261203-mobile-2x2-v1">
 @endif
     <link rel="stylesheet" href="{{ asset('css/user/white-page-background.css') }}?v=1">
+@if (request()->routeIs('dashboard'))
+    <link rel="preload" as="image" href="{{ asset('images/login-fst-premium.jpg') }}" fetchpriority="high">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/dashboard-catalog-pagination.css') }}?v=4">
+@endif
+    <link rel="stylesheet" href="{{ asset('css/user/visual-stability.css') }}?v=20261203-desktop-lock-v3">
+<link rel="stylesheet" href="{{ asset('css/user/hero-image-stability.css') }}?v=20261203-hero-lock-v1">
+    <link rel="stylesheet" href="{{ asset('css/user/mobile-responsive-consistency.css') }}?v=20261203-mobile-final-v1">
+@if (request()->routeIs('dashboard'))
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/dashboard-layout-repair-v1.css') }}?v=2">
+    <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/dashboard-recent-responsive-v2.css') }}?v=20261203-1">
+@endif
+    @if (request()->routeIs('dashboard'))
+        <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/dashboard-recent-mobile-fix-v3.css') }}?v=20261203-3">
+    @endif
+<link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/catalog-found-filter-green-v1.css') }}?v=20261203-found-green-v1">
+<link rel="stylesheet" href="{{ asset('css/user/notification-catalog-stability-v1.css') }}?v=20261203-stability-v1">
+<link rel="stylesheet" href="{{ asset('css/user/search-input-consistency-v1.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/user/detail-action-global-v2.css') }}?v=2">
+
+    {{-- FINDBACK_ACCOUNT_MOBILE_CONSISTENCY_V1 --}}
+    @if (request()->routeIs('user.profile.index', 'user.profile.edit', 'user.account.security'))
+        <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/account-mobile-consistency-v1.css') }}?v=20261203-account-mobile-v1">
+    @endif
 </head>
 
 
@@ -198,7 +227,7 @@ href="{{ route('dashboard') }}"
     height="46"
     loading="eager"
     fetchpriority="high"
-    decoding="async"
+    decoding="sync"
 >
 
                 <span>
@@ -311,7 +340,7 @@ href="{{ route('user.reports.index') }}"
                         <ul class="fb-notice-preview-list">
                             @include('user.components.notification-preview-list')
                         </ul>
-                        <a class="cu-notice-all fb-notice-preview-all" href="{{ route('user.notifications.index') }}">Lihat semua notifikasi <span aria-hidden="true">→</span></a>
+                        <a class="cu-notice-all fb-notice-preview-all" href="{{ route('user.notifications.index') }}">Lihat semua notifikasi <span class="fb-notice-all-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                     </section>
                 </details>
 
@@ -372,7 +401,7 @@ href="{{ route('user.reports.index') }}"
 
             @if (session('success'))
                 <div class="cu-alert success" role="status" data-auto-dismiss>
-                    <span class="cu-toast-icon">✓</span>
+                    <span class="cu-toast-icon">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span>
                     <div class="cu-toast-message">
                         {{ session('success') }}
                     </div>
@@ -441,7 +470,7 @@ href="{{ route('user.reports.index') }}"
             {{ $siteName }}
         </a>
         <span>{{ $institutionName }}</span>
-        <small>© {{ date('Y') }}</small>
+        <small>Ãƒâ€šÃ‚Â© {{ date('Y') }}</small>
     </footer>
    
     <script src="{{ asset('js/shared/responsive-viewport.js') }}?v=20261111" defer></script>
@@ -471,7 +500,7 @@ href="{{ route('user.reports.index') }}"
                 seenApprovals.add(key);
                 const toast = document.createElement('div');
                 toast.className = 'cu-alert success'; toast.setAttribute('role', 'status');
-                const link = document.createElement('a'); link.href = approval.url; link.textContent = 'Klaim telah disetujui · Lihat detail';
+                const link = document.createElement('a'); link.href = approval.url; link.textContent = 'Klaim telah disetujui Ãƒâ€šÃ‚Â· Lihat detail';
                 toast.append(link); document.querySelector('.cu-toast-stack')?.append(toast);
                 setTimeout(() => toast.remove(), 5000);
             }
@@ -491,5 +520,19 @@ href="{{ route('user.reports.index') }}"
     document.addEventListener('visibilitychange', refresh);
 })();
 </script>
+
+<script
+    type="application/json"
+    id="fb-fast-navigation"
+    data-dashboard="{{ route('dashboard') }}"
+    data-reports="{{ route('user.reports.index') }}"
+    data-claims="{{ route('user.claims.index') }}"
+    data-account="{{ route('user.account.index') }}"
+></script>
+<script src="{{ asset('js/user/fb-fast-navigation.js') }}?v=20261203-user-fast-nav-fix3" defer></script>
+
 </body>
 </html>
+
+
+

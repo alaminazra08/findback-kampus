@@ -49,7 +49,6 @@ class MyClaimController extends Controller
                 'claims.returned_at',
                 'items.title as item_title',
                 'items.type as item_type',
-                'items.category',
                 'items.location',
                 'items.photo_path as item_photo',
             ]);
@@ -59,7 +58,6 @@ class MyClaimController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('items.title', 'like', "%{$search}%")
-                    ->orWhere('items.category', 'like', "%{$search}%")
                     ->orWhere('items.location', 'like', "%{$search}%");
             });
         }

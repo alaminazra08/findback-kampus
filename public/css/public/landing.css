@@ -1711,3 +1711,116 @@ p {
         transform: none;
     }
 }
+
+
+/* Website resmi FST — konsisten dengan ikon media sosial lainnya. */
+.social-logo-website {
+    background: #fff;
+    padding: 1px;
+    box-sizing: border-box;
+    object-fit: contain;
+}
+.social-links a {
+    min-height: 32px;
+    max-width: 100%;
+}
+.social-links a span {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+    .footer-social,
+    .social-links {
+        min-width: 0;
+    }
+    .social-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 12px 14px;
+    }
+    .social-links a {
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+        line-height: 1.45;
+    }
+    .social-links a span {
+        min-width: 0;
+    }
+}
+@media (max-width: 380px) {
+    .social-links {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+    .social-links a {
+        width: fit-content;
+        max-width: 100%;
+    }
+}
+
+
+/* Footer media sosial: dua kolom seimbang pada desktop dan mobile. */
+.footer-social {
+    min-width: 0;
+}
+.social-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 10px;
+    width: 100%;
+}
+.social-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 32px;
+    line-height: 1.4;
+}
+.social-links a span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.social-logo-website {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    padding: 1px;
+    background: #fff;
+    box-sizing: border-box;
+    object-fit: contain;
+}
+@media (max-width: 768px) {
+    .footer-social {
+        width: 100%;
+    }
+    .social-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 10px;
+    }
+    .social-links a {
+        font-size: 12px;
+        gap: 7px;
+    }
+}
+@media (max-width: 340px) {
+    .social-links {
+        column-gap: 8px;
+    }
+    .social-links a {
+        font-size: 11px;
+        gap: 6px;
+    }
+    .social-logo,
+    .social-logo-website {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+    }
+}

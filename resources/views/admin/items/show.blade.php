@@ -2,10 +2,11 @@
 @section('title', 'Detail Barang')
 @section('page-styles')
     <link rel="stylesheet" href="{{ asset('css/admin/claim-proof-modal.css') }}?v=17">
-    <link rel="stylesheet" href="{{ asset('css/admin/verification-detail-card.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/admin/verification-detail-card.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/detail-back.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/report-history-timeline.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/item-detail-history.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/user/report-resolution.css') }}?v=1">
 @endsection
 
 @section('content')
@@ -27,9 +28,11 @@
             </div>
             <span class="fb-items-badge status-{{ $item->status }}">{{ \App\Support\WorkflowStatus::report($item->status) }}</span>
         </div>
-        <div @class(['fb-v-card-body', 'has-photo' => $item->photo_path])>
+        <div class="fb-v-card-body has-photo">
             @if ($item->photo_path)
-                @include('admin.partials.report-main-photo', ['reportPhotoUrl' => \Illuminate\Support\Facades\Storage::url($item->photo_path)])
+                @include('admin.partials.report-main-photo', ['reportPhotoUrl' => '/storage/' . ltrim($item->photo_path, '/')])
+            @else
+                <div class="fb-v-main-photo fb-v-photo-placeholder" role="img" aria-label="Foto barang belum tersedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h3l2-2h4l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12" r="3"/></svg><strong>Foto belum tersedia</strong><small>Pelapor tidak melampirkan foto.</small></div>
             @endif
             <div class="fb-v-card-facts">
                 <dl class="fb-item-card-facts">
@@ -57,6 +60,25 @@
             </div>
         </div>
         </section>
+
+        @if ($item->type === 'lost' && $item->status === 'returned' && $item->resolution_photo_path)
+            <section class="fb-items-panel fb-admin-resolution-panel" aria-labelledby="fb-resolution-admin-title">
+                <div class="fb-items-panel-head">
+                    <div><h2 id="fb-resolution-admin-title">Bukti Barang Telah Diterima</h2><p>Konfirmasi selesai dari pemilik laporan, tanpa pemeriksaan admin.</p></div>
+                    <span class="fb-items-badge status-returned">Selesai</span>
+                </div>
+                <div class="fb-admin-resolution-content">
+                    <a href="{{ '/storage/' . ltrim($item->resolution_photo_path, '/') }}" target="_blank" rel="noopener">
+                        <img src="{{ '/storage/' . ltrim($item->resolution_photo_path, '/') }}" alt="Bukti barang telah diterima pemilik" loading="lazy">
+                    </a>
+                    <div>
+                        <strong>Keterangan penerimaan</strong>
+                        <p>{{ $item->resolution_description }}</p>
+                        <small>Dikonfirmasi oleh {{ $item->reporter?->name ?? 'Pemilik laporan' }} · {{ $item->resolution_confirmed_at?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') }} WIB</small>
+                    </div>
+                </div>
+            </section>
+        @endif
 
         <section class="fb-admin-item-history" aria-label="Riwayat aktivitas barang">
             @include('shared.report-history', [

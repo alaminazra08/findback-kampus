@@ -1,12 +1,9 @@
-document.getElementById("report-revision-form")?.addEventListener("submit", function () {
-    var b = this.querySelector("button[type=submit]");
-    b.disabled = true;
-    b.textContent = "Mengirim perbaikan…";
-});
+// Legacy page helper kept safe for older cached templates.
+// Never target the first button in the form: that is the Cancel button.
 window.addEventListener("pageshow", function () {
-    var b = document.querySelector("#report-revision-form button");
-    if (b) {
-        b.disabled = false;
-        b.textContent = "Kirim Ulang untuk Pemeriksaan";
-    }
+    var button = document.querySelector("#report-revision-form [data-revision-submit]");
+    if (!button) return;
+    button.classList.remove("is-loading");
+    var label = button.querySelector("[data-submit-label]");
+    if (label) label.textContent = "Kirim Perbaikan";
 });

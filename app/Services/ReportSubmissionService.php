@@ -21,14 +21,16 @@ class ReportSubmissionService
             if ($photo) {
                 $photoPath = $photo->store('reports/' . $type, 'public');
             }
-            if (!$photoPath) {
+            if ($photo && !$photoPath) {
                 throw new \RuntimeException('Foto gagal disimpan.');
+            }
+            if ($type === 'found' && !$photoPath) {
+                throw new \RuntimeException('Foto barang wajib diunggah untuk laporan Barang Ditemukan.');
             }
             return DB::transaction(function () use ($reporter, $type, $data, $photoPath) {
                 $item = LostFoundItem::create([
                     'user_id' => $reporter->id,
                     'title' => $data['title'],
-                    'category' => $data['category'] ?? 'Lainnya',
                     'type' => $type,
                     'location' => $data['location'],
                     'event_date' => $data['event_date'],

@@ -24,7 +24,7 @@
                 @if ($claim->item?->photo_path)
                     <a class="fb-claim-photo-trigger" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($claim->item->photo_path) }}" data-claim-preview="Foto Barang" aria-haspopup="dialog" aria-label="Perbesar foto barang" title="Perbesar foto barang"><img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($claim->item->photo_path) }}" alt="Foto barang" loading="lazy"><span class="fb-claim-photo-label" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span></a>
                 @else
-                    <span class="fb-claim-item-placeholder" aria-hidden="true">K{{ $claim->id }}</span>
+                    <span class="fb-claim-item-placeholder" role="img" aria-label="Foto barang belum tersedia">@include('user.components.icon', ['icon' => 'box'])<small>Foto belum tersedia</small></span>
                 @endif
                 <div><h2>{{ $claim->item?->title ?? 'Barang tidak tersedia' }}</h2><p class="fb-claim-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>{{ $claim->item?->type === 'lost' ? 'Barang hilang' : 'Barang ditemukan' }}</p><p class="fb-claim-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ $claim->item?->location ?? 'Lokasi tidak tersedia' }}</p></div>
             </div>

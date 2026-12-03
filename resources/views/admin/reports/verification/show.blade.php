@@ -8,8 +8,9 @@
     <link rel="stylesheet" href="{{ asset('css/admin/findback-detail-compact.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/findback-detail-responsive-pm.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/findback-detail-cards-spaced.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/admin/verification-detail-card.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/admin/verification-detail-card.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/detail-back.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/verification-revision-table.css') }}?v=4">
 @endsection
 
 @section('content')
@@ -50,9 +51,11 @@
                     </div><span
                         class="fb-v-status status-{{ $item->status }}">{{ \App\Support\WorkflowStatus::reports()[$item->status] ?? $item->status }}</span>
                 </div>
-                <div @class(['fb-v-card-body', 'has-photo' => $item->photo_path])>
+                <div class="fb-v-card-body has-photo">
                     @if ($item->photo_path)
                         @include('admin.partials.report-main-photo')
+                    @else
+                        <div class="fb-v-main-photo fb-v-photo-placeholder" role="img" aria-label="Foto barang belum tersedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h3l2-2h4l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12" r="3"/></svg><strong>Foto belum tersedia</strong><small>Pelapor tidak melampirkan foto.</small></div>
                     @endif
                     <div class="fb-v-card-facts">
                         <dl class="fb-v-facts">
@@ -93,7 +96,9 @@
                         </div>
                     </div>
                 </div>
-                @php($openRevision = $item->status === 'pending' ? $item->revisions->firstWhere('closed_at', null) : null)
+                @php
+                    $openRevision = $item->status === 'pending' ? $item->revisions->firstWhere('closed_at', null) : null;
+                @endphp
                 <section class="fb-v-decision fb-v-card-decision">
                     @if ($item->status === 'pending' && !$openRevision)
                         <h2>Keputusan Administrator</h2>
@@ -215,49 +220,68 @@
                                 <p>{{ $response->response_note }}</p>
                             </div>
                         @endif
-                        <div class="fb-repair-changes">
-                            @foreach (['title' => 'Nama barang', 'category' => 'Kategori', 'location' => 'Lokasi', 'event_date' => 'Tanggal kejadian', 'description' => 'Deskripsi', 'photo_path' => 'Foto'] as $key => $label)
-                                @if (($response->before_data[$key] ?? null) !== ($response->after_data[$key] ?? null))
-                                    <div class="fb-repair-change">
-                                        <h3>{{ $label }}</h3>
-                                        <div class="fb-repair-compare">
-                                            @foreach (['before' => 'Sebelum', 'after' => 'Sesudah'] as $side => $sideLabel)
-                                                @php($value = $side === 'before' ? $response->before_data[$key] ?? null : $response->after_data[$key] ?? null)
-                                                <div class="fb-repair-value {{ $side === 'after' ? 'is-after' : '' }}">
-                                                    <span class="fb-repair-label">{{ $sideLabel }}</span>
-                                                    @if ($key === 'photo_path')
-                                                        @if ($value)
-                                                            <a href="{{ asset('storage/' . ltrim($value, '/')) }}"
-                                                                class="fb-repair-photo-link" data-fb-proof-open="fb-proof-dialog"
-                                                                data-fb-proof-title="Foto {{ $sideLabel }} Perbaikan"
-                                                                aria-haspopup="dialog" aria-controls="fb-proof-dialog"
-                                                                aria-label="Perbesar foto {{ strtolower($sideLabel) }} perbaikan">
-                                                                <img src="{{ asset('storage/' . ltrim($value, '/')) }}"
-                                                                    alt="Foto barang {{ strtolower($sideLabel) }} perbaikan"
-                                                                    loading="lazy">
-                                                                <span>
-                                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                                        stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round">
-                                                                        <circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>
-                                                                    </svg>
-                                                                    Perbesar Foto
-                                                                </span>
-                                                            </a>
-                                                        @else
-                                                            <p class="fb-repair-empty">Tidak ada foto</p>
-                                                        @endif
-                                                    @else
-                                                        <p class="fb-repair-text">
-                                                            {{ is_array($value) ? json_encode($value, JSON_UNESCAPED_UNICODE) : $value ?? 'Tidak tersedia' }}
-                                                        </p>
-                                                    @endif
-                                                </div>
-                                            @endforeach
-                                        </div>
+                        @php
+                            $revisionFields = [
+                                'title' => 'Nama barang',
+                                'location' => 'Lokasi',
+                                'event_date' => 'Tanggal kejadian',
+                                'description' => 'Deskripsi',
+                            ];
+                            $changedRevisionFields = collect($revisionFields)->filter(function ($label, $key) use ($response) {
+                                return ($response->before_data[$key] ?? null) !== ($response->after_data[$key] ?? null);
+                            });
+                            $photoChanged = ($response->before_data['photo_path'] ?? null) !== ($response->after_data['photo_path'] ?? null);
+                        @endphp
+                        @if ($changedRevisionFields->isNotEmpty())
+                            <div class="fb-revision-table-wrap">
+                                <div class="fb-revision-table" role="table" aria-label="Perbandingan data sebelum dan sesudah perbaikan">
+                                    <div class="fb-revision-row fb-revision-header" role="row">
+                                        <div class="fb-revision-attribute" role="columnheader">Data yang diubah</div>
+                                        <div class="fb-revision-before" role="columnheader">Sebelum</div>
+                                        <div class="fb-revision-after" role="columnheader">Sesudah</div>
                                     </div>
-                                @endif
-                            @endforeach
-                        </div>
+                                    @foreach ($changedRevisionFields as $key => $label)
+                                        @php
+                                            $beforeValue = $response->before_data[$key] ?? null;
+                                            $afterValue = $response->after_data[$key] ?? null;
+                                            $beforeText = is_array($beforeValue) ? json_encode($beforeValue, JSON_UNESCAPED_UNICODE) : ($beforeValue ?? 'Tidak tersedia');
+                                            $afterText = is_array($afterValue) ? json_encode($afterValue, JSON_UNESCAPED_UNICODE) : ($afterValue ?? 'Tidak tersedia');
+                                        @endphp
+                                        <div class="fb-revision-row" role="row">
+                                            <div class="fb-revision-attribute" role="rowheader">{{ $label }}</div>
+                                            <div class="fb-revision-before" role="cell"><span class="fb-revision-mobile-label">Sebelum</span><p>{{ $beforeText }}</p></div>
+                                            <div class="fb-revision-after" role="cell"><span class="fb-revision-mobile-label">Sesudah</span><p>{{ $afterText }}</p></div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+                        @if ($photoChanged)
+                            <section class="fb-revision-photos" aria-label="Perbandingan foto sebelum dan sesudah perbaikan">
+                                <h3>Foto</h3>
+                                <div class="fb-revision-photo-grid">
+                                    @foreach (['before' => 'Sebelum', 'after' => 'Sesudah'] as $side => $sideLabel)
+                                        @php($photoValue = $side === 'before' ? $response->before_data['photo_path'] ?? null : $response->after_data['photo_path'] ?? null)
+                                        <div class="fb-revision-photo-card {{ $side === 'after' ? 'is-after' : '' }}">
+                                            <span class="fb-revision-photo-label">{{ $sideLabel }}</span>
+                                            @if ($photoValue)
+                                                <a href="{{ asset('storage/' . ltrim($photoValue, '/')) }}"
+                                                    class="fb-repair-photo-link" data-fb-proof-open="fb-proof-dialog"
+                                                    data-fb-proof-title="Foto {{ $sideLabel }} Perbaikan"
+                                                    aria-haspopup="dialog" aria-controls="fb-proof-dialog"
+                                                    aria-label="Perbesar foto {{ strtolower($sideLabel) }} perbaikan">
+                                                    <img src="{{ asset('storage/' . ltrim($photoValue, '/')) }}"
+                                                        alt="Foto barang {{ strtolower($sideLabel) }} perbaikan" loading="lazy">
+                                                    <span>⌕ &nbsp;Perbesar Foto</span>
+                                                </a>
+                                            @else
+                                                <p class="fb-repair-empty">Tidak ada foto</p>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </section>
+                        @endif
                     </section>
                 @endforeach
             </div>

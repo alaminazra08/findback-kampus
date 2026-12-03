@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/hover-consistency.css') }}?v=20261115-6">
     <link rel="stylesheet" href="{{ asset('css/admin/hover-line.css') }}?v=20261115-7">
     <link rel="stylesheet" href="{{ asset('css/admin/verification-stats-grid-v40.css') }}?v=40">
+    <link rel="stylesheet" href="{{ asset('css/admin/verification-revision-responsive-v13.css') }}?v=13">
 @endsection
 
 @section('content')

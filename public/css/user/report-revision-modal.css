@@ -1,0 +1,328 @@
+/* Compact revision launcher and modal; scoped to the user report detail page. */
+.fb-report-compact .fb-revision-launch-card{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:14px 16px;border:1px solid #efd8e1;border-radius:15px;background:#fff;min-width:0}
+.fb-report-compact .fb-revision-launch-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#fbedf2;color:#970d43}
+.fb-report-compact .fb-revision-launch-icon svg,.fb-report-compact .fb-revision-open-button svg{width:19px;height:19px}
+.fb-report-compact .fb-revision-launch-copy{display:grid;gap:3px;min-width:0;flex:1}
+.fb-report-compact .fb-revision-launch-copy strong{font-size:14px;color:#68102f}
+.fb-report-compact .fb-revision-launch-copy span{font-size:12px;line-height:1.45;color:#796b72}
+.fb-report-compact .fb-revision-open-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:0;border-radius:10px;background:linear-gradient(110deg,#850d36,#b01452);color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 5px 14px #8b12351c}
+.fb-report-compact .fb-revision-open-button:hover,.fb-report-compact .fb-revision-submit:hover{filter:brightness(1.06)}
+.fb-revision-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.fb-revision-modal.is-open{display:flex}
+.fb-revision-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(35,12,23,.58);backdrop-filter:blur(3px);cursor:default}
+.fb-revision-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(100%,760px);max-height:min(90vh,820px);overflow:hidden;border:1px solid #ead9df;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(35,8,20,.28);outline:none}
+.fb-revision-modal-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;background:linear-gradient(110deg,#710c2c,#a30f48);color:#fff;flex:0 0 auto}
+.fb-revision-modal-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.fb-revision-modal-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18}
+.fb-revision-modal-icon svg{width:21px;height:21px}
+.fb-revision-modal-heading h2{margin:0;font-size:19px;line-height:1.25;color:#fff}
+.fb-revision-modal-heading p{margin:3px 0 0;font-size:12px;line-height:1.4;color:#f9e8ef}
+.fb-revision-modal-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff14;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.fb-revision-modal-content{padding:14px 18px 16px;overflow:auto;overscroll-behavior:contain}
+.fb-revision-feedback{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;padding:10px 12px;border:1px solid #f0d2dc;border-radius:11px;background:#fff5f7}
+.fb-revision-feedback-icon{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#f8dfe7;color:#8f123e;font-weight:800}
+.fb-revision-feedback strong{display:block;color:#6f1232;font-size:12px}
+.fb-revision-feedback p{margin:3px 0 0;color:#59434c;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.fb-revision-feedback small{display:block;margin-top:4px;color:#8b7480;font-size:10px}
+.fb-revision-modal-hint{margin:0 0 12px;color:#766873;font-size:11px;line-height:1.5}
+.fb-revision-form{display:grid;gap:12px}
+.fb-revision-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fb-revision-field{display:grid;align-content:start;gap:5px;min-width:0;color:#492638;font-size:12px;font-weight:700}
+.fb-revision-field>span b{color:#a20d42}
+.fb-revision-field>span small{font-size:10px;font-weight:500;color:#8b7a82}
+.fb-revision-field input:not([type=file]),.fb-revision-field textarea{width:100%;box-sizing:border-box;min-height:39px;padding:9px 11px;border:1px solid #e2d6dc;border-radius:9px;background:#fff;color:#33242b;font-family:inherit;font-size:13px;font-weight:400;outline:none}
+.fb-revision-field textarea{min-height:70px;resize:vertical;line-height:1.45}
+.fb-revision-field input:focus,.fb-revision-field textarea:focus{border-color:#a30f48;box-shadow:0 0 0 3px #a30f4812}
+.fb-revision-field-full{grid-column:1/-1}
+.fb-revision-photo-row{display:flex;align-items:stretch;gap:10px;min-width:0}
+.fb-revision-current-photo{display:grid;justify-items:center;gap:3px;flex:0 0 72px}
+.fb-revision-current-photo img{width:62px;height:62px;object-fit:cover;border:1px solid #eadde2;border-radius:9px}
+.fb-revision-current-photo small{font-size:9px;color:#84747c}
+.fb-revision-upload{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0;min-height:66px;padding:8px 12px;border:1px dashed #d9b7c5;border-radius:10px;background:#fffafd;color:#8f1240;text-align:center;cursor:pointer}
+.fb-revision-upload svg{width:20px;height:20px;flex:0 0 20px}
+.fb-revision-upload strong{font-size:12px}
+.fb-revision-upload small{font-size:10px;color:#8b7a82}
+.fb-revision-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fb-revision-confirm{display:flex;align-items:flex-start;gap:8px;color:#5f4b55;font-size:11px;line-height:1.45;cursor:pointer}
+.fb-revision-confirm input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#970d43}
+.fb-revision-modal-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:10px;border-top:1px solid #f0e7eb}
+.fb-revision-cancel,.fb-revision-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:41px;padding:0 17px;border-radius:10px;font-size:12px;font-weight:750;cursor:pointer}
+.fb-revision-cancel{border:1px solid #e3d5dc;background:#fff;color:#6d5260}
+.fb-revision-submit{border:0;background:linear-gradient(110deg,#850d36,#b01452);color:#fff;box-shadow:0 5px 14px #8b12351c}
+.fb-revision-submit svg{width:16px;height:16px}
+body.fb-revision-modal-open{overflow:hidden}
+@media(max-width:640px){
+ .fb-report-compact .fb-revision-launch-card{align-items:flex-start;flex-wrap:wrap;padding:12px}
+ .fb-report-compact .fb-revision-launch-copy{flex-basis:calc(100% - 58px)}
+ .fb-report-compact .fb-revision-open-button{width:100%;min-height:42px}
+ .fb-revision-modal{padding:8px;align-items:flex-end}
+ .fb-revision-dialog{width:100%;max-height:94vh;border-radius:16px 16px 12px 12px}
+ .fb-revision-modal-header{padding:12px 14px}
+ .fb-revision-modal-heading h2{font-size:17px}
+ .fb-revision-modal-content{padding:12px 14px 14px}
+ .fb-revision-fields{grid-template-columns:minmax(0,1fr);gap:10px}
+ .fb-revision-field-full{grid-column:auto}
+ .fb-revision-modal-actions{display:grid;grid-template-columns:.75fr 1.5fr}
+ .fb-revision-cancel,.fb-revision-submit{padding:0 9px;font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fb-revision-dialog{animation:fbRevisionIn .16s ease-out}
+ @keyframes fbRevisionIn{from{opacity:.7;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+
+
+/* UI refinement: launcher is now part of the report information card. */
+.fb-report-compact .fb-detail-information > .fb-revision-launch-card{
+    margin:14px 0 0;
+    padding:12px 14px;
+    border-color:#ead2dc;
+    background:linear-gradient(135deg,#fffafd 0%,#fff 100%);
+}
+.fb-report-compact .fb-detail-information > .fb-revision-launch-card .fb-revision-launch-icon{
+    width:38px;height:38px;flex-basis:38px;
+}
+.fb-report-compact .fb-revision-open-button{
+    min-height:40px;
+}
+.fb-revision-modal-content{
+    scrollbar-gutter:stable;
+}
+.fb-revision-modal-actions{
+    position:sticky;
+    bottom:-16px;
+    z-index:3;
+    margin:0 -2px -2px;
+    padding:12px 2px 2px;
+    background:linear-gradient(to bottom,rgba(255,255,255,.92),#fff 22%);
+}
+.fb-revision-photo-row{
+    display:block;
+}
+.fb-revision-upload{
+    width:100%;
+    min-height:58px;
+    box-sizing:border-box;
+}
+@media(max-width:640px){
+    .fb-report-compact .fb-detail-information > .fb-revision-launch-card{
+        align-items:center;
+        flex-wrap:nowrap;
+        gap:9px;
+        padding:10px;
+    }
+    .fb-report-compact .fb-detail-information > .fb-revision-launch-card .fb-revision-launch-icon{
+        width:34px;height:34px;flex-basis:34px;
+    }
+    .fb-report-compact .fb-detail-information > .fb-revision-launch-card .fb-revision-launch-copy{
+        flex:1 1 auto;
+        min-width:0;
+    }
+    .fb-report-compact .fb-detail-information > .fb-revision-launch-card .fb-revision-launch-copy strong{
+        font-size:12px;
+    }
+    .fb-report-compact .fb-detail-information > .fb-revision-launch-card .fb-revision-launch-copy span{
+        font-size:10.5px;
+    }
+    .fb-report-compact .fb-detail-information > .fb-revision-launch-card .fb-revision-open-button{
+        flex:0 0 auto;
+        width:auto;
+        min-height:38px;
+        padding:0 10px;
+        gap:5px;
+        font-size:11px;
+    }
+    .fb-revision-modal-actions{
+        bottom:-14px;
+        grid-template-columns:.7fr 1.5fr;
+        padding-top:10px;
+    }
+}
+
+
+/* Modal refinement: compact live character counter for item description. */
+.fb-revision-textarea-wrap{
+    position:relative;
+    min-width:0;
+}
+.fb-revision-textarea-wrap textarea{
+    display:block;
+    padding-bottom:25px !important;
+}
+.fb-revision-description-counter{
+    display:block;
+    margin-top:4px;
+    text-align:right;
+    color:#8b7a82;
+    font-size:10px;
+    line-height:1.3;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+}
+.fb-revision-description-counter.is-limit{
+    color:#b4234b;
+    font-weight:700;
+}
+
+
+/* Final compact revision modal: remove explanatory filler and keep both counters inside fields. */
+.fb-revision-modal-content{padding:12px 16px 12px}
+.fb-revision-form{gap:9px}
+.fb-revision-fields{gap:8px 10px}
+.fb-revision-field{gap:4px}
+.fb-revision-field input:not([type=file]){min-height:36px;padding:7px 10px}
+.fb-revision-field textarea{min-height:66px;height:66px;padding:8px 10px 24px!important;resize:vertical}
+.fb-revision-counter-wrap{position:relative;min-width:0}
+.fb-revision-counter-wrap textarea{display:block;width:100%;box-sizing:border-box;padding-right:58px!important;padding-bottom:23px!important}
+.fb-revision-counter-wrap .fb-revision-description-counter{
+    position:absolute;right:10px;bottom:7px;margin:0;padding:0 2px;
+    background:rgba(255,255,255,.94);font-size:10px;line-height:1.2;
+    color:#8b7a82;font-variant-numeric:tabular-nums;pointer-events:none
+}
+.fb-revision-counter-wrap .fb-revision-description-counter.is-limit{color:#b4234b;font-weight:700}
+.fb-revision-upload{min-height:48px;padding:6px 10px}
+.fb-revision-modal-actions{padding-top:8px}
+.fb-revision-submit{min-width:150px}
+.fb-revision-cancel{min-width:84px}
+@media(max-width:640px){
+    .fb-revision-modal{padding:6px;align-items:center}
+    .fb-revision-dialog{max-height:96dvh;border-radius:14px;max-width:520px}
+    .fb-revision-modal-header{padding:9px 12px}
+    .fb-revision-modal-icon{width:34px;height:34px;flex-basis:34px}
+    .fb-revision-modal-heading{gap:9px}
+    .fb-revision-modal-heading h2{font-size:16px}
+    .fb-revision-modal-heading p{font-size:11px;line-height:1.3}
+    .fb-revision-modal-close{width:32px;height:32px;flex-basis:32px}
+    .fb-revision-modal-content{padding:9px 11px 10px}
+    .fb-revision-form{gap:7px}
+    .fb-revision-fields{grid-template-columns:minmax(0,1fr);gap:9px}
+    .fb-revision-field-full{grid-column:auto}
+    .fb-revision-field{font-size:11px;gap:3px}
+    .fb-revision-field input:not([type=file]){min-height:34px;padding:6px 8px;font-size:12px}
+    .fb-revision-field textarea{min-height:58px;height:58px;font-size:12px}
+    .fb-revision-upload{min-height:42px;gap:4px}
+    .fb-revision-upload svg{width:17px;height:17px;flex-basis:17px}
+    .fb-revision-upload strong{font-size:11px}
+    .fb-revision-upload small{font-size:9px}
+    .fb-revision-confirm{font-size:10px;gap:6px}
+    .fb-revision-modal-actions{display:flex;gap:7px;padding-top:7px}
+    .fb-revision-cancel,.fb-revision-submit{min-height:38px;padding:0 10px;font-size:11px}
+    .fb-revision-submit{flex:1;min-width:0}
+    .fb-revision-cancel{flex:0 0 76px;min-width:76px}
+}
+
+
+/* Immediate upload validation: errors are visible beside the upload control. */
+.fb-resolution-file-error{
+    display:block;
+    margin-top:6px;
+    padding:8px 10px;
+    border:1px solid #f0c9d2;
+    border-radius:9px;
+    background:#fff4f5;
+    color:#a51d45;
+    font-size:11px;
+    line-height:1.45;
+    font-weight:650;
+}
+.fb-resolution-file-error[hidden]{display:none}
+.fb-revision-submit:disabled,
+.fb-resolution-submit:disabled{
+    opacity:.48;
+    cursor:not-allowed;
+    filter:saturate(.55);
+    box-shadow:none;
+}
+.fb-revision-submit.is-loading{opacity:.75;cursor:wait}
+@media(max-width:640px){
+    .fb-revision-modal-actions{
+        display:grid;
+        grid-template-columns:minmax(76px,.65fr) minmax(0,1.5fr);
+        align-items:stretch;
+    }
+    .fb-revision-cancel,.fb-revision-submit{
+        min-width:0;
+        width:100%;
+        white-space:normal;
+        text-align:center;
+        line-height:1.25;
+    }
+}
+
+
+/* Make the minimum response-note requirement visible before submit. */
+.fb-revision-counter-wrap .fb-revision-description-counter.is-minimum{
+    right:10px;left:auto;bottom:7px;text-align:right;color:#b4234b;font-weight:700;
+    max-width:calc(100% - 20px);white-space:normal;
+}
+
+/* Final responsive validation polish */
+.fb-revision-dialog,
+.fb-revision-modal-content,
+.fb-revision-form,
+.fb-revision-fields{min-width:0;max-width:100%;box-sizing:border-box}
+.fb-revision-field input:not([type=file]),
+.fb-revision-field textarea{max-width:100%;min-width:0}
+.fb-revision-submit:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:640px){
+    .fb-revision-modal{padding:6px}
+    .fb-revision-dialog{width:100%;max-width:520px;max-height:96dvh}
+    .fb-revision-fields{grid-template-columns:minmax(0,1fr)}
+    .fb-revision-field-full{grid-column:auto}
+    .fb-revision-modal-actions{grid-template-columns:minmax(76px,.65fr) minmax(0,1.5fr)}
+    .fb-revision-cancel,.fb-revision-submit{min-height:40px;white-space:normal}
+}
+
+
+/* Mobile UX: open the revision form as a bottom sheet, not a centered dialog. */
+@media (max-width: 640px) {
+    .fb-revision-modal {
+        align-items: flex-end !important;
+        justify-content: center;
+        padding: 0 6px max(env(safe-area-inset-bottom), 6px) !important;
+    }
+    .fb-revision-dialog {
+        width: 100%;
+        max-width: 520px;
+        max-height: min(90dvh, 760px);
+        margin: 0;
+        border-radius: 16px 16px 0 0;
+        transform-origin: bottom center;
+    }
+    .fb-revision-modal-content {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+    .fb-revision-modal-actions {
+        position: sticky;
+        bottom: -10px;
+        background: linear-gradient(to bottom, rgba(255,255,255,.96), #fff 24%);
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+}
+
+
+/* Consistent field icons for revision form. */
+.fb-revision-input-wrap{position:relative;display:block;min-width:0}
+.fb-revision-input-wrap>.cu-icon{position:absolute;left:11px;top:10px;width:17px;height:17px;color:#8f1240;pointer-events:none}
+.fb-revision-input-wrap input:not([type=file]),
+.fb-revision-input-wrap textarea{padding-left:36px!important}
+.fb-revision-input-wrap input[type=date]{padding-right:38px!important}
+.fb-revision-input-wrap-textarea>.cu-icon{top:11px}
+@media(max-width:640px){
+    .fb-revision-input-wrap>.cu-icon{left:10px;top:9px;width:16px;height:16px}
+    .fb-revision-input-wrap input:not([type=file]),
+    .fb-revision-input-wrap textarea{padding-left:34px!important}
+}
+
+
+/* Final alignment for all fields in the correction modal. */
+.fb-revision-input-wrap>.cu-icon{z-index:4;display:block;top:50%;transform:translateY(-50%)}
+.fb-revision-input-wrap input[type="date"]{padding-left:36px!important;padding-right:38px!important}
+.fb-revision-input-wrap-textarea>.cu-icon{top:11px;transform:none}
+.fb-revision-input-wrap-textarea textarea{padding-left:36px!important}
+@media(max-width:640px){
+    .fb-revision-input-wrap input[type="date"]{padding-left:34px!important;padding-right:36px!important}
+    .fb-revision-input-wrap-textarea textarea{padding-left:34px!important}
+}

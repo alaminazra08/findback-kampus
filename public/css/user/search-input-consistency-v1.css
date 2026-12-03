@@ -1,0 +1,77 @@
+/* FindBack Kampus — unified search focus treatment.
+   Prevents the browser's input focus outline from drawing a second border
+   inside the existing search control. Layout, dimensions and search behavior
+   remain owned by each page's existing stylesheet. */
+
+.cu-body :is(
+    .cu-hero-search input,
+    .fbc-search input,
+    .fb-filter-search input,
+    .fb-search-wrap input,
+    .fb-search-field input,
+    .fbp-country-search,
+    input[type="search"]
+):focus,
+.cu-body :is(
+    .cu-hero-search input,
+    .fbc-search input,
+    .fb-filter-search input,
+    .fb-search-wrap input,
+    .fb-search-field input,
+    .fbp-country-search,
+    input[type="search"]
+):focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+}
+
+/* The outer control is the single visible boundary. */
+.cu-body :is(.cu-hero-search, .fbc-search, .fb-filter-search):focus-within {
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+/* Keep one clean border and use a restrained color shift for keyboard focus. */
+.cu-body .cu-hero-search:focus-within {
+    border-color: #a94a69 !important;
+    box-shadow: 0 4px 12px rgba(120, 19, 48, .08) !important;
+}
+
+.cu-body .fb-catalog .fbc-search:focus-within {
+    border-color: var(--fbc-main, #960d3d) !important;
+    box-shadow: 0 2px 6px rgba(24, 34, 48, .04) !important;
+}
+
+.cu-body.fb-activity-page .fb-filter-search:focus-within {
+    border-color: #b34a70 !important;
+    box-shadow: 0 2px 6px rgba(61, 21, 39, .04) !important;
+}
+
+/* Search inputs inside a bordered wrapper must never draw their own frame. */
+.cu-body :is(.cu-hero-search, .fbc-search, .fb-filter-search) > input,
+.cu-body .fb-filter-search input,
+.cu-body .fb-search-wrap input {
+    background-clip: padding-box;
+}
+
+/* Native search decorations should not affect the measured input width. */
+.cu-body input[type="search"]::-webkit-search-decoration,
+.cu-body input[type="search"]::-webkit-search-cancel-button,
+.cu-body input[type="search"]::-webkit-search-results-button,
+.cu-body input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+@media (max-width: 767px) {
+    .cu-body :is(.cu-hero-search, .fbc-search, .fb-filter-search) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .cu-body :is(.cu-hero-search input, .fbc-search input, .fb-filter-search input,
+        .fb-search-wrap input, .fb-search-field input, input[type="search"]) {
+        min-width: 0;
+    }
+}

@@ -1,0 +1,110 @@
+/*
+ * FindBack Kampus — Hero Image Stability
+ * Keeps the dashboard campus photograph in one fixed rendering layer.
+ * Desktop and mobile use deliberate, fixed crops; no parallax, motion or transitions.
+ */
+.fb-home-v4 .cu-hero {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    background-color: #062f23 !important;
+    background-image: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* The photo is painted as its own layer, independent from content layout. */
+.fb-home-v4 .cu-hero::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    background-image:
+        linear-gradient(
+            93deg,
+            rgba(5, 42, 30, .96) 0%,
+            rgba(6, 53, 38, .86) 34%,
+            rgba(8, 46, 33, .54) 70%,
+            rgba(12, 43, 30, .30) 100%
+        ),
+        url("/images/login-fst-premium.jpg") !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: center center, center 66% !important;
+    background-size: cover, cover !important;
+    background-attachment: scroll, scroll !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+    pointer-events: none !important;
+    backface-visibility: hidden !important;
+}
+
+/* Keep the wine accent and all foreground content above the photo. */
+.fb-home-v4 .cu-hero::after {
+    z-index: 1 !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+.fb-home-v4 .cu-hero-copy,
+.fb-home-v4 .cu-hero-caption {
+    position: relative !important;
+    z-index: 2 !important;
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+/* Do not animate the hero when links are swapped by fast navigation. */
+.fb-home-v4,
+.fb-home-v4 .cu-hero,
+.fb-home-v4 .cu-hero *,
+.fb-home-v4 .cu-hero::before,
+.fb-home-v4 .cu-hero::after {
+    view-transition-name: none !important;
+}
+
+@media (max-width: 1050px) {
+    .fb-home-v4 .cu-hero::before {
+        background-position: center center, center 66% !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .fb-home-v4 .cu-hero {
+        min-height: 0 !important;
+    }
+
+    .fb-home-v4 .cu-hero::before {
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(5, 42, 30, .96) 0%,
+                rgba(6, 53, 38, .84) 58%,
+                rgba(8, 46, 33, .72) 100%
+            ),
+            url("/images/login-fst-premium.jpg") !important;
+        background-position: center center, 65% 65% !important;
+        background-size: cover, cover !important;
+    }
+
+    .fb-home-v4 .cu-hero-copy {
+        position: relative !important;
+        z-index: 2 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-home-v4 .cu-hero,
+    .fb-home-v4 .cu-hero::before,
+    .fb-home-v4 .cu-hero::after,
+    .fb-home-v4 .cu-hero * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

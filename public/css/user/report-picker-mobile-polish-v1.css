@@ -1,0 +1,174 @@
+/* FindBack: polished mobile report picker. Desktop navigation is untouched. */
+@media (max-width: 800px) {
+    .cu-mobile-report::backdrop {
+        background: rgb(32 16 24 / 32%);
+        backdrop-filter: blur(1px);
+    }
+
+    .cu-mobile-report[open] {
+        box-sizing: border-box;
+        width: min(100%, 520px);
+        max-height: min(78dvh, 560px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        border-radius: 28px 28px 0 0;
+        box-shadow: 0 -18px 52px rgb(43 15 28 / 20%);
+    }
+
+    .cu-mobile-report-content {
+        gap: 12px;
+        padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .cu-report-sheet-handle {
+        display: block;
+        width: 42px;
+        height: 4px;
+        margin: 0 auto 5px;
+        border-radius: 99px;
+        background: #e7dce1;
+    }
+
+    .cu-report-sheet-heading {
+        min-width: 0;
+    }
+
+    .cu-mobile-report-content header {
+        align-items: center;
+        margin: 0 0 4px;
+    }
+
+    .cu-mobile-report-content h2 {
+        color: #351722;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -.025em;
+        line-height: 1.25;
+    }
+
+    .cu-report-sheet-heading p {
+        margin: 5px 0 0;
+        color: #81727a;
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .cu-mobile-report-content header button {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border: 1px solid #eee2e7;
+        border-radius: 50%;
+        background: #fff;
+        color: #791333;
+        transition: background-color .16s ease, transform .16s ease;
+    }
+
+    .cu-mobile-report-content a {
+        box-sizing: border-box;
+        grid-template-columns: 44px minmax(0, 1fr) 30px;
+        gap: 12px;
+        min-height: 76px;
+        padding: 11px 12px;
+        border-radius: 16px;
+        border: 1px solid #ead4de;
+        background: linear-gradient(110deg, #fff8fa 0%, #fbf0f4 100%);
+        color: #791333;
+        line-height: 1.35;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .cu-mobile-report-content a:last-child {
+        border-color: #d3e4da;
+        background: linear-gradient(110deg, #f7fbf8 0%, #edf6f0 100%);
+        color: #20583f;
+    }
+
+    .cu-mobile-report-content a:active,
+    .cu-mobile-report-content header button:active {
+        transform: scale(.985);
+    }
+
+    .cu-sheet-option-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: #f5e1e9;
+        color: #85163e;
+    }
+
+    .cu-mobile-report-content a:last-child .cu-sheet-option-icon {
+        background: #dfeee5;
+        color: #20583f;
+    }
+
+    .cu-sheet-option-icon .cu-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .cu-sheet-option-copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .cu-sheet-option-copy strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.25;
+    }
+
+    .cu-sheet-option-copy small {
+        display: block;
+        color: #81727a;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.35;
+    }
+
+    .cu-mobile-report-content a:last-child .cu-sheet-option-copy small {
+        color: #65796e;
+    }
+
+    .cu-sheet-arrow {
+        width: 30px;
+        height: 30px;
+        background: rgb(121 19 51 / 7%);
+    }
+
+    .cu-mobile-report-content a:last-child .cu-sheet-arrow {
+        background: rgb(32 88 63 / 8%);
+    }
+}
+
+@media (max-width: 380px) {
+    .cu-mobile-report-content {
+        padding-inline: 15px;
+    }
+
+    .cu-mobile-report-content a {
+        grid-template-columns: 40px minmax(0, 1fr) 28px;
+        gap: 10px;
+        min-height: 72px;
+        padding-inline: 10px;
+    }
+
+    .cu-sheet-option-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .cu-sheet-option-copy strong { font-size: 13px; }
+    .cu-sheet-option-copy small { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cu-mobile-report-content a,
+    .cu-mobile-report-content header button {
+        transition: none !important;
+    }
+}

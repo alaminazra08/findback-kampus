@@ -1,0 +1,57 @@
+/* FindBack - Bukti serah terima: tombol kamera/file */
+.fh-evidence-field{width:100%;min-width:0}
+.fh-evidence-field>label:first-child{display:block;margin-bottom:8px;color:#432235;font-size:13px;font-weight:700;line-height:1.45}
+.fh-evidence-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;width:100%;margin:8px 0 10px}
+.fh-evidence-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:144px;min-width:0;min-height:44px;padding:8px 12px;box-sizing:border-box;border:1px solid #e5cbd6;border-radius:11px;background:#fff;color:#74113b;font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap;cursor:pointer;user-select:none}
+.fh-evidence-camera{background:#851342;color:#fff;border-color:#851342}
+.fh-evidence-action:hover{filter:brightness(.97);box-shadow:0 3px 10px rgba(116,17,59,.09)}
+.fh-evidence-action:focus-visible{outline:3px solid rgba(165,29,85,.24);outline-offset:2px}
+.fh-evidence-action .fh-evidence-icon{display:block;width:17px;height:17px;flex:0 0 17px}
+.fh-evidence-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.fh-evidence-preview{display:grid;grid-template-columns:68px minmax(0,1fr) 34px;align-items:center;gap:10px;width:100%;min-width:0;min-height:86px;margin:10px 0;padding:8px;box-sizing:border-box;border:1px solid #eadde3;border-radius:12px;background:#fff8fb}
+.fh-evidence-preview[hidden],.fh-evidence-preview img[hidden]{display:none!important}
+.fh-evidence-preview img{display:block;width:68px;height:68px;object-fit:cover;object-position:center;border:1px solid #eadde3;border-radius:9px}
+.fh-evidence-preview span{display:-webkit-box;min-width:0;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.45;font-size:13px;font-weight:650;color:#4a2535}
+.fh-evidence-preview button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;border:0;border-radius:50%;background:#f8e8ef;color:#851342;font-size:22px;cursor:pointer}
+@media(max-width:700px){.fh-evidence-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fh-evidence-action{width:100%;min-height:43px;padding:8px 7px;gap:7px;font-size:13px}.fh-evidence-action .fh-evidence-icon{width:16px;height:16px;flex-basis:16px}}
+@media(max-width:340px){.fh-evidence-action{gap:5px;padding-inline:4px;font-size:12px}}
+
+
+/* Kamera langsung untuk bukti serah terima */
+.fh-camera-modal[hidden]{display:none!important}
+.fh-camera-modal{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.fh-camera-backdrop{position:absolute;inset:0;background:rgba(35,10,23,.72);backdrop-filter:blur(5px)}
+.fh-camera-dialog{position:relative;z-index:1;width:min(100%,620px);max-height:min(92vh,850px);overflow:auto;background:#fff;border:1px solid #eadde3;border-radius:18px;box-shadow:0 24px 80px rgba(25,8,17,.3);padding:18px}
+.fh-camera-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.fh-camera-header h3{margin:0;color:#432235;font-size:17px;font-weight:750}
+.fh-camera-header p{margin:5px 0 0;color:#887783;font-size:12px;line-height:1.5}
+.fh-camera-close{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #eadde3;border-radius:10px;background:#fff;color:#851342;font-size:23px;cursor:pointer}
+.fh-camera-view{position:relative;display:flex;align-items:center;justify-content:center;min-height:220px;overflow:hidden;border-radius:13px;background:#1c1117}
+.fh-camera-view video{display:block;width:100%;max-height:62vh;aspect-ratio:4/3;object-fit:contain;background:#1c1117}
+.fh-camera-view video[hidden]{display:none!important}
+.fh-camera-message{padding:28px;color:#fff;text-align:center;font-size:14px;line-height:1.6}
+.fh-camera-message[hidden]{display:none!important}
+.fh-camera-controls{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
+.fh-camera-controls button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 16px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer}
+.fh-camera-cancel{border:1px solid #e5d6de;background:#fff;color:#74113b}
+.fh-camera-capture{border:1px solid #851342;background:#851342;color:#fff}
+.fh-camera-capture:disabled{opacity:.5;cursor:not-allowed}
+.fh-camera-capture svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+body.fh-camera-open{overflow:hidden}
+@media(max-width:600px){
+    .fh-camera-modal{padding:10px}
+    .fh-camera-dialog{width:100%;padding:13px;border-radius:15px}
+    .fh-camera-view{min-height:190px}
+    .fh-camera-view video{max-height:58vh}
+    .fh-camera-controls{display:grid;grid-template-columns:1fr 1fr}
+    .fh-camera-controls button{width:100%;padding:9px 8px}
+}
+
+
+
+/* FindBack: pratinjau dan hasil kamera menggunakan orientasi asli, bukan mirror. */
+.fh-camera-view video,
+#fh-camera-video {
+    transform: none !important;
+    -webkit-transform: none !important;
+}

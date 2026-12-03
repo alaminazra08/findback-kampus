@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\StatisticsController as AdminStatisticsController
 // ============================================================
 
 use App\Http\Controllers\Admin\UserManagementController as AdminUserManagementController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\AuthController;
@@ -84,6 +85,25 @@ Route::middleware('guest')->group(function () {
 });
 
 // ============================================================
+// 02A. EMAIL VERIFICATION
+// ============================================================
+
+Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])
+        ->name('verification.notice');
+
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+});
+
+// Tautan bertanda tangan dapat dibuka dari perangkat lain (misalnya Gmail di HP).
+// Controller akan memverifikasi email lalu membuat sesi login dan mengarahkan ke dashboard sesuai peran.
+Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
+
+// ============================================================
 // 03. AUTHENTICATED ROUTES
 // ============================================================
 
@@ -96,7 +116,7 @@ Route::middleware('auth')->group(function () {
 // 04. USER ROUTES
 // ============================================================
 
-Route::middleware(['auth', 'role:user'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:user'])->group(function () {
     // --------------------------------------------------------
     // 01. DASHBOARD USER
     // --------------------------------------------------------
@@ -162,12 +182,12 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 // --------------------------------------------------------
 
 Route::get('/klaim-saya', [MyClaimController::class, 'index'])
-    ->middleware(['auth', 'role:user'])
+    ->middleware(['auth', 'verified', 'role:user'])
     ->name('user.claims.index');
 
 Route::get('/klaim-saya/{claim}', [MyClaimController::class, 'show'])
     ->whereNumber('claim')
-    ->middleware(['auth', 'role:user'])
+    ->middleware(['auth', 'verified', 'role:user'])
     ->name('user.claims.show');
 
 // ============================================================
@@ -338,10 +358,6 @@ Route::middleware(['auth', 'role:admin', 'admin-tab'])
             ->middleware('throttle:10,1')
             ->name('statistics.export.board');
 
-        // Export CSV
-        Route::get('/statistics/export/csv', [AdminStatisticsController::class, 'exportCsv'])
-            ->middleware('throttle:10,1')
-            ->name('statistics.export.csv');
 
         // Print laporan
         Route::get('/statistics/print', [AdminStatisticsController::class, 'printReport'])
@@ -414,17 +430,7 @@ Route::middleware(['auth', 'role:user'])
         )
             ->middleware('throttle:30,1')
             ->name('store');
-
-        // Mengedit pesan
-        Route::patch(
-            '/messages/{message}',
-            [\App\Http\Controllers\User\ChatController::class, 'update']
-        )
-            ->whereNumber('message')
-            ->middleware('throttle:30,1')
-            ->name('messages.update');
-
-        // Menarik pesan untuk semua
+// Menarik pesan untuk semua
         Route::patch(
             '/messages/{message}/recall',
             [\App\Http\Controllers\User\ChatController::class, 'recall']
@@ -490,6 +496,14 @@ Route::middleware(['auth', 'role:admin', 'admin-tab'])
 
 // User campus experience. Existing admin routes are unchanged.
 Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::post('/laporan-saya/{report}/konfirmasi-selesai', [
+        \App\Http\Controllers\User\CampusController::class,
+        'confirmReportResolved',
+    ])
+        ->whereNumber('report')
+        ->middleware('throttle:5,1')
+        ->name('user.reports.resolve');
+
     Route::post('/laporan-saya/{report}/perbaikan', [
         \App\Http\Controllers\User\ReportRevisionController::class,
         'update',
@@ -497,6 +511,14 @@ Route::middleware(['auth', 'role:user'])->group(function () {
         ->whereNumber('report')
         ->middleware('throttle:6,1')
         ->name('user.reports.revision');
+
+    // Endpoint JSON untuk sinkronisasi countdown tenggat perbaikan pada halaman pengguna.
+    Route::get('/laporan-saya/{report}/tenggat', [
+        \App\Http\Controllers\User\ReportRevisionController::class,
+        'deadline',
+    ])
+        ->whereNumber('report')
+        ->name('user.reports.deadline');
     Route::get('/laporan-saya/{report}', [
         \App\Http\Controllers\User\CampusController::class,
         'report',

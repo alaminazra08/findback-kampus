@@ -34,6 +34,69 @@ class CampusController extends Controller
     }
 
     /**
+     * Pemilik laporan mengonfirmasi barang hilang telah diterima kembali.
+     * Konfirmasi otomatis menyelesaikan laporan tanpa pemeriksaan admin.
+     */
+    public function confirmReportResolved(Request $request, LostFoundItem $report)
+    {
+        abort_unless((int) $report->user_id === (int) $request->user()->id, 404);
+        abort_unless($report->type === 'lost', 404);
+        abort_unless($report->status === 'verified', 409, 'Laporan ini tidak dapat dikonfirmasi selesai.');
+
+        $data = $request->validate([
+            'resolution_photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'resolution_description' => ['required', 'string', 'min:10', 'max:2000'],
+        ], [
+            'resolution_photo.required' => 'Foto barang yang sudah diterima wajib diunggah.',
+            'resolution_photo.image' => 'File bukti harus berupa gambar.',
+            'resolution_photo.mimes' => 'Gunakan foto JPG, PNG, atau WebP.',
+            'resolution_photo.max' => 'Ukuran foto maksimal 5 MB.',
+            'resolution_description.required' => 'Keterangan penerimaan barang wajib diisi.',
+            'resolution_description.min' => 'Keterangan minimal 10 karakter.',
+        ]);
+
+        $path = $request->file('resolution_photo')->store('reports/resolutions', 'public');
+        if (!$path) {
+            throw ValidationException::withMessages([
+                'resolution_photo' => 'Foto bukti gagal disimpan. Silakan coba kembali.',
+            ]);
+        }
+
+        try {
+            DB::transaction(function () use ($request, $report, $data, $path): void {
+                $locked = LostFoundItem::query()->lockForUpdate()->findOrFail($report->id);
+
+                abort_unless((int) $locked->user_id === (int) $request->user()->id, 404);
+                if ($locked->type !== 'lost' || $locked->status !== 'verified') {
+                    throw ValidationException::withMessages([
+                        'resolution_photo' => 'Laporan sudah diproses atau tidak memenuhi syarat untuk diselesaikan.',
+                    ]);
+                }
+
+                $locked->status = 'returned';
+                $locked->resolution_photo_path = $path;
+                $locked->resolution_description = trim($data['resolution_description']);
+                $locked->resolution_confirmed_at = now();
+                $locked->save();
+
+                \App\Support\ReportAudit::record(
+                    $locked,
+                    $request->user(),
+                    'returned',
+                    $locked->resolution_description,
+                );
+            });
+        } catch (\Throwable $exception) {
+            Storage::disk('public')->delete($path);
+            throw $exception;
+        }
+
+        return redirect()
+            ->route('user.reports.show', $report)
+            ->with('success', 'Terima kasih! Laporan berhasil diselesaikan dan bukti penerimaan tersimpan.');
+    }
+
+    /**
      * Memeriksa kelayakan barang untuk diklaim.
      */
     private function eligible(Request $request, LostFoundItem $item): void

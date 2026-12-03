@@ -24,10 +24,12 @@ class ReportRevisionDeadlineNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => $this->finalWarning ? 'Batas perbaikan hari terakhir' : 'Pengingat perbaikan laporan',
+            'title' => $this->finalWarning
+                ? 'Peringatan terakhir: tenggat perbaikan tinggal 3 jam'
+                : 'Pengingat: tenggat perbaikan tinggal 24 jam',
             'message' => $this->finalWarning
-                ? 'Hari ini adalah batas terakhir untuk memperbaiki laporan "'.$this->itemTitle.'". Setelah tenggat berakhir, laporan akan dihapus permanen.'
-                : 'Laporan "'.$this->itemTitle.'" belum diperbaiki. Silakan kirim perbaikan sebelum '.$this->deadline.'.',
+                ? 'Segera perbaiki laporan "'.$this->itemTitle.'". Waktu perbaikan tersisa sekitar 3 jam, sampai '.$this->deadline.'. Setelah tenggat berakhir, laporan akan dihapus permanen sesuai ketentuan.'
+                : 'Laporan "'.$this->itemTitle.'" belum diperbaiki. Waktu perbaikan tersisa sekitar 24 jam. Silakan kirim perbaikan sebelum '.$this->deadline.'.',
             'item_id' => $this->itemId,
             'status' => $this->finalWarning ? 'revision_deadline_final' : 'revision_deadline_reminder',
             'deadline' => $this->deadline,

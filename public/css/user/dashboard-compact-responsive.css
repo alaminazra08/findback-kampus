@@ -110,3 +110,89 @@
  .fb-home-v4 .fb-recent-status .cu-badge {min-height:24px;padding:4px 9px;}
  .fb-home-v4 .fb-recent-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;}
 }
+
+/* HOTFIX: align report type and location consistently in recent activity. */
+.fb-home-v4 .fb-recent-meta {
+    display: grid !important;
+    grid-template-columns: minmax(96px, 104px) minmax(0, 1fr);
+    grid-template-areas: "type location" "date date";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 3px;
+    width: 100%;
+    min-width: 0;
+}
+
+.fb-home-v4 .fb-recent-type {
+    grid-area: type;
+    min-width: 0;
+    white-space: normal;
+}
+
+.fb-home-v4 .fb-recent-location {
+    grid-area: location;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    white-space: normal;
+}
+
+.fb-home-v4 .fb-recent-location .cu-icon {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+}
+
+.fb-home-v4 .fb-recent-location > span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: initial;
+}
+
+.fb-home-v4 .fb-recent-mobile-date {
+    grid-area: date;
+    justify-self: start;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.fb-home-v4 .fb-recent-mobile-date::before {
+    content: none !important;
+}
+
+@media (max-width: 700px) {
+    .fb-home-v4 .fb-recent-meta {
+        grid-template-columns: minmax(92px, 100px) minmax(0, 1fr);
+        column-gap: 7px;
+        row-gap: 3px;
+    }
+
+    .fb-home-v4 .fb-recent-location {
+        justify-self: stretch;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-home-v4 .fb-recent-meta {
+        grid-template-columns: minmax(84px, 92px) minmax(0, 1fr);
+        column-gap: 6px;
+    }
+
+    .fb-home-v4 .fb-recent-type,
+    .fb-home-v4 .fb-recent-location > span {
+        font-size: 10.5px;
+    }
+}
+

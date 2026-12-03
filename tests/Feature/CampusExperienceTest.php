@@ -31,7 +31,6 @@ class CampusExperienceTest extends TestCase
             'type' => $type,
             'status' => $status,
             'location' => 'Perpustakaan FST',
-            'category' => 'Dompet',
             'event_date' => '2026-10-20',
             'description' => 'Dompet dengan jahitan khusus',
         ]);
@@ -150,7 +149,6 @@ class CampusExperienceTest extends TestCase
         $this->actingAs($this->user());
         $data = [
             'title' => 'Kunci motor',
-            'category' => 'Kunci',
             'location' => 'FST Lantai 1',
             'description' => 'Kunci dengan gantungan biru',
             'event_date' => '2026-10-20',

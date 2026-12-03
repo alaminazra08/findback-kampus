@@ -1,0 +1,242 @@
+/*
+ * FindBack Recent Activity Mobile Fix V3
+ * Mobile-only correction: prevent status badge from collapsing into a narrow
+ * grid cell and wrapping each character vertically. Desktop remains unchanged.
+ */
+@media (max-width: 900px) {
+    .fb-home-v4 .fb-recent-panel,
+    .fb-home-v4 .fb-recent-list,
+    .fb-home-v4 .fb-recent-item,
+    .fb-home-v4 .fb-recent-info {
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .fb-home-v4 .fb-recent-item {
+        display: grid !important;
+        grid-template-columns: 36px minmax(0, 1fr) 28px !important;
+        grid-template-areas:
+            "icon info arrow"
+            "icon date arrow"
+            "icon status arrow" !important;
+        grid-template-rows: auto auto auto !important;
+        align-items: center !important;
+        column-gap: 10px !important;
+        row-gap: 6px !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 14px 2px !important;
+    }
+
+    .fb-home-v4 .fb-recent-icon {
+        grid-area: icon !important;
+        align-self: start !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+    }
+
+    .fb-home-v4 .fb-recent-info {
+        grid-area: info !important;
+        display: block !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+    }
+
+    .fb-home-v4 .fb-recent-info > strong {
+        display: block !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+        line-height: 1.4 !important;
+    }
+
+    .fb-home-v4 .fb-recent-meta {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 3px 8px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 4px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    .fb-home-v4 .fb-recent-type {
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+        min-width: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    .fb-home-v4 .fb-recent-location {
+        display: inline-flex !important;
+        flex: 0 1 auto !important;
+        align-items: center !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+    }
+
+    .fb-home-v4 .fb-recent-location .cu-icon {
+        display: block !important;
+        flex: 0 0 14px !important;
+        width: 14px !important;
+        height: 14px !important;
+        margin: 0 !important;
+    }
+
+    .fb-home-v4 .fb-recent-location > span {
+        display: block !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+
+    .fb-home-v4 .fb-recent-date {
+        grid-area: date !important;
+        display: block !important;
+        justify-self: start !important;
+        align-self: center !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+
+    .fb-home-v4 .fb-recent-status {
+        grid-area: status !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        justify-self: start !important;
+        align-self: center !important;
+        width: max-content !important;
+        min-width: max-content !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        writing-mode: horizontal-tb !important;
+    }
+
+    .fb-home-v4 .fb-recent-status .cu-badge {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: max-content !important;
+        max-width: 100% !important;
+        min-height: 26px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 5px 9px !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+        word-break: keep-all !important;
+        writing-mode: horizontal-tb !important;
+        text-align: center !important;
+        line-height: 1.25 !important;
+        font-size: 10.5px !important;
+    }
+
+    .fb-home-v4 .fb-recent-arrow {
+        grid-area: arrow !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        justify-self: end !important;
+        align-self: center !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .fb-home-v4 .fb-recent-panel {
+        padding: 13px !important;
+    }
+
+    .fb-home-v4 .fb-recent-item {
+        grid-template-columns: 34px minmax(0, 1fr) 26px !important;
+        column-gap: 8px !important;
+        row-gap: 6px !important;
+        padding: 13px 1px !important;
+    }
+
+    .fb-home-v4 .fb-recent-icon {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+    }
+
+    .fb-home-v4 .fb-recent-meta {
+        gap: 3px 7px !important;
+        font-size: 10.5px !important;
+    }
+
+    .fb-home-v4 .fb-recent-date {
+        font-size: 10.5px !important;
+    }
+
+    .fb-home-v4 .fb-recent-status .cu-badge {
+        min-height: 24px !important;
+        padding: 4px 8px !important;
+        font-size: 10px !important;
+    }
+
+    .fb-home-v4 .fb-recent-arrow {
+        width: 26px !important;
+        height: 26px !important;
+        min-width: 26px !important;
+    }
+}
+
+@media (max-width: 340px) {
+    .fb-home-v4 .fb-recent-item {
+        grid-template-columns: 32px minmax(0, 1fr) 24px !important;
+        column-gap: 7px !important;
+    }
+
+    .fb-home-v4 .fb-recent-icon {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+
+    .fb-home-v4 .fb-recent-meta {
+        flex-wrap: wrap !important;
+        gap: 3px 6px !important;
+    }
+
+    .fb-home-v4 .fb-recent-status .cu-badge {
+        font-size: 9.5px !important;
+        padding: 4px 7px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-home-v4 .fb-recent-item,
+    .fb-home-v4 .fb-recent-arrow {
+        animation: none !important;
+        transition: none !important;
+    }
+}

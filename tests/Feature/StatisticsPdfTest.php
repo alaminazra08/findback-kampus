@@ -31,7 +31,7 @@ class StatisticsPdfTest extends TestCase
         }
     }
 
-    public function test_real_pdf_downloads_and_three_items_per_tv_page(): void
+    public function test_real_pdf_downloads_and_up_to_six_items_per_tv_page(): void
     {
         $this->actingAs($this->admin());
         foreach (
@@ -78,7 +78,7 @@ class StatisticsPdfTest extends TestCase
         }
         $this->assertStringStartsWith('%PDF-', $binary);
         preg_match_all("/\/Type\s*\/Page\b/", $binary, $matches);
-        $this->assertCount(2, $matches[0]);
+        $this->assertCount(1, $matches[0]);
         $admin = $this->get(route('admin.statistics.export.pdf', ['period' => 'all']));
         $admin->assertOk()->assertHeader('content-type', 'application/pdf')->assertDownload();
         $this->assertStringStartsWith('%PDF-', $admin->getContent());

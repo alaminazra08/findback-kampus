@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/statistics-period-dropdown.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/admin/statistics-dropdown-layer.css') }}?v=6">
     <link rel="stylesheet" href="{{ asset('css/admin/statistics-cards-consistency.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/statistics-recent-pagination.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/statistics-illustration-icons.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/report-cycle.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/dashboard-report-cards.css') }}?v=20261111">
@@ -165,7 +166,7 @@
             </section>
         </div>
 
-        <div class="fs-section-grid fs-secondary-grid fb-stat-no-category">
+        <div class="fs-section-grid fs-secondary-grid">
             <section class="fs-panel">
                 <div class="fs-panel-head">
                     <div>
@@ -206,8 +207,12 @@
                 'date' => \Illuminate\Support\Carbon::parse($report->created_at)->locale('id')->translatedFormat('j M Y'),
             ]),
             'recentTitle' => 'Laporan Terbaru pada Periode Ini',
-            'recentCaption' => 'Periode: ' . $activePeriodLabel . '. Rekap mencakup seluruh laporan pada periode ini.',
-            'recentCountLabel' => $recent->count() . ' dari ' . number_format($total, 0, ',', '.') . ' laporan',
+            'recentCaption' => 'Periode: ' . $activePeriodLabel . '. Seluruh laporan pada periode ini tersedia dan dapat ditelusuri melalui halaman.',
+            'recentCountLabel' => $recentPaginator->total() > 0
+                ? 'Menampilkan ' . number_format($recentPaginator->firstItem(), 0, ',', '.') . '–' . number_format($recentPaginator->lastItem(), 0, ',', '.') . ' dari ' . number_format($recentPaginator->total(), 0, ',', '.') . ' laporan'
+                : '0 laporan',
+            'recentPaginator' => $recentPaginator,
+            'recentPageContext' => true,
             'recentEmpty' => 'Belum ada laporan pada periode ini.',
         ])
         <p class="fs-note">Catatan: jumlah pada tabel klaim dan pencocokan dihitung berdasarkan tanggal pembuatan

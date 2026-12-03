@@ -19,7 +19,9 @@
     <script src="{{ asset('js/pages/auth/admin-tab-login.js') }}"></script>
     @include('partials.findback-brand-theme')
     <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
-    <link rel="stylesheet" href="{{ asset('css/auth/auth-consistency.css') }}?v=20261128-3">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth-consistency.css') }}?v=20261202-auth-foto-adaptif-v2">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth-back-arrow.css') }}?v=20261202-back-arrow-corner-v2">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth-mobile-focus-blur.css') }}?v=20261202-focus-blur-v1">
 </head>
 
 <body class="fb-responsive fb-auth-page fb-login-page">
@@ -40,11 +42,19 @@
     @endif
 
     <main class="fb-auth-shell">
+        <a class="fb-auth-back-mobile-corner" href="{{ route('home') }}" aria-label="Kembali ke beranda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+            </svg>
+        </a>
+
         {{-- Panel kiri khusus Login; gambar tidak berisi teks bawaan. --}}
         <section class="fb-auth-brand fb-login-visual" aria-label="Fakultas Sains dan Teknologi UIN Imam Bonjol Padang">
-            <img class="fb-login-visual__photo" src="{{ asset('images/login-fst-premium.jpg') }}"
-                alt="Gedung Fakultas Sains dan Teknologi dengan langit biru dan ornamen marun" width="1086"
-                height="1448" loading="eager" decoding="async">
+            <img class="fb-login-visual__photo" src="{{ asset('images/login-fst-desktop.jpg') }}"
+                alt="Gedung Fakultas Sains dan Teknologi dengan taman kampus" width="1600"
+                height="900" loading="eager" decoding="async">
             <div class="fb-login-visual__veil" aria-hidden="true"></div>
             <div class="fb-login-visual__top">
                 <span class="fb-login-visual__emblem">
@@ -66,7 +76,7 @@
         </section>
         <section class="fb-auth-content" aria-labelledby="login-title">
             <div class="fb-auth-form-wrap">
-                <a class="fb-auth-back" href="{{ route('home') }}">
+                <a class="fb-auth-back" href="{{ route('home') }}" aria-label="Kembali ke beranda">
                     <span class="fb-auth-back__icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">

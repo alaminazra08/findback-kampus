@@ -327,3 +327,52 @@ body.fb-recovery-is-open {
         transition: none;
     }
 }
+
+
+/* FINDBACK_PASSWORD_RESET_3MIN_RESPONSIVE_V1
+   Dialog recovery: stabil pada desktop, mobile kecil, dan keyboard viewport. */
+.fb-recovery-overlay {
+    box-sizing: border-box;
+    padding: max(12px, env(safe-area-inset-top))  max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    overscroll-behavior: contain;
+}
+.fb-recovery-dialog {
+    box-sizing: border-box;
+    width: min(100%, 470px);
+    max-height: min( calc(100dvh - 32px), 760px );
+    max-height: min( calc(100svh - 32px), 760px );
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+.fb-recovery-dialog *,
+.fb-recovery-dialog *::before,
+.fb-recovery-dialog *::after { box-sizing: border-box; }
+.fb-recovery-dialog .fb-recovery-modal-form,
+.fb-recovery-dialog .fb-recovery-input-wrap { min-width: 0; width: 100%; }
+.fb-recovery-dialog .fb-recovery-send { width: 100%; min-width: 0; }
+@media (max-width: 600px) {
+    .fb-recovery-overlay {
+        place-items: center;
+        padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+    }
+    .fb-recovery-dialog {
+        width: 100%;
+        max-width: 470px;
+        max-height: calc(100dvh - 24px);
+        max-height: calc(100svh - 24px);
+        padding: 26px 20px 22px;
+        border-radius: 22px;
+    }
+    .fb-recovery-dialog .fb-recovery-close { top: 14px; right: 14px; }
+    .fb-recovery-symbol { margin-bottom: 18px; }
+    .fb-recovery-description { margin: 11px 0 22px; }
+    .fb-recovery-input-wrap { min-height: 54px; padding-inline: 13px; }
+    .fb-recovery-send { min-height: 54px; margin-top: 16px; }
+    .fb-recovery-return { margin-top: 16px; }
+}
+@media (max-height: 560px) {
+    .fb-recovery-overlay { place-items: start center; }
+    .fb-recovery-dialog { margin-block: 8px; max-height: calc(100dvh - 16px); }
+}

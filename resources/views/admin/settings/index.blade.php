@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/settings-matching.css') }}?v=7-settings-r1">
     <link rel="stylesheet" href="{{ asset('css/admin/settings-smart-save.css') }}?v=5-settings-r1">
     <link rel="stylesheet" href="{{ asset('css/admin/settings-text-selection.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/settings-deadline-layout.css') }}?v=4-deadline-day-icon">
 @endsection
 
 @section('content')
@@ -80,6 +81,11 @@
             <path d="M12 11v5M12 8h.01"/>
         </symbol>
 
+        <symbol id="fb-i-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M8 3v4M16 3v4M3 10h18"/>
+            <path d="M8 14h3M8 17h6"/>
+        </symbol>
         <symbol id="fb-i-layers" viewBox="0 0 24 24">
             <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
             <path d="m3 12 9 5 9-5"/>
@@ -120,7 +126,7 @@
         <div>
             <p class="fb-settings-kicker">ADMINISTRASI · FINDBACK KAMPUS</p>
             <h1>Pengaturan <span>Sistem</span></h1>
-            <p>Kelola identitas aplikasi dan pencocokan barang.</p>
+            <p>Kelola identitas aplikasi, pencocokan barang, dan tenggat perbaikan laporan.</p>
         </div>
     </div>
 
@@ -194,7 +200,15 @@
                                    value="{{ old('institution_name', $settings['institution_name']) }}">
                         </label>
 
-                        <div class="fb-settings-field fb-settings-logo-field">
+                        <label class="fb-settings-field">
+    <span>Email kontak</span>
+    <input type="email"
+           name="contact_email"
+           maxlength="255"
+           value="{{ old('contact_email', $settings['contact_email'] ?? '') }}"
+           placeholder="email@institusi.ac.id">
+</label>
+<div class="fb-settings-field fb-settings-logo-field">
                             <label for="brand-logo-upload" class="fb-settings-logo-label">Logo situs</label>
                             <input id="brand-logo-upload" type="file" name="brand_logo_upload"
                                    accept="image/png,image/jpeg,image/webp">
@@ -282,6 +296,53 @@
             </div>
         </details>
 
+        {{-- TENGGAT PERBAIKAN LAPORAN --}}
+        @php
+            $deadlineDays = max(1, min(365, (int) old('revision_deadline_days', $settings['revision_deadline_days'] ?? 30)));
+        @endphp
+        <details class="fb-settings-card fb-settings-section fb-settings-deadline-section" name="fb-settings-sections" aria-labelledby="revision-deadline-title">
+            <summary><h2 id="revision-deadline-title">Tenggat Perbaikan Laporan</h2></summary>
+            <div class="fb-settings-section-content fb-settings-deadline-content">
+                <div class="fb-settings-section-help fb-settings-deadline-intro">
+                    <p>Atur berapa lama pelapor diberi kesempatan untuk memperbaiki laporan setelah admin menolaknya.</p>
+                </div>
+
+                <div class="fb-settings-deadline-layout">
+                    <label class="fb-settings-field compact fb-settings-deadline-field">
+                        <span>Batas waktu perbaikan (1–365 hari) <b></b></span>
+                        <div class="fb-settings-deadline-input-row">
+                            <input
+                                type="number"
+                                id="revision-deadline-value"
+                                name="revision_deadline_days"
+                                min="1"
+                                max="365"
+                                step="1"
+                                inputmode="numeric"
+                                required
+                                value="{{ $deadlineDays }}"
+                                aria-describedby="revision-deadline-help">
+
+                            <div class="fb-settings-deadline-unit" aria-hidden="true">
+                                <svg class="fb-settings-deadline-unit-icon" viewBox="0 0 24 24">
+                                    <use href="#fb-i-calendar"></use>
+                                </svg>
+                                <span>Hari</span>
+                            </div>
+                        </div>
+                        <small class="fb-settings-help" id="revision-deadline-help">Masukkan durasi antara 1–365 hari. Durasi ini berlaku untuk laporan aktif yang masih menunggu perbaikan dan laporan yang ditolak berikutnya.</small>
+                    </label>
+
+                    <div class="fb-settings-note fb-settings-matching-note fb-settings-deadline-note" role="note" aria-label="Informasi Tenggat Perbaikan">
+                        <strong class="fb-settings-matching-note-title">
+                            <svg class="fb-settings-svg" aria-hidden="true"><use href="#fb-i-info"/></svg>
+                            Informasi Tenggat
+                        </strong>
+                        <p>Pelapor diberikan waktu <strong><span id="revision-deadline-preview">{{ $deadlineDays }}</span> hari</strong> sejak admin meminta perbaikan. Saat disimpan, durasi baru juga diterapkan pada laporan yang masih aktif menunggu perbaikan. Tenggat dihitung sejak waktu penolakan awal.</p>
+                    </div>
+                </div>
+            </div>
+        </details>
         {{-- TOMBOL SIMPAN --}}
         <div class="fb-settings-footer-actions">
             <span data-settings-state role="status"></span>
@@ -305,6 +366,28 @@
         </dl>
     </details>
     <script src="{{ asset('js/admin/settings-panels.js') }}?v=1"></script>
+    <script>
+    (() => {
+        const valueInput = document.getElementById('revision-deadline-value');
+        const preview = document.getElementById('revision-deadline-preview');
+        if (!valueInput) return;
+
+        // Input yang terlihat adalah satu-satunya sumber nilai yang dikirim ke server.
+        const updateDeadline = () => {
+            const raw = valueInput.value.trim();
+            const days = Number(raw);
+            const valid = raw !== '' && Number.isInteger(days) && days >= 1 && days <= 365;
+
+            if (preview) preview.textContent = valid ? String(days) : '—';
+            valueInput.setCustomValidity(valid ? '' : 'Masukkan bilangan bulat antara 1 sampai 365 hari.');
+        };
+
+        valueInput.addEventListener('input', updateDeadline);
+        valueInput.addEventListener('change', updateDeadline);
+        updateDeadline();
+    })();
+    </script>
+
 
 
 </div>

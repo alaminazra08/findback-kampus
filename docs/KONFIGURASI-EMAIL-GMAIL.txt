@@ -1,0 +1,20 @@
+KONFIGURASI EMAIL FINDBACK KAMPUS (GMAIL PRIBADI SEMENTARA)
+
+Tambahkan atau sesuaikan nilai berikut di file .env project:
+
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=alamatgmailpengirim@gmail.com
+MAIL_PASSWORD=APP_PASSWORD_16_DIGIT
+MAIL_FROM_ADDRESS=alamatgmailpengirim@gmail.com
+MAIL_FROM_NAME="FindBack Kampus"
+
+PENTING:
+1. MAIL_USERNAME dan MAIL_FROM_ADDRESS diisi dengan Gmail pribadi milik tim.
+2. MAIL_PASSWORD BUKAN password login Gmail biasa. Gunakan Google App Password 16 digit.
+3. Aktifkan Verifikasi 2 Langkah pada akun Google sebelum membuat App Password.
+4. Jangan membagikan App Password, jangan memasukkannya ke Git, dan jangan mengirimkannya ke chat.
+5. Saat hosting, cukup ganti MAIL_USERNAME, MAIL_PASSWORD, dan MAIL_FROM_ADDRESS dengan akun Gmail fakultas.
+6. APP_URL harus menggunakan URL hosting/HTTPS saat aplikasi sudah online. Tautan verifikasi dari localhost hanya dapat dibuka pada perangkat yang menjalankan aplikasi lokal.

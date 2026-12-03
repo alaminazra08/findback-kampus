@@ -19,6 +19,10 @@ class GoogleAuthController extends Controller
     {
         return Socialite::driver('google')
             ->scopes(['openid', 'profile', 'email'])
+            // Tampilkan pemilih akun agar pengguna dengan beberapa akun Google
+            // dapat memilih akun yang benar. Jangan kirim prompt=consent:
+            // Google akan mengingat izin yang sudah diberikan sebelumnya.
+            ->with(['prompt' => 'select_account'])
             ->redirect();
     }
 

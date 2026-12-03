@@ -10,12 +10,14 @@ class LostFoundItem extends Model
     protected $fillable = [
         'user_id',
         'title',
-        'category',
         'type',
         'location',
         'event_date',
         'description',
         'photo_path',
+        'resolution_photo_path',
+        'resolution_description',
+        'resolution_confirmed_at',
         'status',
         'revision_expires_at',
         'revision_reminder_sent_at',
@@ -27,6 +29,7 @@ class LostFoundItem extends Model
         return [
             'event_date' => 'date',
             'reviewed_at' => 'datetime',
+            'resolution_confirmed_at' => 'datetime',
             'revision_expires_at' => 'datetime',
             'revision_reminder_sent_at' => 'datetime',
             'revision_final_warning_sent_at' => 'datetime',

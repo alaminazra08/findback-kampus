@@ -97,7 +97,7 @@
                                 <dt>Lampiran</dt>
                                 <dd>
                                     @if ($item?->photo_path)
-                                    <a class="match-image-link" href="{{ asset('storage/' . $item->photo_path) }}" aria-haspopup="dialog"
+                                    <a class="match-image-link" href="{{ '/storage/' . ltrim($item->photo_path, '/') }}" aria-haspopup="dialog"
                                         data-fb-match-photo data-photo-label="{{ $data['label'] }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"
                                             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                             <rect x="3" y="3" width="18" height="18" rx="3" />
@@ -105,7 +105,7 @@
                                             <path d="m21 15-5-5L5 21" />
                                         </svg><span>Lihat Foto Laporan</span></a>
                                     @else
-                                        <span class="match-photo-empty">Tidak ada foto</span>
+                                        <span class="match-photo-empty" role="img" aria-label="Foto belum tersedia">Foto belum tersedia</span>
                                     @endif
                                 </dd>
                             </div>

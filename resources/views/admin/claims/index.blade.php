@@ -90,7 +90,7 @@
                                 <div class="fb-claim-item-media">
                                     @if ($claim->item?->photo_path)
                                         <img class="fb-claim-item-thumb"
-                                            src="{{ asset('storage/' . $claim->item->photo_path) }}"
+                                            src="{{ '/storage/' . ltrim($claim->item->photo_path, '/') }}"
                                             alt="Foto barang {{ $claim->item->title }}" width="48" height="48"
                                             loading="lazy" data-image-fallback="grid">
                                         <span class="fb-claim-item-placeholder fb-refactor fb-initially-hidden"

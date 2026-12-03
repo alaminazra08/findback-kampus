@@ -1,0 +1,105 @@
+/*
+ * FindBack Kampus - referensi tombol kartu "Lihat detail"
+ * Acuan: label kiri, chevron kanan, garis pemisah tipis di atas.
+ * Tanpa lingkaran/latar tambahan pada ikon agar sama dengan screenshot acuan.
+ */
+.cu-item-copy .cu-card-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin-top: auto !important;
+    padding: 10px 0 0 !important;
+    border-top: 1px solid var(--line, #e9e1e4) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #781330 !important;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none !important;
+    box-sizing: border-box;
+}
+
+.cu-item-copy .cu-card-link-label {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.cu-item-copy .cu-card-link-icon {
+    display: inline-flex !important;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #781330 !important;
+    box-shadow: none !important;
+    transition: transform .18s ease;
+}
+
+.cu-item-copy .cu-card-link-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    max-width: none;
+}
+
+.cu-item-copy .cu-card-link:hover .cu-card-link-icon {
+    background: transparent !important;
+    transform: translateX(2px);
+}
+
+.cu-item-copy .cu-card-link:focus-visible {
+    outline: 2px solid #781330;
+    outline-offset: 3px;
+    border-radius: 4px !important;
+}
+
+/* Kartu menjaga tombol tetap berada di baris paling bawah meski teks berbeda. */
+.fb-catalog .fbc-dashboard-grid > .cu-item,
+.fb-home-v4 .cu-cards > .cu-item,
+.fb-browse-item > .cu-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.fb-catalog .fbc-dashboard-grid .cu-item-copy,
+.fb-home-v4 .cu-cards .cu-item-copy,
+.fb-browse-item .cu-item-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .cu-item-copy .cu-card-link {
+        min-height: 38px;
+        padding-top: 8px !important;
+        font-size: 11px;
+    }
+
+    .cu-item-copy .cu-card-link-icon,
+    .cu-item-copy .cu-card-link-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cu-item-copy .cu-card-link-icon {
+        transition: none;
+    }
+}

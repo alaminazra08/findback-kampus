@@ -3,7 +3,10 @@
         <div>
             <h2 id="fb-recent-reports-title">{{ $recentTitle ?? "Laporan Terbaru" }}</h2>
             <p>{{ $recentCaption }}</p>
-        </div><span class="fb-panel-pill">{{ $recentCountLabel ?? (count($recentRows) . " laporan") }}</span>
+        </div>
+        @unless($recentPageContext ?? false)
+            <span class="fb-panel-pill">{{ $recentCountLabel ?? (count($recentRows) . " laporan") }}</span>
+        @endunless
     </div>
     <div class="fb-dashboard-mobile-reports" aria-label="Daftar laporan terbaru">
         @forelse(($recentRows) as $report)
@@ -11,7 +14,7 @@
                 <div class="fb-dashboard-mobile-top">
                     <span class="fb-dashboard-mobile-photo">
                         @if (!empty($report['photo']))
-                            <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($report['photo']) }}"
+                            <img src="{{ '/storage/' . ltrim($report['photo'], '/') }}"
                                 alt="Foto barang {{ $report['name'] ?? '' }}" loading="lazy" decoding="async"
                                 data-image-fallback="hidden">
                         @endif
@@ -64,7 +67,7 @@
                         <td data-label="Nama Barang">
                             <div class="fb-v37-item"><span class="fb-v37-photo">
                                     @if (!empty($report['photo']))
-                                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($report['photo']) }}"
+                                        <img src="{{ '/storage/' . ltrim($report['photo'], '/') }}"
                                             alt="Foto barang {{ $report['name'] ?? '' }}" loading="lazy"
                                             decoding="async" data-image-fallback="hidden">
                                     @endif
@@ -100,11 +103,44 @@
             </tbody>
         </table>
     </div>
+    @if (!empty($recentPaginator) && $recentPaginator->hasPages())
+        <nav class="fb-recent-pagination" aria-label="Navigasi halaman laporan terbaru">
+            <div class="fb-recent-pagination-summary">
+                <span class="fb-recent-pagination-range">
+                    Menampilkan
+                    <strong>{{ number_format($recentPaginator->firstItem(), 0, ',', '.') }}–{{ number_format($recentPaginator->lastItem(), 0, ',', '.') }}</strong>
+                    dari <strong>{{ number_format($recentPaginator->total(), 0, ',', '.') }}</strong> laporan
+                </span>
+                <span class="fb-recent-pagination-page">Halaman {{ $recentPaginator->currentPage() }} dari {{ $recentPaginator->lastPage() }}</span>
+            </div>
+            <div class="fb-recent-pagination-links" aria-label="Pilih halaman">
+                @if ($recentPaginator->onFirstPage())
+                    <span class="fb-page-control is-disabled" aria-disabled="true">Sebelumnya</span>
+                @else
+                    <a class="fb-page-control" href="{{ $recentPaginator->previousPageUrl() }}">Sebelumnya</a>
+                @endif
+
+                @foreach ($recentPaginator->getUrlRange(max(1, $recentPaginator->currentPage() - 1), min($recentPaginator->lastPage(), $recentPaginator->currentPage() + 1)) as $page => $url)
+                    @if ($page === $recentPaginator->currentPage())
+                        <span class="fb-page-number is-current" aria-current="page">{{ $page }}</span>
+                    @else
+                        <a class="fb-page-number" href="{{ $url }}" aria-label="Halaman {{ $page }}">{{ $page }}</a>
+                    @endif
+                @endforeach
+
+                @if ($recentPaginator->hasMorePages())
+                    <a class="fb-page-control" href="{{ $recentPaginator->nextPageUrl() }}">Berikutnya</a>
+                @else
+                    <span class="fb-page-control is-disabled" aria-disabled="true">Berikutnya</span>
+                @endif
+            </div>
+        </nav>
+    @endif
     @if ($showAllReportsLink ?? false)
         <div class="fb-dashboard-more-wrap">
-            <a href="{{ route('admin.items.index') }}" class="fb-dashboard-more-link">
+            <a href="{{ route('admin.statistics.index') }}" class="fb-dashboard-more-link">
                 <svg class="fb-recent-list-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 15h8"/></svg>
-                <span>Lihat Semua Laporan Barang</span> <svg class="fb-dashboard-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                <span>Lihat Seluruh Laporan &amp; Statistik</span> <svg class="fb-dashboard-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
         </div>
     @endif

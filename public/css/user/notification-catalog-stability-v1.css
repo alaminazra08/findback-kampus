@@ -1,0 +1,89 @@
+/* FindBack notification preview + catalog card navigation stability */
+.cu-body .cu-header .cu-notice-preview .fb-notice-preview-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 14px;
+    line-height: 1.35;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.cu-body .cu-header .cu-notice-preview .fb-notice-preview-all .fb-notice-all-arrow {
+    display: inline-flex;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+.cu-body .cu-header .cu-notice-preview .fb-notice-preview-all .fb-notice-all-arrow svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+.cu-body .cu-header .cu-notice-preview .fb-notice-preview-all:hover {
+    background: #f4e4eb;
+}
+.cu-body .cu-header .cu-notice-preview .fb-notice-preview-all:focus-visible {
+    outline: 2px solid #a21950;
+    outline-offset: 2px;
+}
+
+.fb-browse-refined .cu-card-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 8px 2px 2px;
+    border-top: 1px solid #eee6e9;
+    color: #811033;
+    font-weight: 700;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.fb-browse-refined .cu-card-link > span {
+    display: inline-flex;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f8edf1;
+    color: #811033;
+    transition: transform 160ms ease, background-color 160ms ease;
+}
+.fb-browse-refined .cu-card-link > span svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+.fb-browse-refined .cu-card-link:hover > span {
+    transform: translateX(2px);
+    background: #f1dfe6;
+}
+.fb-browse-refined .cu-card-link:focus-visible {
+    outline: 2px solid #811033;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+@media (max-width: 767px) {
+    .fb-browse-refined .cu-card-link {
+        min-height: 44px;
+        font-size: 12px;
+    }
+    .fb-browse-refined .cu-card-link > span {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fb-browse-refined .cu-card-link > span { transition: none; }
+}

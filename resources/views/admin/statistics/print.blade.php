@@ -73,27 +73,6 @@
                 </table>
             </section>
             <section>
-                <h2>Enam Kategori Terbanyak</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Kategori</th>
-                            <th>Jumlah</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($topCategories as $row)
-                            <tr>
-                                <td>{{ $row->category }}</td>
-                                <td>{{ $row->total }}</td>
-                        </tr>@empty<tr>
-                                <td colspan="2">Belum ada data.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </section>
-            <section>
                 <h2>Enam Lokasi Terbanyak</h2>
                 <table>
                     <thead>
@@ -122,7 +101,6 @@
                     <col class="fb-refactor fb-width-5">
                     <col class="fb-refactor fb-width-21">
                     <col class="fb-refactor fb-width-10">
-                    <col class="fb-refactor fb-width-13">
                     <col class="fb-refactor fb-width-18">
                     <col class="fb-refactor fb-width-11">
                     <col class="fb-refactor fb-width-12">
@@ -133,7 +111,6 @@
                         <th>ID</th>
                         <th>Nama Barang</th>
                         <th>Jenis</th>
-                        <th>Kategori</th>
                         <th>Lokasi</th>
                         <th>Kejadian</th>
                         <th>Status</th>
@@ -146,7 +123,6 @@
                             <td>{{ $report->id }}</td>
                             <td>{{ $report->title }}</td>
                             <td>{{ ['lost' => 'Hilang', 'found' => 'Ditemukan'][$report->type] ?? $report->type }}</td>
-                            <td>{{ $report->category ?: '—' }}</td>
                             <td>{{ $report->location ?: '—' }}</td>
                             <td>{{ $report->event_date ? \Illuminate\Support\Carbon::parse($report->event_date)->locale('id')->translatedFormat('j M Y') : '—' }}
                             </td>
@@ -154,7 +130,7 @@
                             <td>{{ $report->created_at ? \Illuminate\Support\Carbon::parse($report->created_at)->locale('id')->translatedFormat('j M Y') : '—' }}
                             </td>
                     </tr>@empty<tr>
-                            <td colspan="8" class="empty">Belum ada laporan pada periode ini.</td>
+                            <td colspan="7" class="empty">Belum ada laporan pada periode ini.</td>
                         </tr>
                     @endforelse
                 </tbody>

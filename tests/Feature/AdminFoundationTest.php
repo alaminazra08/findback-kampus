@@ -32,7 +32,6 @@ class AdminFoundationTest extends TestCase
                 [
                     'user_id' => $this->account()->id,
                     'title' => 'Dompet hitam',
-                    'category' => 'Dompet',
                     'type' => 'found',
                     'status' => 'verified',
                     'location' => 'Gedung A',
@@ -292,6 +291,39 @@ class AdminFoundationTest extends TestCase
             ->assertSee('FindBack FST')
             ->assertSee('admin@example.test');
         $this->get(route('admin.items.index'))->assertOk()->assertSee('FST UIN Imam Bonjol');
+    }
+
+    public function test_saving_revision_deadline_resynchronizes_active_rejected_reports(): void
+    {
+        \Illuminate\Support\Carbon::setTestNow('2026-12-01 18:41:00');
+        try {
+            $admin = $this->account('admin');
+            $item = $this->item([
+                'status' => 'rejected',
+                'rejection_reason' => 'Foto dan ciri barang perlu diperjelas.',
+                'reviewed_by' => $admin->id,
+            ]);
+            $item->forceFill([
+                'reviewed_at' => now(),
+                'revision_expires_at' => now()->addDays(7),
+            ])->save();
+
+            $data = array_replace(AdminSettings::DEFAULTS, [
+                'site_name' => 'FindBack Kampus',
+                'institution_name' => 'Fakultas Sains dan Teknologi',
+                'matching_min_score' => '50',
+                'revision_deadline_days' => '6',
+            ]);
+
+            $this->actingAs($admin)
+                ->put(route('admin.settings.update'), $data)
+                ->assertSessionHasNoErrors()
+                ->assertRedirect();
+
+            $this->assertTrue($item->fresh()->revision_expires_at->equalTo(now()->addDays(6)));
+        } finally {
+            \Illuminate\Support\Carbon::setTestNow();
+        }
     }
 
     public function test_migration_preserves_both_legacy_name_and_title_columns(): void

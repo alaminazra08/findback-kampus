@@ -46,13 +46,16 @@ class AuthController extends Controller
 
         $registrationNotifier->notify($user, 'Email');
 
+        // Kirim tautan verifikasi ke alamat email yang didaftarkan.
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
 
         $request->session()->regenerate();
 
         return redirect()
-            ->route('dashboard')
-            ->with('success', 'Akun berhasil dibuat. Selamat datang di FindBack Kampus!');
+            ->route('verification.notice')
+            ->with('status', 'Pendaftaran berhasil. Silakan periksa email Anda untuk memverifikasi akun FindBack.');
     }
 
     /*
@@ -98,6 +101,11 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+
+        if (!$user->isAdmin() && !$user->hasVerifiedEmail()) {
+            return redirect()->route('verification.notice')
+                ->with('status', 'Akun Anda belum diverifikasi. Silakan periksa email atau kirim ulang tautan verifikasi.');
+        }
 
         if ($user->isAdmin()) {
             return redirect()->route('admin.dashboard');
@@ -153,7 +161,6 @@ class AuthController extends Controller
             ->select([
                 'id',
                 'title',
-                'category',
                 'type',
                 'location',
                 'event_date',

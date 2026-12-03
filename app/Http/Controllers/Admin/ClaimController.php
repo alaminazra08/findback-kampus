@@ -42,7 +42,7 @@ class ClaimController extends Controller
         ]);
 
         $query = ItemClaim::query()->with([
-            'item:id,user_id,title,type,status,location,category,photo_path',
+            'item:id,user_id,title,type,status,location,photo_path',
             'claimant:id,name,email',
         ]);
 
@@ -52,8 +52,7 @@ class ClaimController extends Controller
                 $q->whereHas('item', function ($itemQuery) use ($search): void {
                     $itemQuery
                         ->where('title', 'like', '%' . $search . '%')
-                        ->orWhere('location', 'like', '%' . $search . '%')
-                        ->orWhere('category', 'like', '%' . $search . '%');
+                        ->orWhere('location', 'like', '%' . $search . '%');
                 })->orWhereHas('claimant', function ($userQuery) use ($search): void {
                     $userQuery->where('name', 'like', '%' . $search . '%');
                 });

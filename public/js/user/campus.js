@@ -62,7 +62,8 @@
             info.textContent = f.name + " · " + (f.size / 1048576).toFixed(2) + " MB";
         });
     });
-    document.querySelectorAll("[data-wizard]").forEach((form) => {
+    function initReportWizards(root = document) {
+        root.querySelectorAll("[data-wizard]").forEach((form) => {
         const steps = [...form.querySelectorAll("[data-step]")],
             labels = [...form.querySelectorAll(".cu-steps li")],
             prev = form.querySelector("[data-prev]"),
@@ -109,6 +110,14 @@
                     value.textContent = photo.files[0].name;
                     row.append(key, value);
                     box.append(row);
+                } else if (photo && !photo.required) {
+                    const row = document.createElement("div"),
+                        key = document.createElement("strong"),
+                        value = document.createElement("span");
+                    key.textContent = "Foto";
+                    value.textContent = "Tidak dilampirkan (opsional)";
+                    row.append(key, value);
+                    box.append(row);
                 }
             }
         }
@@ -141,6 +150,11 @@
         });
         display(0);
     });
+    }
+
+    initReportWizards();
+    document.addEventListener("fb:pagechange", () => initReportWizards());
+
     const stream = document.getElementById("chat-stream");
     if (stream) {
         stream.scrollTop = stream.scrollHeight;

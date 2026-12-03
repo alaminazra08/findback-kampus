@@ -5,27 +5,68 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\{LostFoundItem, User};
 use App\Notifications\AdminMessageNotification;
+use App\Support\RevisionDeadline;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\{DB, Storage};
 use Illuminate\Validation\ValidationException;
 
 class ReportRevisionController extends Controller
 {
+    public function deadline(
+        Request $request,
+        LostFoundItem $report,
+    ): \Illuminate\Http\JsonResponse {
+        abort_unless((int) $report->user_id === (int) $request->user()->id, 404);
+
+        $deadline = $report->status === 'rejected'
+            ? RevisionDeadline::forItem($report)
+            : null;
+
+        return response()
+            ->json([
+                'status' => $report->status,
+                'days' => RevisionDeadline::days(),
+                'deadline_timestamp' => $deadline?->timestamp,
+                'deadline_label' => $deadline
+                    ? $deadline->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j F Y, H:i') . ' WIB'
+                    : null,
+                'can_revise' => $report->status === 'rejected'
+                    && $deadline !== null
+                    && now()->lessThanOrEqualTo($deadline),
+            ])
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function update(
         Request $request,
         LostFoundItem $report,
     ): \Illuminate\Http\RedirectResponse {
         abort_unless((int) $report->user_id === (int) $request->user()->id, 404);
+        // Normalize the note so whitespace-only input cannot satisfy the minimum length.
+        $request->merge([
+            'response_note' => trim((string) $request->input('response_note', '')),
+        ]);
+
         $data = $request->validate([
             'revision_id' => ['required', 'integer'],
-            'title' => ['required', 'string', 'max:255'],
-            'category' => ['nullable', 'string', 'max:255'],
+            'title' => ['required', 'string', 'min:2', 'max:100', 'regex:/^(?=.*\\pL)[\\pL\\pN\\s().-]+$/u'],
             'location' => ['required', 'string', 'max:255'],
             'event_date' => ['required', 'date', 'before_or_equal:today'],
-            'description' => ['required', 'string', 'max:3000'],
-            'response_note' => ['required', 'string', 'min:10', 'max:2000'],
+            'description' => ['required', 'string', 'max:300'],
+            'response_note' => ['required', 'string', 'min:10', 'max:300'],
             'confirmation' => ['accepted'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'photo' => [($report->type === 'found' && !$report->photo_path) ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:5120'],
+        ], [
+            'title.regex' => 'Nama barang wajib mengandung huruf dan hanya boleh menggunakan huruf, angka, spasi, titik, tanda hubung, atau kurung.',
+            
+            'photo.image' => 'File yang dipilih bukan gambar yang valid.',
+            'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'photo.mimetypes' => 'Isi file tidak sesuai dengan format foto yang diizinkan.',
+            'photo.max' => 'Ukuran foto maksimal 5 MB.',
+            'response_note.required' => 'Catatan perbaikan wajib diisi.',
+            'response_note.min' => 'Catatan perbaikan minimal 10 karakter.',
+            'response_note.max' => 'Catatan perbaikan maksimal 300 karakter.',
+            'description.max' => 'Deskripsi barang maksimal 300 karakter.',
         ]);
         $path = null;
         try {
@@ -34,7 +75,8 @@ class ReportRevisionController extends Controller
                 $item = LostFoundItem::lockForUpdate()->findOrFail($report->id);
                 abort_unless((int) $item->user_id === (int) $request->user()->id, 404);
                 $rejected = $item->status === 'rejected';
-                if ($rejected && $item->revision_expires_at && now()->greaterThan($item->revision_expires_at)) {
+                $revisionDeadline = $rejected ? RevisionDeadline::forItem($item) : null;
+                if ($rejected && $revisionDeadline && now()->greaterThan($revisionDeadline)) {
                     throw ValidationException::withMessages([
                         'revision_id' => 'Batas waktu perbaikan telah berakhir. Laporan ini akan dihapus permanen sesuai ketentuan sistem.',
                     ]);
@@ -63,7 +105,6 @@ class ReportRevisionController extends Controller
                 }
                 $fields = [
                     'title',
-                    'category',
                     'location',
                     'event_date',
                     'description',
@@ -72,7 +113,7 @@ class ReportRevisionController extends Controller
                 $before = $item->only($fields);
                 $item->fill(
                     collect($data)
-                        ->only(['title', 'category', 'location', 'event_date', 'description'])
+                        ->only(['title', 'location', 'event_date', 'description'])
                         ->all(),
                 );
                 if ($request->hasFile('photo')) {
@@ -82,9 +123,9 @@ class ReportRevisionController extends Controller
                     }
                     $item->photo_path = $path;
                 }
-                if (!$item->photo_path) {
+                if ($item->type === 'found' && !$item->photo_path) {
                     throw ValidationException::withMessages([
-                        'photo' => 'Foto laporan wajib dilengkapi.',
+                        'photo' => 'Foto wajib dilengkapi untuk laporan Barang Ditemukan.',
                     ]);
                 }
                 if ($rejected) {

@@ -5,8 +5,8 @@
 @media(max-width:600px){.fb-catalog{gap:16px;padding-bottom:90px}.fbc-banner{padding:18px;gap:8px;position:relative}.fbc-banner>div{width:100%}.fbc-banner h1,.fbc-banner p{max-width:calc(100% - 62px)}.fbc-art{position:absolute;right:8px;top:40px;width:66px;pointer-events:none}.fbc-banner .fbc-primary{width:100%;font-size:13px}.fbc-filter{padding:12px;gap:10px}.fbc-grid{grid-template-columns:1fr;gap:12px}.fbc-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;background:#fffafc}.fbc-photo{aspect-ratio:1;align-self:start}.fbc-footer{grid-column:1/-1}.fbc-copy h3{font-size:14px}.fbc-back{display:flex;width:100%;margin-bottom:18px}.fbc-heading h2{font-size:17px}.fbc-heading{scroll-margin-top:100px}}
 
 /* Category tokens are local; the shared campus navigation keeps its brand. */
-.fb-category-lost{--fbc-main:#990d3d;--fbc-text:#851333;--fbc-bg:#fff1f3;--fbc-line:#f0ced8;--fbc-soft:#fbe3ec}
-.fb-category-found{--fbc-main:#21734c;--fbc-text:#174c35;--fbc-bg:#edf7f1;--fbc-line:#cde6d6;--fbc-soft:#e2f2e7}
+.fb-report-kind-lost{--fbc-main:#990d3d;--fbc-text:#851333;--fbc-bg:#fff1f3;--fbc-line:#f0ced8;--fbc-soft:#fbe3ec}
+.fb-report-kind-found{--fbc-main:#21734c;--fbc-text:#174c35;--fbc-bg:#edf7f1;--fbc-line:#cde6d6;--fbc-soft:#e2f2e7}
 .fb-catalog .fbc-banner{background:var(--fbc-bg);padding:28px;}
 .fb-catalog .fbc-banner p{color:#575e59;line-height:1.6}
 .fb-catalog .fbc-primary{background:var(--fbc-main)!important;border-color:var(--fbc-main)!important}
@@ -37,8 +37,8 @@
 @media(max-width:600px){.fb-catalog .fbc-card{grid-template-columns:76px minmax(0,1fr);padding:12px}.fb-catalog .fbc-banner h1,.fb-catalog .fbc-banner p{max-width:calc(100% - 70px)}.fb-catalog .fbc-banner .fbc-primary{white-space:normal;text-align:center}.fb-catalog .fbc-footer{min-height:44px;padding-top:8px}.fb-catalog .fbc-photo img{padding:4px}}
 
 /* Clean white catalog: category accents, shared controls and compact mobile. */
-.fb-category-lost{--fbc-main:#781330;--fbc-text:#781330;--fbc-bg:#FBF3F5;--fbc-line:#EBD6DE;--fbc-soft:#f4dce2}
-.fb-category-found{--fbc-main:#245345;--fbc-text:#245345;--fbc-bg:#F0F6F3;--fbc-line:#D5E5DD;--fbc-soft:#E0EDE5}
+.fb-report-kind-lost{--fbc-main:#781330;--fbc-text:#781330;--fbc-bg:#FBF3F5;--fbc-line:#EBD6DE;--fbc-soft:#f4dce2}
+.fb-report-kind-found{--fbc-main:#245345;--fbc-text:#245345;--fbc-bg:#F0F6F3;--fbc-line:#D5E5DD;--fbc-soft:#E0EDE5}
 .fb-catalog{gap:18px;--fbc-control:#781330;--fbc-neutral:#E5E7EB}
 .fb-catalog .fbc-banner{background:var(--fbc-bg);padding:24px 28px;border-radius:20px;box-shadow:0 3px 12px #18223008}
 .fb-catalog .fbc-banner small{color:var(--fbc-main);font-size:12px;letter-spacing:.09em}

@@ -1,0 +1,67 @@
+/* FindBack - found catalog filter accent consistency.
+   Scope: only the Barang Ditemukan gallery; lost catalog keeps its maroon identity. */
+.fb-catalog.fb-report-kind-found {
+    --fbc-control: var(--fbc-main, #245345);
+}
+
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary,
+.fb-catalog.fb-report-kind-found .fbc-filter button.fbc-primary {
+    background: #245345 !important;
+    border-color: #245345 !important;
+    color: #fff !important;
+}
+
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary svg {
+    color: #fff !important;
+    stroke: currentColor;
+}
+
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-outline {
+    background: #fff !important;
+    border-color: #245345 !important;
+    color: #245345 !important;
+}
+
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary:hover,
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary:focus-visible {
+    background: #1d4438 !important;
+    border-color: #1d4438 !important;
+}
+
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-outline:hover,
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-outline:focus-visible {
+    background: #edf5f0 !important;
+    border-color: #245345 !important;
+    color: #1d4438 !important;
+}
+
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary:focus-visible,
+.fb-catalog.fb-report-kind-found .fbc-filter .fbc-outline:focus-visible {
+    outline: 2px solid #245345 !important;
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+    .fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary,
+    .fb-catalog.fb-report-kind-found .fbc-filter .fbc-outline {
+        min-width: 0;
+        width: 100%;
+        min-height: 44px;
+        padding-inline: 8px;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 360px) {
+    .fb-catalog.fb-report-kind-found .fbc-filter {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .fb-catalog.fb-report-kind-found .fbc-filter select {
+        grid-column: 1 / -1;
+    }
+    .fb-catalog.fb-report-kind-found .fbc-filter .fbc-primary,
+    .fb-catalog.fb-report-kind-found .fbc-filter .fbc-outline {
+        font-size: 11px;
+    }
+}

@@ -57,7 +57,6 @@ class ReportVerificationController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('location', 'like', "%{$search}%")
-                    ->orWhere('category', 'like', "%{$search}%")
                     ->orWhereHas('reporter', fn ($u) => $u->where('name', 'like', "%{$search}%"));
                 if (preg_match('/^(?:BRG-)?(\d+)$/i', $search, $m)) {
                     $q->orWhere('id', (int) $m[1]);
@@ -79,6 +78,7 @@ class ReportVerificationController extends Controller
 
         $data = [
             'revisionMode' => $revisionMode,
+            'revisionDeadlineDays' => \App\Support\AdminSettings::revisionDeadlineDays(),
             'openRevisionCount' => $openRevisionCount,
             'pendingReadyCount' => $pendingReadyCount,
             'items' => $query->oldest('created_at')->orderBy('id')->paginate(10)->withQueryString(),
@@ -151,9 +151,10 @@ class ReportVerificationController extends Controller
                 $locked->reviewed_at = now();
                 $locked->rejection_reason =
                     $validated['decision'] === 'rejected' ? trim($validated['reason']) : null;
-                // Tenggat tepat 7 x 24 jam sejak admin meminta perbaikan.
+                // Tenggat mengikuti pengaturan admin yang tersimpan saat laporan ditolak.
+                // Perubahan pengaturan juga menyinkronkan laporan aktif yang menunggu perbaikan.
                 $locked->revision_expires_at = $validated['decision'] === 'rejected'
-                    ? now()->addDays(7)
+                    ? \App\Support\RevisionDeadline::from(now())
                     : null;
                 $locked->revision_reminder_sent_at = null;
                 $locked->revision_final_warning_sent_at = null;

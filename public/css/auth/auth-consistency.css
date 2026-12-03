@@ -68,3 +68,1394 @@
  .fb-auth-page .fb-login-options{gap:8px;font-size:12px;}
  .fb-auth-page .fb-auth-toast{position:fixed;top:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100% - 24px));margin:0;z-index:9999;grid-template-columns:32px minmax(0,1fr) 32px;gap:8px;padding:12px;}
 }
+
+
+/* V3 AUTH RESPONSIVE FINISH: consistent brand placement and fluid form sizing. */
+.fb-auth-page:is(.fb-login-page,.fb-register-page) { min-width: 320px; }
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell { width: min(1160px, calc(100% - 40px)); }
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content,
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-brand { min-width: 0; }
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form-wrap { width: 100%; max-width: 500px; }
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field,
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap { min-width: 0; }
+.fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input { min-width: 0; }
+
+@media (min-width: 981px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        min-height: min(780px, calc(100svh - 48px));
+    }
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+        width: calc(100% - 28px);
+        margin: 14px auto;
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content { padding: 28px 24px; }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 { font-size: clamp(25px, 3vw, 32px); }
+}
+
+@media (max-width: 700px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) {
+        min-width: 320px;
+        min-height: 100svh;
+        overflow-x: hidden;
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        display: flex;
+        flex-direction: column;
+        width: min(100%, 520px);
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 78px 12px max(18px, env(safe-area-inset-bottom));
+        overflow: visible;
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 23px clamp(17px, 5vw, 25px) 25px;
+        border: 1px solid rgba(255,255,255,.82);
+        border-radius: 23px;
+        background: rgba(255,255,255,.98);
+        box-shadow: 0 14px 38px rgba(40,8,24,.22);
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back {
+        top: 15px;
+        left: 14px;
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-login-mobile-brand {
+        position: absolute;
+        top: 17px;
+        left: 62px;
+        right: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        color: #fff;
+        font-size: 11px;
+        letter-spacing: .09em;
+        text-shadow: 0 2px 8px rgba(35,8,23,.65);
+    }
+    .fb-auth-page .fb-login-mobile-brand img {
+        width: 42px;
+        height: 42px;
+        padding: 5px;
+        flex: 0 0 42px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 13px;
+        box-shadow: 0 4px 14px rgba(35,8,23,.18);
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading { text-align: left; }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        font-size: clamp(24px, 6vw, 29px);
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+    }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form { width: 100%; }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap { width: 100%; }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google { width: 100%; min-height: 50px; }
+    .fb-auth-page .fb-auth-toast {
+        position: fixed;
+        top: auto;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        width: min(390px, calc(100% - 24px));
+        margin: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell { padding-right: 8px; padding-left: 8px; }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content { padding-right: 15px; padding-left: 15px; }
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 { font-size: 23px; }
+    .fb-auth-page .fb-login-mobile-brand { font-size: 10px; }
+}
+
+
+/* ============================================================
+   FINDBACK AUTH MOBILE — ONE-SCREEN COMPACT LAYOUT
+   Mobile only. Desktop/tablet styles are intentionally untouched.
+   ============================================================ */
+@media (max-width: 700px) {
+    html:has(.fb-auth-page:is(.fb-login-page,.fb-register-page)),
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page) {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) {
+        box-sizing: border-box;
+        min-width: 320px;
+        height: 100svh;
+        min-height: 0;
+        overflow: hidden !important;
+        background: #f7f2f4;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        height: 100svh;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    /* Compact campus photo header */
+    .fb-auth-page.fb-login-page .fb-login-visual,
+    .fb-auth-page.fb-register-page .fb-register-mobile-hero {
+        display: block !important;
+        position: relative;
+        width: 100%;
+        height: clamp(165px, 27svh, 220px);
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        isolation: isolate;
+        background-color: #174b75;
+        background-image:
+            linear-gradient(180deg, rgba(14, 36, 68, .12) 0%, rgba(28, 18, 37, .08) 48%, rgba(44, 8, 28, .42) 100%),
+            url("../../images/login-fst-premium.jpg");
+        background-position: center 43%;
+        background-size: cover;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-visual__photo,
+    .fb-auth-page.fb-login-page .fb-login-visual__veil,
+    .fb-auth-page.fb-login-page .fb-login-visual__message,
+    .fb-auth-page.fb-register-page .fb-register-mobile-art {
+        display: none !important;
+    }
+
+    /* Avoid duplicate branding inside the white form card. */
+    .fb-auth-page .fb-login-mobile-brand {
+        display: none !important;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-visual__top {
+        position: absolute;
+        top: 14px;
+        left: 64px;
+        right: 12px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-visual__emblem,
+    .fb-auth-page.fb-register-page .fb-register-mobile-brand img {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        padding: 4px;
+        border: 1px solid rgba(255,255,255,.82);
+        border-radius: 11px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(25,8,24,.16);
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-visual__emblem img,
+    .fb-auth-page.fb-register-page .fb-register-mobile-brand img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-visual__identity strong,
+    .fb-auth-page.fb-register-page .fb-register-mobile-brand strong {
+        color: #fff;
+        font-size: 10px;
+        line-height: 1.2;
+        text-shadow: 0 2px 8px rgba(20,8,25,.55);
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-visual__identity small,
+    .fb-auth-page.fb-register-page .fb-register-mobile-brand small {
+        display: none;
+    }
+
+    .fb-auth-page.fb-register-page .fb-register-mobile-brand {
+        position: absolute;
+        z-index: 5;
+        top: 14px;
+        left: 64px;
+        right: 12px;
+        transform: none;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        width: auto;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    /* Back controls aligned in the upper-left corner. */
+    .fb-auth-page.fb-login-page .fb-auth-back,
+    .fb-auth-page.fb-register-page .fb-register-mobile-back {
+        position: absolute;
+        z-index: 10;
+        top: 13px;
+        left: 12px;
+        right: auto;
+        bottom: auto;
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        min-height: 38px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 50%;
+        background: rgba(255,255,255,.96);
+        color: #850c2d;
+        box-shadow: 0 4px 12px rgba(25,8,24,.16);
+    }
+
+    .fb-auth-page.fb-login-page .fb-auth-back__label,
+    .fb-auth-page.fb-login-page .fb-auth-back__icon {
+        display: none;
+    }
+
+    /* Card overlaps the photo. It stays fully inside the viewport. */
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        position: relative;
+        z-index: 6;
+        display: block;
+        box-sizing: border-box;
+        width: calc(100% - 20px);
+        max-width: 496px;
+        min-height: 0;
+        max-height: calc(100svh - 125px);
+        margin: -34px auto 0;
+        padding: 17px clamp(17px, 5vw, 24px) 17px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.94);
+        border-radius: 23px;
+        background: rgba(255,255,255,.99);
+        box-shadow: 0 12px 30px rgba(40,8,24,.20);
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form-wrap {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        text-align: left;
+        margin: 0 0 12px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading__eyebrow {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 9px;
+        letter-spacing: .14em;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        margin: 0 0 6px;
+        font-size: clamp(22px, 6vw, 26px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field label {
+        margin-bottom: 4px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        width: 100%;
+        min-height: 42px;
+        border-radius: 11px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        min-width: 0;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-password-toggle {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        width: 100%;
+        min-height: 45px;
+        margin-top: 2px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .fb-auth-page.fb-login-page .fb-auth-options,
+    .fb-auth-page.fb-login-page .fb-login-options {
+        margin-top: 2px;
+        font-size: 10px;
+    }
+
+    .fb-auth-page.fb-login-page .fb-auth-switch,
+    .fb-auth-page.fb-register-page .fb-auth-switch {
+        margin: 10px 0 0;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .fb-auth-page.fb-register-page .fb-auth-footnote {
+        margin: 7px 0 0;
+        font-size: 9px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .fb-auth-page .fb-auth-toast {
+        position: fixed;
+        z-index: 30;
+        top: auto;
+        right: 10px;
+        bottom: 10px;
+        width: min(390px, calc(100% - 20px));
+        margin: 0;
+    }
+}
+
+/* Extra compact rules for narrow and short phones, including 355 x 642. */
+@media (max-width: 380px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        width: calc(100% - 16px);
+        margin-top: -30px;
+        padding: 14px 15px 14px;
+        border-radius: 21px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        margin-bottom: 9px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        gap: 6px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        min-height: 39px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        height: 37px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        min-height: 42px;
+    }
+}
+
+/* Short viewports: slightly reduce the photo, preserving all form controls. */
+@media (max-width: 700px) and (max-height: 700px) {
+    .fb-auth-page.fb-login-page .fb-login-visual,
+    .fb-auth-page.fb-register-page .fb-register-mobile-hero {
+        height: 155px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        margin-top: -27px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        font-size: 10px;
+    }
+
+    .fb-auth-page.fb-register-page .fb-auth-footnote {
+        display: none;
+    }
+}
+
+/* Desktop and tablet layout intentionally unchanged. */
+
+
+/* ============================================================
+   FINDBACK AUTH MOBILE REPAIR
+   Fix form stacking, remove duplicate register artwork, preserve desktop.
+   ============================================================ */
+@media (max-width: 700px) {
+    html:has(body.fb-auth-page:is(.fb-login-page,.fb-register-page)),
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page) {
+        width: 100%;
+        min-width: 320px;
+        min-height: 100%;
+        margin: 0;
+        overflow-x: hidden !important;
+        background: #481126;
+    }
+
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        display: block;
+        pointer-events: none;
+        background:
+            linear-gradient(180deg, rgba(18, 36, 63, .10), rgba(55, 9, 28, .46)),
+            url("../../images/login-fst-premium.jpg") center 74% / cover no-repeat;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        position: relative;
+        z-index: 1;
+        isolation: isolate;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 520px;
+        min-height: 100svh;
+        height: auto;
+        margin: 0 auto;
+        padding: 14px 12px;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    /* Only one photo is used: the full-screen background above. */
+    .fb-auth-page.fb-login-page .fb-login-visual,
+    .fb-auth-page.fb-register-page .fb-register-desktop-visual,
+    .fb-auth-page.fb-register-page .fb-register-mobile-hero,
+    .fb-auth-page .fb-register-mobile-art,
+    .fb-auth-page .fb-register-mobile-brand {
+        display: none !important;
+    }
+
+    .fb-auth-page .fb-login-mobile-brand {
+        display: none !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        position: relative;
+        z-index: 2;
+        display: block !important;
+        flex: 0 1 auto;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 460px;
+        min-width: 0;
+        max-height: none;
+        margin: auto;
+        padding: 20px clamp(17px, 5vw, 25px) 21px;
+        overflow: visible;
+        border: 1px solid rgba(255,255,255,.92);
+        border-radius: 24px;
+        background: rgba(255,255,255,.985);
+        box-shadow: 0 16px 42px rgba(25, 8, 24, .24);
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form-wrap {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        min-width: 0;
+        margin: 0 auto;
+        animation: none;
+        transform: none;
+    }
+
+    /* Back link appears once, inside the card, never over the heading. */
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back {
+        position: static;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        width: auto;
+        min-height: 34px;
+        margin: 0 0 10px;
+        padding: 3px 9px 3px 4px;
+        border-radius: 10px;
+        box-shadow: none;
+        font-size: 11px;
+        line-height: 1.2;
+        transform: none;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back__icon {
+        display: inline-flex;
+        position: static;
+        flex: 0 0 27px;
+        width: 27px;
+        height: 27px;
+        margin: 0;
+        clip-path: none;
+        overflow: visible;
+        background: #f8eaf0;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back__label {
+        position: static;
+        display: inline;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: nowrap;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        display: block;
+        margin: 0 0 13px;
+        text-align: left;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading__eyebrow {
+        display: block;
+        margin: 0 0 5px;
+        font-size: 9px;
+        line-height: 1.3;
+        letter-spacing: .14em;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        margin: 0 0 6px;
+        font-size: clamp(23px, 6vw, 27px);
+        line-height: 1.18;
+        letter-spacing: -.025em;
+        overflow-wrap: normal;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        max-width: none;
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* Critical fix: form fields must stack vertically, not become flex columns. */
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-flow: row;
+        align-items: stretch;
+        justify-items: stretch;
+        width: 100%;
+        min-width: 0;
+        gap: 9px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field label {
+        display: block;
+        width: 100%;
+        margin: 0 0 5px;
+        font-size: 11px;
+        line-height: 1.3;
+        white-space: normal;
+        overflow-wrap: normal;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 43px;
+        box-sizing: border-box;
+        border-radius: 11px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        display: block;
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        height: 41px;
+        padding-top: 0;
+        padding-bottom: 0;
+        font-size: 15px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-icon {
+        flex: 0 0 36px;
+        width: 36px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-password-toggle {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        margin: 0 3px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-options,
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-login-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 12px;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        margin: 3px 0 0;
+        border-radius: 12px;
+        white-space: normal;
+    }
+
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        margin: 3px 0 0;
+        border-radius: 12px;
+        white-space: normal;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+
+    .fb-auth-page.fb-login-page .fb-auth-switch,
+    .fb-auth-page.fb-register-page .fb-auth-switch {
+        display: block;
+        width: 100%;
+        margin: 11px 0 0;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .fb-auth-page.fb-register-page .fb-auth-footnote {
+        display: block;
+        margin: 8px 0 0;
+        font-size: 9px;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    .fb-auth-page .fb-auth-toast {
+        position: fixed;
+        z-index: 20;
+        top: 10px;
+        right: 10px;
+        bottom: auto;
+        width: min(390px, calc(100% - 20px));
+        margin: 0;
+    }
+}
+
+/* Compact but still single-column layout on small phones. */
+@media (max-width: 380px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        padding: 9px 10px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        padding: 15px 15px 16px;
+        border-radius: 21px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        margin-bottom: 10px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        font-size: 23px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        gap: 7px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        min-height: 40px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        height: 38px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        min-height: 42px;
+    }
+}
+
+/* Short screens: reduce spacing, never turn form controls into columns. */
+@media (max-width: 700px) and (max-height: 700px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        padding-top: 13px;
+        padding-bottom: 13px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        margin-bottom: 8px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        gap: 6px;
+    }
+
+    .fb-auth-page.fb-register-page .fb-auth-footnote {
+        display: none;
+    }
+}
+
+/* End mobile repair. All rules above are scoped to max-width:700px. */
+
+
+/* ============================================================
+   FINDBACK AUTH — BOTTOM-ANCHORED MOBILE CARD
+   Mobile only. Keep desktop layout exactly as it is.
+   ============================================================ */
+@media (max-width: 700px) {
+    html:has(body.fb-auth-page:is(.fb-login-page,.fb-register-page)) {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden !important;
+    }
+
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page) {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        margin: 0;
+        overflow: hidden !important;
+        overscroll-behavior: none;
+        background: #481126;
+    }
+
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        display: block;
+        pointer-events: none;
+        background:
+            linear-gradient(180deg, rgba(15, 37, 66, .10) 0%, rgba(43, 13, 31, .24) 58%, rgba(54, 8, 29, .50) 100%),
+            url("../../images/login-fst-premium.jpg") center center / cover no-repeat;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        position: relative;
+        z-index: 1;
+        display: block !important;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden !important;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    /* Use one full-screen campus background, not duplicated hero artwork. */
+    .fb-auth-page.fb-login-page .fb-login-visual,
+    .fb-auth-page.fb-register-page .fb-register-desktop-visual,
+    .fb-auth-page.fb-register-page .fb-register-mobile-hero,
+    .fb-auth-page .fb-register-mobile-art,
+    .fb-auth-page .fb-register-mobile-brand,
+    .fb-auth-page .fb-login-mobile-brand {
+        display: none !important;
+    }
+
+    /* White card is anchored to the bottom edge on both auth pages. */
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        position: absolute !important;
+        z-index: 3;
+        left: 50%;
+        right: auto;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        top: auto;
+        display: block !important;
+        box-sizing: border-box;
+        width: calc(100% - 20px);
+        max-width: 480px;
+        min-width: 0;
+        max-height: none;
+        height: auto;
+        margin: 0 !important;
+        padding: 14px 17px 15px;
+        overflow: visible !important;
+        transform: translateX(-50%);
+        border: 1px solid rgba(255,255,255,.96);
+        border-radius: 23px;
+        background: rgba(255,255,255,.99);
+        box-shadow: 0 12px 34px rgba(25, 8, 24, .25);
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form-wrap {
+        display: block;
+        width: 100%;
+        max-width: 440px;
+        min-width: 0;
+        margin: 0 auto;
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back {
+        position: static !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        width: auto;
+        min-width: 0;
+        min-height: 30px;
+        margin: 0 0 8px;
+        padding: 2px 8px 2px 3px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        box-shadow: none;
+        transform: none !important;
+        font-size: 10px;
+        line-height: 1.2;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back__icon {
+        position: static;
+        display: inline-flex;
+        flex: 0 0 26px;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        margin: 0 5px 0 0;
+        overflow: visible;
+        clip-path: none;
+        border-radius: 50%;
+        background: #f8eaf0;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back__label {
+        position: static;
+        display: inline;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: nowrap;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        display: block;
+        margin: 0 0 9px;
+        text-align: left;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading__eyebrow {
+        display: block;
+        margin: 0 0 4px;
+        font-size: 8px;
+        line-height: 1.25;
+        letter-spacing: .15em;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        margin: 0 0 4px;
+        font-size: clamp(21px, 5.8vw, 25px);
+        line-height: 1.14;
+        letter-spacing: -.02em;
+        overflow-wrap: normal;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        max-width: none;
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    /* Always keep the form in one vertical column. */
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-flow: row !important;
+        align-items: stretch;
+        justify-items: stretch;
+        width: 100%;
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+        margin: 0 !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field label {
+        display: block;
+        width: 100%;
+        margin: 0 0 3px;
+        font-size: 10px;
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: normal;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 39px;
+        box-sizing: border-box;
+        border-radius: 10px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        display: block;
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        height: 37px;
+        padding-top: 0;
+        padding-bottom: 0;
+        font-size: 14px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-icon {
+        flex: 0 0 34px;
+        width: 34px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-password-toggle {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        margin: 0 2px;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-options,
+    .fb-auth-page.fb-login-page .fb-auth-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px 10px;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.25;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        margin: 2px 0 0;
+        padding: 8px 12px;
+        border-radius: 11px;
+        white-space: normal;
+        font-size: 13px;
+    }
+
+    .fb-auth-page.fb-login-page .fb-login-divider {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 7px 0;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-switch {
+        display: block;
+        width: 100%;
+        margin: 8px 0 0;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1.25;
+    }
+
+    .fb-auth-page.fb-register-page .fb-auth-footnote {
+        display: none !important;
+    }
+
+    .fb-auth-page .fb-auth-toast {
+        position: fixed;
+        z-index: 20;
+        top: 8px;
+        right: 8px;
+        bottom: auto;
+        width: min(390px, calc(100% - 16px));
+        margin: 0;
+    }
+}
+
+/* Short and narrow phones: tighten the card while retaining full-width fields. */
+@media (max-width: 380px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        width: calc(100% - 16px);
+        padding: 12px 14px 13px;
+        border-radius: 21px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back {
+        min-height: 27px;
+        margin-bottom: 6px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        margin-bottom: 7px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        gap: 5px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        min-height: 37px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        height: 35px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        min-height: 39px;
+    }
+}
+
+/* On very short screens, use the available height without introducing page scroll. */
+@media (max-width: 700px) and (max-height: 680px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back {
+        min-height: 24px;
+        margin-bottom: 4px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        margin-bottom: 5px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        font-size: 21px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        font-size: 9px;
+        line-height: 1.25;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        gap: 4px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field label {
+        margin-bottom: 2px;
+        font-size: 9px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        min-height: 35px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        height: 33px;
+        font-size: 13px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        min-height: 37px;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-switch {
+        margin-top: 6px;
+    }
+}
+
+/* Desktop styles are not modified by this patch. */
+
+
+/* 2026-12-02: geser fokus foto mobile agar gedung dan taman lebih terlihat */
+@media (max-width: 700px) {
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        background-position: center 74%;
+    }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        background-position: center 78%;
+    }
+}
+@media (max-width: 380px) {
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        background-position: center 80%;
+    }
+}
+
+
+/* 2026-12-02: fokus background mobile dibuat di tengah agar gedung lebih seimbang */
+@media (max-width: 700px) {
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        background-position: center center !important;
+        background-size: cover !important;
+    }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        background-position: center 54% !important;
+        background-size: cover !important;
+    }
+}
+@media (max-width: 380px) {
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page)::before {
+        background-position: center 56% !important;
+        background-size: cover !important;
+    }
+}
+
+
+/* 2026-12-02 AUTH PHOTO ADAPTIVE: dedicated portrait image on phones.
+   Desktop uses login-fst-desktop.jpg from the Blade visual panels. */
+@media (max-width: 700px) {
+    body.fb-auth-page:is(.fb-login-page, .fb-register-page)::before {
+        background-image:
+            linear-gradient(180deg, rgba(15, 37, 66, .06) 0%, rgba(43, 13, 31, .12) 52%, rgba(54, 8, 29, .36) 100%),
+            url("../../images/login-fst-mobile.png") !important;
+        background-position: center center !important;
+        background-size: cover !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+
+/* ============================================================
+   FINDBACK AUTH — MOBILE CARD CENTERED
+   2026-12-02 | Login & Register only | Desktop remains unchanged
+   ============================================================ */
+@media (max-width: 700px) {
+    html:has(body.fb-auth-page:is(.fb-login-page,.fb-register-page)) {
+        overflow: hidden !important;
+    }
+
+    body.fb-auth-page:is(.fb-login-page,.fb-register-page) {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-shell {
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: calc(100% - 24px) !important;
+        max-width: 480px !important;
+        max-height: calc(100dvh - 24px) !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 15px clamp(16px, 5vw, 24px) 16px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain;
+        transform: translate(-50%, -50%) !important;
+        border-radius: 23px !important;
+        box-sizing: border-box !important;
+        scrollbar-width: none;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content::-webkit-scrollbar {
+        display: none;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form-wrap {
+        width: 100% !important;
+        max-width: 440px !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* Compact card spacing on short mobile screens; retain centered placement. */
+@media (max-width: 700px) and (max-height: 700px) {
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-content {
+        padding-top: 11px !important;
+        padding-bottom: 11px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-back {
+        min-height: 25px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading {
+        margin-bottom: 7px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading h1 {
+        font-size: 22px !important;
+        margin-top: 4px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-heading p {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-form {
+        gap: 6px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-field label {
+        margin-bottom: 2px !important;
+        font-size: 9px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap {
+        min-height: 36px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-input-wrap input {
+        height: 34px !important;
+        font-size: 14px !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-submit,
+    .fb-auth-page.fb-login-page .fb-login-google,
+    .fb-auth-page.fb-register-page .fb-register-submit {
+        min-height: 39px !important;
+    }
+
+    .fb-auth-page .fb-login-divider {
+        margin: 7px 0 !important;
+    }
+
+    .fb-auth-page:is(.fb-login-page,.fb-register-page) .fb-auth-switch {
+        margin-top: 6px !important;
+    }
+}

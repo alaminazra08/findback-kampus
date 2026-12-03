@@ -79,7 +79,8 @@
                         <label for="title">Nama Barang <span>*</span></label>
 
                         <input type="text" id="title" name="title" value="{{ old('title') }}"
-                            placeholder="Contoh: Dompet hitam" maxlength="255" required>
+                            placeholder="Contoh: iPhone 15 Pro Max atau Dompet hitam" minlength="2" maxlength="100" pattern="(?=.*\p{L})[\p{L}\p{N}\s().-]{2,100}"
+                            title="Nama barang wajib mengandung huruf; angka boleh digunakan untuk tipe atau seri. Gunakan hanya huruf, angka, spasi, titik, tanda hubung, atau kurung (2–100 karakter)." required>
                     </div>
 
                     <div class="fb-report-field">
@@ -93,14 +94,18 @@
                         <label for="event_date">Tanggal Kehilangan <span>*</span></label>
 
                         <input type="date" id="event_date" name="event_date" value="{{ old('event_date') }}"
-                            max="{{ date('Y-m-d') }}" required>
+                            max="{{ today()->toDateString() }}" required>
                     </div>
 
                     <div class="fb-report-field fb-report-full">
                         <label for="description">Deskripsi Barang <span>*</span></label>
 
-                        <textarea id="description" name="description" rows="5" maxlength="3000"
-                            placeholder="Jelaskan ciri-ciri barang, warna, merek, dan informasi lainnya..." required>{{ old('description') }}</textarea>
+                        <div class="fb-description-counter-wrap">
+                            <textarea id="description" name="description" rows="5" maxlength="300"
+                                data-description-counter
+                                placeholder="Jelaskan ciri-ciri barang, warna, merek, dan informasi lainnya..." required>{{ old('description') }}</textarea>
+                            <small class="fb-description-counter" data-description-count aria-live="polite">0/300</small>
+                        </div>
                     </div>
 
                     <div class="fb-report-field fb-report-full">
@@ -152,6 +157,7 @@
 
     </main>
 
+@include('shared.description-counter')
 </body>
 
 </html>

@@ -2,7 +2,7 @@
 @section('title', $kind === 'found' ? 'Barang Ditemukan' : 'Barang Hilang')
 @section('content')
 @php($label = $kind === 'found' ? 'Ditemukan' : 'Hilang')
-<section class="fb-catalog fb-category-{{ $kind }}" data-catalog>
+<section class="fb-catalog fb-report-kind-{{ $kind }}" data-catalog>
     <header class="fbc-banner">
         <div><small>LOST &amp; FOUND KAMPUS</small><h1>Barang {{ $label }} di Kampus</h1>
         <p>{{ $kind === 'found' ? 'Temukan kembali barangmu atau laporkan barang yang kamu temukan.' : 'Periksa daftar barang hilang sebelum membuat laporan baru.' }}</p>
@@ -22,6 +22,5 @@
     </div>
     @include('user.components.pages',['paginator'=>$items->fragment('catalog-results'),'itemLabel'=>'barang'])
 </section>
-<link rel="stylesheet" href="{{ asset('css/user/catalog-dashboard-cards.css') }}?v=20261128-1">
 <script src="{{ asset('js/user/catalog-navigation.js') }}?v=2" defer></script>
 @endsection

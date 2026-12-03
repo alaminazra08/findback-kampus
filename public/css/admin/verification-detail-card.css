@@ -141,3 +141,10 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* FindBack: neutral photo placeholder for lost reports submitted without an image. */
+.fb-v-photo-placeholder{aspect-ratio:4/3;min-height:180px;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:#f7f7f8;border:1px dashed #c9c9cf;color:#73737d;padding:18px;overflow-wrap:anywhere}
+.fb-v-photo-placeholder svg{width:42px;height:42px;flex:none;color:#85858e}
+.fb-v-photo-placeholder strong{font-size:14px;color:#555560}
+.fb-v-photo-placeholder small{font-size:12px;font-weight:500;color:#777780}
+@media(max-width:760px){.fb-v-photo-placeholder{min-height:150px;aspect-ratio:16/9;width:100%}}

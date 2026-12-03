@@ -1,6 +1,6 @@
 /* Only the lost/found gallery: reuse the dashboard card component. */
-.fb-catalog.fb-category-found {--fbc-control:#245345;}
-.fb-catalog.fb-category-lost {--fbc-control:#781330;}
+.fb-catalog.fb-report-kind-found {--fbc-control:#245345;}
+.fb-catalog.fb-report-kind-lost {--fbc-control:#781330;}
 .fb-catalog .fbc-filter .fbc-primary {background:var(--fbc-control)!important;border-color:var(--fbc-control)!important;color:#fff!important;}
 .fb-catalog .fbc-filter .fbc-outline {color:var(--fbc-control)!important;border-color:var(--fbc-control)!important;}
 .fb-catalog .fbc-dashboard-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;}

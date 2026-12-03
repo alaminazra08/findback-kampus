@@ -1,5 +1,5 @@
     <div class="fb-v-stats fb-v-stats-v18">
-        @foreach ([['label' => 'Antrean Verifikasi', 'value' => $pendingReadyCount, 'class' => 'pending', 'description' => 'Perlu diperiksa admin'], ['label' => 'Menunggu Perbaikan', 'value' => $openRevisionCount, 'class' => 'revision', 'description' => 'Batas 7 × 24 jam sejak diminta revisi'], ['label' => 'Laporan Terverifikasi', 'value' => $verified, 'class' => 'approved', 'description' => 'Berstatus disetujui']] as $stat)
+        @foreach ([['label' => 'Antrean Verifikasi', 'value' => $pendingReadyCount, 'class' => 'pending', 'description' => 'Perlu diperiksa admin'], ['label' => 'Menunggu Perbaikan', 'value' => $openRevisionCount, 'class' => 'revision', 'description' => 'Batas perbaikan: ' . $revisionDeadlineDays . ' hari kalender'], ['label' => 'Laporan Terverifikasi', 'value' => $verified, 'class' => 'approved', 'description' => 'Berstatus disetujui']] as $stat)
             <div class="fb-v-stat {{ $stat['class'] }}">
                 <span>{{ $stat['label'] }}</span><strong>{{ number_format($stat['value'], 0, ',', '.') }}</strong><small>{{ $stat['description'] }}</small>
             </div>
@@ -9,7 +9,7 @@
         <div class="fb-panel-head">
             <div>
                 <h2>{{ $revisionMode === 'history' ? 'Menunggu Perbaikan' : 'Antrean Verifikasi' }}</h2>
-                <p>{{ $revisionMode === 'history' ? 'Laporan yang menunggu perbaikan. Tenggat tepat 7 × 24 jam sejak admin meminta revisi.' : 'Laporan yang perlu diperiksa, diurutkan dari yang paling lama.' }}
+                <p>{{ $revisionMode === 'history' ? 'Laporan yang masih memiliki kesempatan perbaikan. Durasi mengikuti pengaturan admin: ' . $revisionDeadlineDays . ' hari kalender sejak penolakan.' : 'Laporan yang perlu diperiksa, diurutkan dari yang paling lama.' }}
                 </p>
             </div><span class="fb-panel-pill">{{ $items->total() }} hasil</span>
         </div>
@@ -92,7 +92,7 @@
                                 <div class="fb-v25-item">
                                     @if ($item->photo_path)
                                         <img class="fb-v25-thumb"
-                                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->photo_path) }}"
+                                            src="{{ '/storage/' . ltrim($item->photo_path, '/') }}?v={{ $item->updated_at?->timestamp ?? $item->created_at?->timestamp ?? 0 }}"
                                             alt="Foto barang {{ $item->title }}" loading="lazy" decoding="async"
                                             data-image-fallback="grid">
                                         <span class="fb-v25-thumb-empty fb-refactor fb-initially-hidden"
@@ -103,7 +103,7 @@
                                                 <path d="m4 17 5-5 4 4 3-3 4 4" />
                                             </svg></span>
                                     @else
-                                        <span class="fb-v25-thumb-empty" aria-label="Belum ada foto"><svg
+                                        <span class="fb-v25-thumb-empty" aria-label="Foto belum tersedia; pelapor tidak melampirkan foto"><svg
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                 stroke-width="1.7" aria-hidden="true">
                                                 <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -129,10 +129,24 @@
                                     class="fb-v-status {{ $revisionMode === 'history' ? 'status-revision' : 'status-pending' }}">{{ $revisionMode === 'history' ? 'Ditolak · Menunggu Perbaikan' : ($item->resubmitted ? 'Pemeriksaan Ulang' : 'Menunggu Verifikasi') }}</span>
                             </td>
                             @if ($revisionMode === 'history')
-                                <td data-label="Batas Perbaikan"><span class="fb-revision-deadline">{{ $item->revision_expires_at?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') ?? 'Belum ditentukan' }} WIB</span></td>
+                                @php
+                                    $revisionDeadline = \App\Support\RevisionDeadline::forItem($item);
+                                    $remainingSeconds = \App\Support\RevisionDeadline::remainingSeconds($revisionDeadline);
+                                    $remainingDays = intdiv($remainingSeconds, 86400);
+                                    $remainingHours = intdiv($remainingSeconds % 86400, 3600);
+                                    $remainingMinutes = intdiv($remainingSeconds % 3600, 60);
+                                    $remainingLabel = $remainingDays > 0
+                                        ? $remainingDays . ' hari' . ($remainingHours > 0 ? ' ' . $remainingHours . ' jam' : '') . ' lagi'
+                                        : ($remainingHours > 0
+                                            ? $remainingHours . ' jam' . ($remainingMinutes > 0 ? ' ' . $remainingMinutes . ' menit' : '') . ' lagi'
+                                            : ($remainingMinutes > 0 ? $remainingMinutes . ' menit lagi' : 'Kurang dari 1 menit'));
+                                @endphp
+                                <td data-label="Batas Perbaikan"><span class="fb-revision-deadline">{{ $revisionDeadline?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') ?? 'Belum ditentukan' }}{{ $revisionDeadline ? ' WIB' : '' }}</span></td>
                                 <td data-label="Sisa Waktu">
-                                    @php($remainingSeconds = $item->revision_expires_at ? max(0, now()->diffInSeconds($item->revision_expires_at, false)) : 0)
-                                    <span class="fb-revision-countdown {{ $remainingSeconds <= 86400 ? 'is-urgent' : '' }}">{{ $item->revision_expires_at ? ($remainingSeconds > 0 ? max(1, (int) ceil($remainingSeconds / 86400)).' hari lagi' : 'Kedaluwarsa') : '—' }}</span>
+                                    <span class="fb-revision-countdown {{ $remainingSeconds <= 86400 ? 'is-urgent' : '' }}"
+                                        @if ($revisionDeadline) data-fb-revision-countdown data-deadline="{{ $revisionDeadline->timestamp }}" @endif>
+                                        {{ $revisionDeadline ? ($remainingSeconds > 0 ? $remainingLabel : 'Kedaluwarsa') : 'Belum ditentukan' }}
+                                    </span>
                                 </td>
                             @endif
                             <td data-label="Aksi">@include('admin.partials.detail-action', ['detailUrl' => route('admin.reports.verification.show', array_merge(request()->only(['search', 'type', 'page']), ['item' => $item, 'from' => $revisionMode === 'history' ? 'history' : 'queue']))])
@@ -151,7 +165,7 @@
                                         <a class="fb-v-reset" href="{{ route('admin.reports.verification', $revisionMode === 'history' ? ['revision' => 'history'] : []) }}">Atur Ulang Filter</a>
                                     @else
                                         <strong>{{ $revisionMode === 'history' ? 'Tidak ada laporan yang menunggu perbaikan' : 'Tidak ada laporan yang menunggu verifikasi.' }}</strong>
-                                        @if ($revisionMode === 'history')<p>Laporan yang tidak diperbaiki dalam 7 × 24 jam akan dihapus permanen dari sistem.</p>@endif
+                                        @if ($revisionMode === 'history')<p>Laporan yang tidak diperbaiki sampai batas waktu yang tercantum akan dihapus permanen dari sistem. Perubahan durasi di Pengaturan diterapkan pada laporan yang masih aktif.</p>@endif
                                     @endif
                                 </div>
                             </td>

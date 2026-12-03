@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\LostFoundItem;
 use App\Notifications\ReportRevisionDeadlineNotification;
+use App\Support\RevisionDeadline;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 class ExpireRejectedReports extends Command
 {
     protected $signature = 'reports:expire-rejected {--dry-run : Tampilkan laporan yang akan dihapus tanpa menghapusnya}';
-    protected $description = 'Kirim pengingat tenggat revisi dan hapus permanen laporan ditolak yang melewati 7 hari.';
+    protected $description = 'Kirim pengingat tenggat revisi dan hapus permanen laporan ditolak setelah tenggat yang tersimpan.';
 
     public function handle(): int
     {
@@ -22,14 +23,23 @@ class ExpireRejectedReports extends Command
 
         LostFoundItem::query()
             ->where('status', 'rejected')
-            ->whereNotNull('revision_expires_at')
             ->orderBy('id')
             ->chunkById(100, function ($items) use ($now, &$deleted, &$reminded) {
                 foreach ($items as $item) {
+                    // Backfill legacy rejected reports so no report can remain
+                    // indefinitely editable just because its deadline column is null.
+                    if (!$item->revision_expires_at) {
+                        $baseTime = $item->reviewed_at ?? $item->created_at ?? $now;
+                        $item->forceFill([
+                            'revision_expires_at' => RevisionDeadline::from($baseTime),
+                        ])->save();
+                        $item->refresh();
+                    }
+
                     $deadline = Carbon::parse($item->revision_expires_at);
-                    // Pengingat pertama saat tersisa 24 jam; peringatan terakhir saat tersisa 1 jam.
+                    // Pengingat pertama saat tersisa 24 jam; peringatan terakhir saat tersisa 3 jam.
                     $reminderAt = $deadline->copy()->subDay();
-                    $finalWarningAt = $deadline->copy()->subHour();
+                    $finalWarningAt = $deadline->copy()->subHours(3);
 
                     if ($item->reporter && $now->greaterThanOrEqualTo($reminderAt)
                         && $now->lessThan($deadline) && !$item->revision_reminder_sent_at) {

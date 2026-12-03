@@ -1,102 +1,128 @@
 @page {
-    margin: 28pt 30pt 36pt;
+    size: A4 portrait;
+    margin: 28pt 32pt 42pt;
 }
+
 body {
     font-family: "DejaVu Sans", sans-serif;
-    font-size: 9pt;
+    font-size: 8.5pt;
     color: #35222f;
 }
+
 h1 {
-    font-size: 21pt;
+    font-size: 20pt;
     margin: 4pt 0;
     color: #731d44;
 }
+
 h2 {
     page-break-after: avoid;
-    font-size: 12pt;
+    font-size: 11pt;
     color: #731d44;
-    margin: 16pt 0 7pt;
+    margin: 12pt 0 5pt;
 }
-.eyebrow {
-    font-size: 8pt;
-    color: #9b3864;
-    letter-spacing: 1pt;
-}
+
 .header {
     border-bottom: 3pt solid #731d44;
-    padding-bottom: 12pt;
+    padding-bottom: 8pt;
 }
+
 .muted {
     color: #7a6874;
-    font-size: 8pt;
+    font-size: 7.5pt;
 }
+
+.letterhead {
+    border-collapse: collapse;
+    margin-bottom: 3pt;
+}
+
+.letterhead td {
+    vertical-align: middle;
+}
+
+.letterhead .logo {
+    width: 38pt;
+}
+
+.letterhead img {
+    width: 30pt;
+    height: 30pt;
+}
+
 .summary {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 5pt;
-    margin: 12pt 0;
+    border-spacing: 4pt;
+    margin: 8pt 0;
 }
+
 .summary td {
     border: 1pt solid #e7d4de;
     background: #fcf6f9;
-    padding: 10pt;
-    width: 33%;
+    padding: 7pt 8pt;
+    width: 33.33%;
 }
+
 .summary strong {
     display: block;
-    font-size: 21pt;
+    font-size: 17pt;
     color: #731d44;
+    margin-top: 2pt;
 }
+
 .summary span {
-    font-size: 8pt;
+    font-size: 7.5pt;
 }
+
+.recaps {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2pt;
+}
+
+.recaps > tbody > tr > td {
+    width: 50%;
+    vertical-align: top;
+    padding-right: 8pt;
+}
+
 table.data {
     width: 100%;
     border-collapse: collapse;
-    font-size: 8pt;
+    font-size: 7.5pt;
     table-layout: fixed;
 }
+
 table.data th {
     background: #731d44;
     color: white;
     text-align: left;
-    padding: 7pt;
+    padding: 6pt 5pt;
 }
+
 table.data td {
     border-bottom: 1pt solid #e5d9df;
-    padding: 7pt;
+    padding: 6pt 5pt;
     word-wrap: break-word;
     vertical-align: top;
 }
+
+table.data tbody tr:nth-child(even) td {
+    background: #faf4f7;
+}
+
 thead {
     display: table-header-group;
 }
+
 tr {
     page-break-inside: avoid;
 }
-.recaps {
-    width: 100%;
-}
-.recaps > tbody > tr > td {
-    width: 50%;
-    vertical-align: top;
-    padding-right: 12pt;
-}
+
 .note {
-    font-size: 7pt;
+    font-size: 6.5pt;
     color: #7a6874;
     margin-top: 12pt;
+    page-break-inside: avoid;
 }
-
-.letterhead { border-collapse: collapse; }
-.letterhead td { vertical-align: middle; }
-.letterhead .logo { width: 40pt; }
-.letterhead img { width: 32pt; height: 32pt; }
-.header { padding-bottom: 5pt; }
-.header .muted { margin: 4pt 0; }
-.summary { margin: 7pt 0; }
-.summary td { padding: 5pt 8pt; }
-.summary strong { font-size: 17pt; }
-h2 { margin: 10pt 0 4pt; }
-table.data th, table.data td { padding: 4pt 6pt; }
-table.data tbody tr:nth-child(even) td { background: #faf4f7; }

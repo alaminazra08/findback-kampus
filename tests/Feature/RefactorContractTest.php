@@ -32,7 +32,6 @@ class RefactorContractTest extends TestCase
             $this->actingAs($user)
                 ->post(route('user.reports.' . $type . '.store'), [
                     'title' => 'Dompet ' . $type,
-                    'category' => 'Kategori historis',
                     'location' => 'FST',
                     'event_date' => now()->toDateString(),
                     'description' => 'Ciri khusus pada bagian dalam dompet.',
@@ -45,7 +44,6 @@ class RefactorContractTest extends TestCase
             $this->assertSame($type, $item->type);
             $this->assertSame('pending', $item->status);
             $this->assertSame($user->id, $item->user_id);
-            $this->assertSame('Kategori historis', $item->category);
             $this->assertStringStartsWith('reports/' . $type . '/', $item->photo_path);
             Storage::disk('public')->assertExists($item->photo_path);
             $this->assertSame(

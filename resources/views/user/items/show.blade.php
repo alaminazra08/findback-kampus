@@ -5,7 +5,6 @@
     @php($fromCatalog = in_array($catalog, ['lost','found'], true) && $catalog === $item->type)
     @php($fromDashboard = request()->query('from') === 'dashboard')
     @php($backUrl = $fromDashboard ? route('dashboard', array_filter(request()->only('search','page'), 'is_scalar')) . '#barang-terbaru' : route('user.items.index', array_filter(request()->only('search','type','location','date','page','sort','per_page'), 'is_scalar')) . '#barang-' . $item->id)
-    <link rel="stylesheet" href="{{ asset('css/user/public-item-detail.css') }}?v=20261128-1">
     @php($returnUrl = $fromCatalog ? route('user.reports.' . $catalog . '.create', array_filter(request()->only('search','sort','page'), 'is_scalar')) : $backUrl)
     @php($returnLabel = $fromCatalog ? 'Kembali ke Barang ' . ($catalog === 'lost' ? 'Hilang' : 'Ditemukan') : ($fromDashboard ? 'Kembali ke Beranda' : 'Kembali ke Semua Barang'))
     <div class="fb-public-detail {{ $item->type === 'found' ? 'is-found' : 'is-lost' }}">
@@ -26,7 +25,7 @@
                         <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span>
                     </a>
                 @else
-                    <div class="fb-public-photo fb-public-placeholder">@include('user.components.icon', ['icon' => 'box'])<p>Foto belum tersedia</p></div>
+                    <div class="fb-public-photo fb-public-placeholder" role="img" aria-label="Foto barang belum tersedia">@include('user.components.icon', ['icon' => 'box'])<p>Foto belum tersedia</p><small>Pelapor tidak melampirkan foto.</small></div>
                 @endif
                 <div class="fb-public-info">
                     <h3>{{ $item->title }}</h3>

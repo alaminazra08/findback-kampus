@@ -22,7 +22,7 @@
         <div class="fb-inline-filter">
             <div class="fb-browse-extra">
                 
-                <label>Lokasi<input name="location" maxlength="100" value="{{ $filters['location'] }}" placeholder="Gedung / ruangan"></label><label>Tanggal kejadian<input type="date" name="date" value="{{ $filters['date'] ?? '' }}"></label></div>
+                <label>Lokasi<input name="location" maxlength="100" value="{{ $filters['location'] }}" placeholder="Gedung / ruangan"></label><label>Tanggal kejadian<input type="date" name="date" max="{{ today()->toDateString() }}" value="{{ $filters['date'] ?? '' }}"></label></div>
             <div class="fb-browse-actions"><a data-search-reset class="fb-inline-reset" href="{{ route('user.items.index', ['per_page' => $items->perPage()]) }}"><span aria-hidden="true">↻</span> Atur ulang</a><button type="submit" class="fb-apply-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Terapkan</span></button></div>
         </div>
     </form>

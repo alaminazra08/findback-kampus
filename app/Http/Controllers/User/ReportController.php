@@ -26,18 +26,21 @@ class ReportController extends Controller
     {
         $validated = $request->validate(
             [
-                'title' => ['required', 'string', 'max:255'],
+                'title' => ['required', 'string', 'min:2', 'max:100', 'regex:/^(?=.*\\pL)[\\pL\\pN\\s().-]+$/u'],
                 'location' => ['required', 'string', 'max:255'],
                 'event_date' => ['required', 'date', 'before_or_equal:today'],
-                'description' => ['required', 'string', 'max:3000'],
+                'description' => ['required', 'string', 'max:300'],
                 'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             ],
             [
                 'title.required' => 'Nama barang wajib diisi.',
+                'title.regex' => 'Nama barang wajib mengandung huruf dan hanya boleh menggunakan huruf, angka, spasi, titik, tanda hubung, atau kurung.',
+                
                 'location.required' => 'Lokasi kehilangan wajib diisi.',
                 'event_date.required' => 'Tanggal kehilangan wajib diisi.',
                 'event_date.before_or_equal' => 'Tanggal kehilangan tidak boleh melebihi hari ini.',
                 'description.required' => 'Deskripsi barang wajib diisi.',
+                'description.max' => 'Deskripsi barang maksimal 300 karakter.',
                 'photo.image' => 'File harus berupa gambar.',
                 'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
                 'photo.max' => 'Ukuran foto maksimal 5 MB.',
@@ -54,7 +57,6 @@ class ReportController extends Controller
             LostFoundItem::create([
                 'user_id' => $request->user()->id,
                 'title' => $validated['title'],
-                'category' => 'Lainnya', // kompatibilitas kolom database lama
                 'type' => 'lost',
                 'location' => $validated['location'],
                 'event_date' => $validated['event_date'],

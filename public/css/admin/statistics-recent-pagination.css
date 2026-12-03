@@ -1,0 +1,90 @@
+/* FindBack — pagination laporan statistik: satu bar navigasi yang ringkas dan responsif. */
+.fb-recent-pagination{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    width:100%;
+    min-width:0;
+    margin-top:8px;
+    padding:16px 2px 2px;
+    border-top:1px solid #f0e5e9;
+}
+.fb-recent-pagination-summary{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px 12px;
+    min-width:0;
+    color:#756873;
+    font-size:12px;
+    line-height:1.5;
+}
+.fb-recent-pagination-summary strong{color:#542039;font-weight:800}
+.fb-recent-pagination-page{
+    padding-left:11px;
+    border-left:1px solid #eadde3;
+    color:#9a8791;
+    white-space:nowrap;
+}
+.fb-recent-pagination-links{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:6px;
+    min-width:0;
+}
+.fb-recent-pagination-links a,
+.fb-recent-pagination-links span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:36px;
+    min-height:36px;
+    padding:7px 11px;
+    border:1px solid #eadde3;
+    border-radius:10px;
+    background:#fff;
+    color:#761238;
+    font-size:12px;
+    font-weight:750;
+    line-height:1;
+    text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.fb-recent-pagination-links a:hover{
+    background:#fbf0f4;
+    border-color:#d9a9bc;
+}
+.fb-recent-pagination-links .fb-page-number{min-width:36px;padding-inline:9px}
+.fb-recent-pagination-links .fb-page-number.is-current{
+    background:#781238;
+    border-color:#781238;
+    color:#fff;
+    box-shadow:0 4px 10px rgba(120,18,56,.16);
+}
+.fb-recent-pagination-links .fb-page-control{padding-inline:13px;white-space:nowrap}
+.fb-recent-pagination-links .is-disabled{
+    background:#faf8f9;
+    color:#b8adb3;
+    cursor:not-allowed;
+}
+@media(max-width:850px){
+    .fb-recent-pagination{align-items:flex-start;flex-direction:column;gap:12px}
+    .fb-recent-pagination-links{justify-content:flex-start;width:100%}
+}
+@media(max-width:520px){
+    .fb-recent-pagination{padding-top:14px;gap:11px}
+    .fb-recent-pagination-summary{width:100%;gap:4px 9px;font-size:12px}
+    .fb-recent-pagination-page{padding-left:9px}
+    .fb-recent-pagination-links{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,40px) minmax(0,1fr);gap:7px}
+    .fb-recent-pagination-links a,
+    .fb-recent-pagination-links span{min-height:40px;min-width:0;padding:8px 7px}
+    .fb-recent-pagination-links .fb-page-control{text-align:center}
+}
+@media(max-width:360px){
+    .fb-recent-pagination-links{grid-template-columns:minmax(0,1fr) 38px 38px minmax(0,1fr);gap:5px}
+    .fb-recent-pagination-links a,
+    .fb-recent-pagination-links span{font-size:11px;padding-inline:5px}
+}

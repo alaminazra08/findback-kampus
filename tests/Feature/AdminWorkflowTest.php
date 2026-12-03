@@ -25,7 +25,6 @@ class AdminWorkflowTest extends TestCase
                 [
                     'user_id' => $this->user()->id,
                     'title' => 'Dompet uji',
-                    'category' => 'Lainnya',
                     'type' => 'found',
                     'status' => 'pending',
                     'description' => 'Kulit cokelat jahitan biru',
@@ -105,7 +104,7 @@ class AdminWorkflowTest extends TestCase
             ->assertSee(route('admin.items.show', $item), false);
     }
 
-    public function test_matching_ignores_category_and_date_and_keeps_historical_scores(): void
+    public function test_matching_uses_item_details_and_date_independently_and_keeps_historical_scores(): void
     {
         $admin = $this->user('admin');
         $lost = $this->item(['type' => 'lost', 'status' => 'verified']);
@@ -113,8 +112,6 @@ class AdminWorkflowTest extends TestCase
         $controller = app(\App\Http\Controllers\Admin\MatchingController::class);
         $method = new \ReflectionMethod($controller, 'calculateScore');
         [$one, $factors] = $method->invoke($controller, $lost, $found);
-        $lost->category = 'Elektronik';
-        $found->category = 'Dompet';
         $found->event_date = $lost->event_date->copy()->addDays(30);
         [$two] = $method->invoke($controller, $lost, $found);
         $this->assertSame($one, $two);

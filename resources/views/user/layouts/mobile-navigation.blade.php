@@ -35,8 +35,12 @@
 {{-- POPUP PILIHAN LAPORAN (dibuka tombol Lapor oleh campus.js) --}}
 <dialog id="cu-mobile-report" class="cu-mobile-report" aria-labelledby="cu-mobile-report-title">
     <section class="cu-mobile-report-content">
+        <span class="cu-report-sheet-handle" aria-hidden="true"></span>
         <header>
-            <h2 id="cu-mobile-report-title">Lapor barang</h2>
+            <div class="cu-report-sheet-heading">
+                <h2 id="cu-mobile-report-title">Mulai laporan</h2>
+                <p>Pilih jenis laporan sesuai kondisi barang.</p>
+            </div>
             <form method="dialog">
                 <button type="submit" aria-label="Tutup pilihan laporan" autofocus><svg class="cu-sheet-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
             </form>
@@ -45,14 +49,20 @@
             <span class="cu-sheet-option-icon" aria-hidden="true">
                 @include('user.components.icon', ['icon' => 'search'])
             </span>
-            <span>Laporkan barang hilang</span>
+            <span class="cu-sheet-option-copy">
+                <strong>Barang hilang</strong>
+                <small>Laporkan barang milikmu yang hilang di kampus.</small>
+            </span>
             <span class="cu-sheet-arrow" aria-hidden="true"><svg class="cu-sheet-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
         </a>
         <a href="{{ route('user.reports.found.create') }}">
             <span class="cu-sheet-option-icon" aria-hidden="true">
                 @include('user.components.icon', ['icon' => 'box'])
             </span>
-            <span>Laporkan barang ditemukan</span>
+            <span class="cu-sheet-option-copy">
+                <strong>Barang ditemukan</strong>
+                <small>Bantu kembalikan barang kepada pemiliknya.</small>
+            </span>
             <span class="cu-sheet-arrow" aria-hidden="true"><svg class="cu-sheet-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
         </a>
     </section>

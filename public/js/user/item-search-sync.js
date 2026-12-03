@@ -1,4 +1,9 @@
 (() => {
+    window.fbItemSearchController?.abort();
+    const controller = new AbortController();
+    window.fbItemSearchController = controller;
+    const { signal } = controller;
+
     const form = document.querySelector('#dashboard-search, #catalog-form');
     if (!form) return;
     const dashboard = form.id === 'dashboard-search';
@@ -48,8 +53,8 @@
         for (const [key, value] of new FormData(form)) if (String(value).trim()) url.searchParams.set(key, String(value).trim());
         if (!dashboard) url.searchParams.set('per_page', pageSize());
         load(url, dashboard);
-    });
-    form.querySelectorAll('input[name="type"]').forEach(field => field.addEventListener('change', () => form.requestSubmit()));
+    }, { signal });
+    form.querySelectorAll('input[name="type"]').forEach(field => field.addEventListener('change', () => form.requestSubmit(), { signal }));
     document.addEventListener('click', e => {
         const link = e.target.closest('a[data-search-reset], [data-search-results] .fb-catalog-pagination a');
         if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -58,8 +63,8 @@
         e.preventDefault();
         if (!dashboard) url.searchParams.set('per_page', pageSize());
         load(url, dashboard && !link.hasAttribute('data-search-reset'));
-    });
-    window.addEventListener('popstate', () => load(new URL(location.href), false, 'none'));
+    }, { signal });
+    window.addEventListener('popstate', () => load(new URL(location.href), false, 'none'), { signal });
     if (!dashboard) {
         const sync = () => {
             const previous = Number(form.elements.per_page.value);
@@ -72,7 +77,7 @@
             load(url, false, 'replace');
         };
         sync();
-        matchMedia('(max-width: 767px)').addEventListener('change', sync);
-        matchMedia('(max-width: 1023px)').addEventListener('change', sync);
+        matchMedia('(max-width: 767px)').addEventListener('change', sync, { signal });
+        matchMedia('(max-width: 1023px)').addEventListener('change', sync, { signal });
     }
 })();

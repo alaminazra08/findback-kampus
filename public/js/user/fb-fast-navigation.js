@@ -2,47 +2,46 @@
 (() => {
     "use strict";
 
-    // Navigasi instan khusus empat halaman utama.
+    // Navigasi cepat untuk halaman pengguna yang memakai layout kampus.
     const config = document.getElementById("fb-fast-navigation");
     if (!config) return;
-
-    let urls;
-
-    try {
-        urls = JSON.parse(config.textContent || "[]");
-    } catch {
-        return;
-    }
-
-    const routes = new Map(
-        urls.map((url) => {
-            const full = new URL(url, location.href);
-            return [full.pathname, full.href];
-        })
-    );
-
-    if (routes.size !== 4 || !routes.has(location.pathname)) {
-        return;
-    }
 
     // Simpan halaman yang telah dimuat selama 15 detik.
     const memory = new Map();
     const pending = new Map();
     const lifetime = 15000;
 
-    let navigationId = 0;
-    let activePath = location.pathname;
+    // Native scroll restoration can otherwise reapply an old offset after
+    // an in-place page swap and make the new page appear to jump.
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+    }
 
-    // Batasi navigasi hanya untuk empat halaman.
+    let navigationId = 0;
+    const pageKey = (url) => url.pathname + url.search;
+    let activeKey = location.pathname + location.search;
+
+    // Hanya tangani halaman GET internal. Area admin, autentikasi,
+    // file statis, API, dan endpoint sistem tetap memakai navigasi normal.
     function allowed(url) {
         try {
             const target = new URL(url, location.href);
 
+            const blocked = [
+                "/admin", "/login", "/register", "/logout",
+                "/email", "/storage", "/build", "/api",
+                "/sanctum", "/livewire", "/up", "/chat"
+            ];
+
             if (
                 target.origin !== location.origin ||
-                !routes.has(target.pathname) ||
-                target.search ||
-                target.hash
+                blocked.some((prefix) =>
+                    target.pathname === prefix ||
+                    target.pathname.startsWith(prefix + "/")
+                ) ||
+                (target.hash &&
+                    target.pathname === location.pathname &&
+                    target.search === location.search)
             ) {
                 return null;
             }
@@ -61,7 +60,7 @@
             throw new Error("Halaman tidak tersedia");
         }
 
-        const key = target.pathname;
+        const key = pageKey(target);
         const saved = memory.get(key);
 
         if (saved && Date.now() - saved.time < lifetime) {
@@ -116,43 +115,75 @@
         }
     }
 
-    // Muat CSS sebelum konten baru ditampilkan.
+    // Sinkronkan stylesheet khusus halaman sebelum konten ditampilkan.
+    // Stylesheet halaman lama dilepas setelah stylesheet tujuan siap agar
+    // aturan CSS tidak menumpuk dan saling menimpa antarhalaman.
     async function prepareStyles(doc) {
-        const required = [
-            ...doc.querySelectorAll('head link[rel="stylesheet"]')
+        // CSS khusus halaman dapat berada di <head> atau di dalam <main>.
+        // Kumpulkan keduanya dan pastikan seluruh stylesheet siap sebelum
+        // konten baru ditukar, agar tidak terjadi flash/reflow setelah tampil.
+        const routeLinks = [
+            ...doc.querySelectorAll(
+                'head link[rel="stylesheet"][data-fb-route-style], main.cu-main link[rel="stylesheet"]'
+            )
         ];
-
-        await Promise.all(
-            required.map((link) => new Promise((resolve) => {
-                const href = link.href;
-
-                const exists = [
-                    ...document.querySelectorAll(
-                        'head link[rel="stylesheet"]'
-                    )
-                ].some((item) => item.href === href);
-
-                if (exists) {
-                    resolve();
-                    return;
-                }
-
-                const style = document.createElement("link");
-
-                style.rel = "stylesheet";
-                style.href = href;
-
-                style.addEventListener("load", resolve, {
-                    once: true
-                });
-
-                style.addEventListener("error", resolve, {
-                    once: true
-                });
-
-                document.head.appendChild(style);
-            }))
+        const wanted = new Set(
+            routeLinks.map((link) => new URL(link.href, location.href).href)
         );
+
+        await Promise.all(routeLinks.map((link) => new Promise((resolve) => {
+            const href = new URL(link.href, location.href).href;
+
+            // Jika CSS sudah ada di head, tidak perlu dimuat ulang.
+            let existing = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+                .find((item) => new URL(item.href, location.href).href === href);
+
+            if (existing) {
+                resolve();
+                return;
+            }
+
+            // CSS dari main halaman lama mungkin sudah aktif. Pindahkan ke
+            // head agar tidak ikut terhapus saat main diganti.
+            existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
+                .find((item) => new URL(item.href, location.href).href === href);
+
+            if (existing) {
+                existing.dataset.fbRouteStyle = "true";
+                document.head.appendChild(existing);
+                resolve();
+                return;
+            }
+
+            const style = document.createElement("link");
+            style.rel = "stylesheet";
+            style.href = href;
+            style.dataset.fbRouteStyle = "true";
+
+            for (const attr of ["media", "integrity", "crossorigin", "referrerpolicy"]) {
+                if (link.hasAttribute(attr)) style.setAttribute(attr, link.getAttribute(attr));
+            }
+
+            let settled = false;
+            const finish = () => {
+                if (settled) return;
+                settled = true;
+                resolve();
+            };
+
+            style.addEventListener("load", finish, { once: true });
+            style.addEventListener("error", finish, { once: true });
+            // Jangan biarkan navigasi terkunci bila ada stylesheet gagal.
+            window.setTimeout(finish, 5000);
+            document.head.appendChild(style);
+        })));
+
+        // Hapus CSS route lama hanya setelah seluruh CSS tujuan siap.
+        document.head.querySelectorAll('link[rel="stylesheet"][data-fb-route-style]')
+            .forEach((link) => {
+                const href = new URL(link.href, location.href).href;
+                if (!wanted.has(href)) link.remove();
+            });
     }
 
     // Perbarui status aktif pada navbar.
@@ -171,6 +202,13 @@
                 const current = nextTab?.getAttribute("aria-current");
                 if (current) tab.setAttribute("aria-current", current);
                 else tab.removeAttribute("aria-current");
+
+                const expanded = nextTab?.getAttribute("aria-expanded");
+                if (expanded !== null && expanded !== undefined) {
+                    tab.setAttribute("aria-expanded", expanded);
+                } else {
+                    tab.removeAttribute("aria-expanded");
+                }
             }
         }
 
@@ -243,13 +281,28 @@
 
     // Jalankan script yang terdapat dalam konten baru.
     function runContentScripts(main) {
-        main.querySelectorAll("script:not([src])").forEach(
-            (oldScript) => {
-                const script = document.createElement("script");
-                script.textContent = oldScript.textContent;
-                oldScript.replaceWith(script);
+        // Jalankan ulang script inline milik halaman yang baru ditampilkan.
+        main.querySelectorAll("script:not([src])").forEach((oldScript) => {
+            const script = document.createElement("script");
+            for (const attribute of oldScript.attributes) {
+                script.setAttribute(attribute.name, attribute.value);
             }
-        );
+            script.textContent = oldScript.textContent;
+            oldScript.replaceWith(script);
+        });
+
+        // Script eksternal yang berada di dalam konten (mis. pencarian dashboard)
+        // harus dijalankan kembali setelah elemen main diganti.
+        main.querySelectorAll("script[src]").forEach((oldScript) => {
+            const script = document.createElement("script");
+            for (const attribute of oldScript.attributes) {
+                if (attribute.name !== "defer") {
+                    script.setAttribute(attribute.name, attribute.value);
+                }
+            }
+            script.async = false;
+            oldScript.replaceWith(script);
+        });
 
         if (
             main.querySelector("[data-custom-select]") &&
@@ -270,7 +323,7 @@
             return;
         }
 
-        if (target.pathname === activePath) return;
+        if (pageKey(target) === activeKey) return;
 
         const id = ++navigationId;
 
@@ -298,14 +351,26 @@
                 true
             );
 
+            // Pindah ke posisi awal tepat satu kali sebelum swap DOM.
+            // Menghindari lompatan berulang ketika frame berikutnya
+            // menghitung ulang tinggi gambar, font, dan konten halaman.
+            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
             currentMain.replaceWith(replacement);
 
            
-// Perbarui kelas halaman tanpa mengganti seluruh identitas body.
-document.body.classList.toggle(
-    "fb-activity-page",
-    doc.body.classList.contains("fb-activity-page")
-);
+// Samakan seluruh kelas body dengan respons server. Ini penting karena
+            // tiap halaman dapat memiliki modifier layout yang berbeda.
+            document.body.className = doc.body.className;
+
+            // Tutup overlay/menu yang mungkin terbuka pada halaman sebelumnya.
+            document.querySelectorAll(".cu-header details[open]").forEach((item) => {
+                item.open = false;
+            });
+            const reportDialog = document.getElementById("cu-mobile-report");
+            if (reportDialog?.open) reportDialog.close();
+            const reportButton = document.getElementById("cu-mobile-report-open");
+            reportButton?.setAttribute("aria-expanded", "false");
 
             document.title = doc.title;
 
@@ -319,17 +384,28 @@ document.body.classList.toggle(
                 );
             }
 
-            activePath = target.pathname;
+            activeKey = pageKey(target);
 
-            window.scrollTo(0, 0);
+            // Kartu yang langsung terlihat dimuat segera; gambar berikutnya
+            // tetap lazy agar perpindahan halaman tidak membebani jaringan.
+            replacement.querySelectorAll(".cu-item-photo img").forEach((img, index) => {
+                img.decoding = "async";
+                if (index < 2) {
+                    img.loading = "eager";
+                    img.fetchPriority = "high";
+                } else {
+                    img.loading = "lazy";
+                }
+            });
 
             runContentScripts(replacement);
+
+            // Scroll sudah dikunci sekali sebelum penggantian konten.
+            // Jangan melakukan reset ulang pada frame berikutnya.
 
             document.dispatchEvent(
                 new Event("fb:pagechange")
             );
-
-            preloadOthers();
         } catch {
             // Gunakan navigasi normal jika gagal.
             location.assign(target.href);
@@ -367,7 +443,7 @@ document.body.classList.toggle(
         const link = event.target.closest?.("a[href]");
         const target = link && allowed(link.href);
 
-        if (target && target.pathname !== activePath) {
+        if (target && pageKey(target) !== activeKey) {
             getPage(target.href).catch(() => {});
         }
     }, { passive: true });
@@ -377,7 +453,7 @@ document.body.classList.toggle(
         const link = event.target.closest?.("a[href]");
         const target = link && allowed(link.href);
 
-        if (target && target.pathname !== activePath) {
+        if (target && pageKey(target) !== activeKey) {
             getPage(target.href).catch(() => {});
         }
     });
@@ -393,33 +469,4 @@ document.body.classList.toggle(
         }
     });
 
-    // Muat halaman lainnya secara berurutan.
-    function preloadOthers() {
-        const others = [...routes.entries()].filter(
-            ([path]) => path !== activePath
-        );
-
-        (async () => {
-            for (const [, url] of others) {
-                try {
-                    await getPage(url);
-                } catch {
-                    // Navigasi normal tetap tersedia.
-                }
-            }
-        })();
-    }
-
-    // Mulai pemuatan awal saat browser memiliki waktu luang.
-    if ("requestIdleCallback" in window) {
-        requestIdleCallback(preloadOthers, {
-            timeout: 700
-        });
-    } else {
-        window.addEventListener(
-            "load",
-            preloadOthers,
-            { once: true }
-        );
-    }
 })();

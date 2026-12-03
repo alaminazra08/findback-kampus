@@ -54,7 +54,6 @@ class ReportCycleTest extends TestCase
             'title' => 'Tas diperbaiki',
             'location' => 'Laboratorium FST',
             'description' => 'Tas hitam dengan label pemilik',
-            'category' => 'Tas',
             'event_date' => '2026-10-01',
             'response_note' => 'Lokasi dan ciri khusus sudah dilengkapi.',
             'confirmation' => 1,

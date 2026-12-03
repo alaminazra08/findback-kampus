@@ -4751,3 +4751,317 @@ form.cu-filter + .cu-result + .cu-cards .cu-empty {
 .fb-home-v4 #barang-terbaru .cu-section-title > div {min-width:0;flex:1 1 180px;}
 .fb-home-v4 #barang-terbaru .cu-section-title > a {display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;}
 @media(max-width:480px){.fb-home-v4 #barang-terbaru .cu-section-title > div {flex-basis:100%;}.fb-home-v4 #barang-terbaru .cu-section-title > a {margin-left:auto;}}
+
+
+/* FindBack: nama barang panjang tetap terbaca di layar kecil */
+.cu-form-wrap input[name="title"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.fb-report-title-row,
+.fb-report-title-row h1,
+.fb-report-title-row h2,
+.fb-report-card strong,
+.fb-item-card h3,
+.fb-item-card h3 a,
+.fb-dashboard-report strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+@media (max-width: 768px) {
+    .fb-report-title-row h1,
+    .fb-report-title-row h2,
+    .fb-report-card strong,
+    .fb-item-card h3,
+    .fb-item-card h3 a,
+    .fb-dashboard-report strong {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+
+/* FindBack dashboard hero geometry lock V1
+   Restore the diagonal wine panel and anchor the caption to the lower-right.
+   Scoped only to the user dashboard hero. */
+.fb-home-v4 .cu-hero {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    min-height: 340px;
+}
+.fb-home-v4 .cu-hero::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    right: -65px !important;
+    bottom: -160px !important;
+    left: auto !important;
+    top: auto !important;
+    width: 310px !important;
+    height: 500px !important;
+    background: linear-gradient(135deg, #8b0e37d9, #580520f5) !important;
+    transform: rotate(43deg) !important;
+    transform-origin: center center !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+.fb-home-v4 .cu-hero-copy {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 72%;
+    min-width: 0;
+}
+.fb-home-v4 .cu-hero-caption {
+    display: block !important;
+    position: absolute !important;
+    top: auto !important;
+    right: 28px !important;
+    bottom: 28px !important;
+    left: auto !important;
+    inset: auto 28px 28px auto !important;
+    z-index: 2 !important;
+    width: min(34%, 390px) !important;
+    max-width: calc(100% - 56px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: #fff3e9 !important;
+    text-align: right !important;
+    text-shadow: 0 2px 8px rgba(53, 16, 29, .8) !important;
+    line-height: 1.4 !important;
+    transform: none !important;
+    pointer-events: none !important;
+}
+.fb-home-v4 .fb-campus-caption {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font: italic 18px/1.4 Georgia, serif !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+.fb-home-v4 .cu-hero-caption br { display: initial !important; }
+
+@media (max-width: 1050px) {
+    .fb-home-v4 .cu-hero-copy { width: 100% !important; }
+    .fb-home-v4 .cu-hero-caption { display: none !important; }
+}
+@media (max-width: 700px) {
+    .fb-home-v4 .cu-hero {
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+    .fb-home-v4 .cu-hero::after {
+        right: -100px !important;
+        bottom: -180px !important;
+        width: 260px !important;
+        height: 430px !important;
+    }
+}
+
+
+/* ==========================================================
+   FINDBACK DASHBOARD HERO - RESPONSIVE CONSISTENCY V3
+   Replaces the rotated rectangle with a clipped diagonal panel.
+   Mobile/tablet: remove side panel and side slogan to avoid overlap.
+   ========================================================== */
+.fb-home-v4 .cu-hero {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    min-height: 340px !important;
+}
+
+.fb-home-v4 .cu-hero::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 0 0 auto !important;
+    width: clamp(300px, 32%, 470px) !important;
+    height: 100% !important;
+    background: linear-gradient(145deg, rgba(145, 10, 56, .88), rgba(91, 5, 34, .97)) !important;
+    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%) !important;
+    transform: none !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+.fb-home-v4 .cu-hero-copy {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 72% !important;
+    max-width: 72% !important;
+    min-width: 0 !important;
+}
+
+.fb-home-v4 .cu-hero-caption {
+    display: block !important;
+    position: absolute !important;
+    top: auto !important;
+    right: 28px !important;
+    bottom: 26px !important;
+    left: auto !important;
+    inset: auto 28px 26px auto !important;
+    width: min(29%, 370px) !important;
+    max-width: calc(100% - 56px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    color: #fff3e9 !important;
+    text-align: right !important;
+    text-shadow: 0 2px 8px rgba(53, 16, 29, .85) !important;
+    line-height: 1.4 !important;
+    transform: none !important;
+    pointer-events: none !important;
+}
+
+.fb-home-v4 .fb-campus-caption {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font: italic 18px/1.4 Georgia, serif !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+@media (min-width: 1051px) and (max-width: 1250px) {
+    .fb-home-v4 .cu-hero-copy {
+        width: 68% !important;
+        max-width: 68% !important;
+    }
+    .fb-home-v4 .cu-hero-caption {
+        width: 28% !important;
+        right: 22px !important;
+        bottom: 22px !important;
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 1050px) {
+    .fb-home-v4 .cu-hero {
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    .fb-home-v4 .cu-hero::after {
+        display: none !important;
+        content: none !important;
+    }
+    .fb-home-v4 .cu-hero-copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    .fb-home-v4 .cu-hero-caption {
+        display: none !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .fb-home-v4 .cu-hero {
+        min-height: 0 !important;
+        border-radius: 17px !important;
+        overflow: hidden !important;
+        background:
+            linear-gradient(90deg, rgba(5, 42, 30, .96), rgba(6, 53, 38, .78) 68%, rgba(8, 46, 33, .55)),
+            url('/images/login-fst-premium.jpg') 65% 65% / cover no-repeat !important;
+    }
+    .fb-home-v4 .cu-hero-copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 22px 18px !important;
+    }
+    .fb-home-v4 .cu-hero .cu-greeting {
+        margin: 18px 0 4px !important;
+    }
+    .fb-home-v4 .cu-hero h1 {
+        font-size: 32px !important;
+        line-height: 1.2 !important;
+    }
+    .fb-home-v4 .cu-hero-copy > p:not(.cu-greeting) {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+        overflow-wrap: break-word !important;
+    }
+    .fb-home-v4 .cu-hero-search {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 16px !important;
+    }
+    .fb-home-v4 .cu-hero-search input {
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+    .fb-home-v4 .cu-hero-search button {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+    }
+}
+
+
+/* FINDBACK HERO DESKTOP CAPTION POSITION LOCK V4
+   Desktop only: keep the full slogan anchored at the lower-right.
+   Mobile/tablet rules from V3 remain unchanged. */
+@media (min-width: 1051px) {
+    .fb-home-v4 > section.cu-hero > .cu-hero-caption {
+        display: block !important;
+        position: absolute !important;
+        inset: auto 28px 24px auto !important;
+        top: auto !important;
+        right: 28px !important;
+        bottom: 24px !important;
+        left: auto !important;
+        width: min(30%, 390px) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-self: auto !important;
+        justify-self: auto !important;
+        display: block !important;
+        text-align: right !important;
+        vertical-align: bottom !important;
+        z-index: 5 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        color: #fff3e9 !important;
+        text-shadow: 0 2px 8px rgba(53, 16, 29, .85) !important;
+        line-height: 1.4 !important;
+    }
+
+    .fb-home-v4 > section.cu-hero > .cu-hero-caption > .fb-campus-caption {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: right !important;
+        font: italic 18px/1.4 Georgia, serif !important;
+        white-space: normal !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+}
+
+/* Keep the already-correct mobile presentation untouched. */
+@media (max-width: 1050px) {
+    .fb-home-v4 > section.cu-hero > .cu-hero-caption {
+        display: none !important;
+    }
+}

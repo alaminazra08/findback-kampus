@@ -1,0 +1,39 @@
+/* FindBack shared chat consistency: admin + user */
+.fb-chat-modal,.fb-chat-page .chat-panel{min-width:0;box-sizing:border-box}
+.fb-chat-modal{width:min(1080px,calc(100vw - 40px));height:min(820px,calc(100dvh - 40px))}
+.fb-chat-modal-head,.fb-chat-bottom,.fb-chat-composer,.fb-chat-messages,.fb-chat-bubble,.fb-chat-bubble-row,.fb-chat-message-menu,.chat-panel-header,.chat-messages,.chat-form,.chat-bubble{min-width:0;box-sizing:border-box}
+.fb-chat-bubble,.chat-bubble{overflow-wrap:anywhere;word-break:break-word}
+.fb-chat-messages,.fb-chat-page .chat-messages{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.fb-chat-composer textarea,.fb-chat-page .chat-form textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.fb-chat-menu-content button,.fb-chat-options,.chat-message button{touch-action:manipulation}
+@media(max-width:680px){
+ .fb-chat-overlay{padding:0!important;align-items:stretch}
+ .fb-chat-modal{width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}
+ .fb-chat-modal-head{flex:0 0 auto;align-items:center;gap:10px;padding:12px 14px!important}
+ .fb-chat-contact-copy{flex:1 1 auto;min-width:0}
+ .fb-chat-head-actions{flex:0 0 auto;flex-direction:row!important;align-items:center!important}
+ .fb-chat-messages{flex:1 1 auto;min-height:0!important;padding:12px!important}
+ .fb-chat-bubble{max-width:min(88%,440px)!important}
+ .fb-chat-bottom{flex:0 0 auto;padding:9px 10px max(10px,env(safe-area-inset-bottom))!important}
+ .fb-chat-composer{display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-items:end!important;gap:7px!important}
+ .fb-chat-attach,.fb-chat-composer .fb-chat-primary{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:13px!important}
+ .fb-chat-composer .fb-chat-primary{grid-column:auto!important}
+ #fb-chat-textarea{min-height:44px!important;max-height:120px;padding:10px 12px!important;font-size:14px!important}
+ .fb-chat-message-menu{max-width:calc(100vw - 28px)}
+ .fb-chat-menu-content{width:min(210px,calc(100vw - 36px))}
+ .fb-chat-page .chat-container{width:100%!important;max-width:none!important;padding:0 10px!important}
+ .fb-chat-page .chat-panel{width:100%!important;border-radius:16px!important}
+ .fb-chat-page .chat-panel-header{flex-wrap:wrap;padding:12px!important}
+ .fb-chat-page .chat-secure{width:100%}
+ .fb-chat-page .chat-messages{min-height:0!important;height:min(58dvh,560px);max-height:58dvh!important;padding:12px!important}
+ .fb-chat-page .chat-bubble{max-width:88%!important;padding:11px 13px!important;overflow-wrap:anywhere}
+ .fb-chat-page .chat-form{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:7px;padding:10px!important}
+ .fb-chat-page .chat-form textarea{min-height:42px;max-height:120px;padding:10px 11px}
+ .fb-chat-page .chat-form [data-chat-pick],.fb-chat-page .chat-form button[type=submit]{width:42px;min-width:42px;height:42px;min-height:42px;padding:0}
+}
+@media(max-width:380px){
+ .fb-chat-contact-copy h2{font-size:17px!important}
+ .fb-chat-contact-copy p{font-size:11px!important}
+ .fb-chat-bubble{max-width:92%!important}
+ .fb-chat-page .chat-messages{padding:9px!important}
+}

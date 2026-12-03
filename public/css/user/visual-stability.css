@@ -1,0 +1,401 @@
+/*
+ * FindBack User Visual Stability
+ * Mengunci ukuran logo/foto dan meniadakan gerakan dekoratif saat perpindahan halaman.
+ * Navigasi aktif tetap berpindah, tetapi tanpa animasi geser/membesar.
+ */
+.cu-body .cu-header,
+.cu-body .cu-header .cu-nav-wrap,
+.cu-body .cu-header .cu-brand {
+    animation: none !important;
+}
+
+.cu-body .cu-header .cu-brand {
+    transform: none !important;
+    transition: none !important;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.cu-body .cu-header .cu-brand img {
+    display: block;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+    max-width: 46px;
+    flex: 0 0 46px;
+    object-fit: contain;
+    object-position: center;
+    aspect-ratio: 1 / 1;
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+.cu-body .cu-header .cu-avatar,
+.cu-body .cu-header .cu-avatar img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+.cu-body img,
+.cu-body picture,
+.cu-body video {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+}
+
+.fb-home-v4 .cu-hero,
+.fb-home-v4 .cu-hero::before,
+.fb-home-v4 .cu-hero::after,
+.fb-home-v4 .cu-hero-caption {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+.fb-home-v4 .cu-hero {
+    background-attachment: scroll !important;
+    background-position: center 66% !important;
+    background-size: cover !important;
+    contain: paint;
+}
+
+.fb-home-v4 .cu-hero-copy,
+.fb-home-v4 .cu-hero-search,
+.fb-home-v4 .cu-stat,
+.fb-home-v4 .cu-quick,
+.fb-home-v4 .cu-item,
+.fb-home-v4 .cu-item-photo {
+    animation: none !important;
+    transition: none !important;
+}
+
+.fb-home-v4 .cu-item-photo {
+    overflow: hidden;
+    contain: layout paint;
+}
+
+.fb-home-v4 .cu-item-photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+/* Dock tetap terlihat dan indikator aktif berpindah tanpa efek melenting. */
+.cu-body .cu-mobile-nav,
+.cu-body .cu-mobile-nav::before,
+.cu-body .cu-mobile-nav::after,
+.cu-body .cu-mobile-nav > :is(a, button),
+.cu-body .cu-mobile-nav > :is(a, button) .cu-icon {
+    animation: none !important;
+    transition: none !important;
+}
+
+.cu-body .cu-mobile-nav.is-scrolled-away:not(:has(:focus-visible)) {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.cu-body .cu-mobile-nav > :is(a, button):active {
+    scale: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cu-body *,
+    .cu-body *::before,
+    .cu-body *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* FINDBACK VISUAL STABILITY FIX 2026-12-03
+   Prevent touch-hover lift and reserve fixed image/logo geometry. */
+.cu-body .cu-item,
+.cu-body .cu-item:hover,
+.cu-body .cu-item:active,
+.cu-body .cu-item:focus-within,
+.cu-body .cu-item-photo,
+.cu-body .cu-item-photo:hover,
+.cu-body .cu-item-photo img,
+.cu-body .cu-detail-photo,
+.cu-body .cu-detail-photo img,
+.cu-body .cu-header .cu-brand,
+.cu-body .cu-header .cu-brand img,
+.cu-body .cu-header .cu-avatar,
+.cu-body .cu-header .cu-avatar img {
+    animation: none !important;
+    transition: none !important;
+}
+
+.cu-body .cu-item:hover,
+.cu-body .cu-item:active,
+.cu-body .cu-item:focus-within {
+    transform: none !important;
+}
+
+.cu-body .cu-item-photo {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.cu-body .cu-item-photo > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+.cu-body .cu-detail-photo > img {
+    display: block;
+    max-width: 100%;
+    object-position: center;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+.cu-body .cu-header .cu-brand img {
+    display: block;
+    flex: 0 0 46px;
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    aspect-ratio: 1 / 1;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+@media (max-width: 800px) {
+    .cu-body .cu-header .cu-brand img {
+        flex-basis: 38px;
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+    }
+
+    .cu-body .cu-item:hover,
+    .cu-body .cu-item:active,
+    .cu-body .cu-item:focus-within {
+        transform: none !important;
+        box-shadow: inherit !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .cu-body .cu-header .cu-brand img {
+        flex-basis: 34px;
+        width: 34px !important;
+        min-width: 34px !important;
+        max-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cu-body .cu-item:hover,
+    .cu-body .cu-item:active,
+    .cu-body .cu-item-photo:hover,
+    .cu-body .cu-item-photo:hover img {
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* FINDBACK DESKTOP NAVBAR LOCK + DETAIL PAGE STYLE PRELOAD
+   Header tetap sticky di atas saat scroll, tanpa animasi/geser/membesar.
+   Warna hover/aktif boleh berubah, tetapi geometri elemen tetap.
+*/
+@media (min-width: 801px) {
+    .cu-body .cu-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1000 !important;
+        transform: none !important;
+        translate: none !important;
+        animation: none !important;
+    }
+
+    .cu-body .cu-header,
+    .cu-body .cu-header *,
+    .cu-body .cu-header *::before,
+    .cu-body .cu-header *::after {
+        animation: none !important;
+    }
+
+    .cu-body .cu-header .cu-nav-wrap,
+    .cu-body .cu-header .cu-brand,
+    .cu-body .cu-header .cu-brand img,
+    .cu-body .cu-header .cu-nav > a,
+    .cu-body .cu-header .cu-nav summary,
+    .cu-body .cu-header .cu-nav .fb-nav-icon,
+    .cu-body .cu-header .cu-account,
+    .cu-body .cu-header .cu-avatar {
+        transform: none !important;
+        translate: none !important;
+        rotate: none !important;
+        scale: 1 !important;
+        animation: none !important;
+    }
+
+    .cu-body .cu-header .cu-nav > a,
+    .cu-body .cu-header .cu-nav summary,
+    .cu-body .cu-header .cu-profile > summary,
+    .cu-body .cu-header .cu-bell {
+        transition: background-color 140ms ease, color 140ms ease,
+                    border-color 140ms ease !important;
+    }
+
+    .cu-body .cu-header .cu-nav > a.active::after,
+    .cu-body .cu-header .cu-nav summary.active::after {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .cu-body .cu-header .cu-dropdown[open] > div {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* Detail page: avoid unstyled flash while fast navigation fetches content. */
+.fb-public-detail,
+.fb-public-detail * {
+    box-sizing: border-box;
+}
+
+.fb-public-photo {
+    min-width: 0;
+    min-height: 0;
+}
+
+.fb-public-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   FINDBACK DESKTOP NAVBAR LOCK V3
+   Khusus desktop: header diposisikan fixed agar koordinatnya
+   tidak berubah ketika navigasi halaman / pemulihan scroll.
+   Mobile (<=800px) tidak disentuh.
+   ========================================================= */
+@media (min-width: 801px) {
+    /* Header keluar dari alur halaman; spacer body di bawah
+       menjaga posisi konten tetap sama seperti sebelumnya. */
+    .cu-body .cu-header#fb-permanent-header {
+        position: fixed !important;
+        inset: 0 0 auto 0 !important;
+        z-index: 1200 !important;
+        width: 100% !important;
+        height: 88px !important;
+        min-height: 88px !important;
+        max-height: 88px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        padding: 12px 20px 8px !important;
+        transform: none !important;
+        translate: none !important;
+        animation: none !important;
+    }
+
+    .cu-body::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 88px;
+        min-height: 88px;
+        pointer-events: none;
+    }
+
+    .cu-body .cu-header#fb-permanent-header .cu-nav-wrap {
+        width: 100% !important;
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+        transform: none !important;
+        translate: none !important;
+        animation: none !important;
+    }
+
+    .cu-body .cu-header#fb-permanent-header,
+    .cu-body .cu-header#fb-permanent-header *,
+    .cu-body .cu-header#fb-permanent-header *::before,
+    .cu-body .cu-header#fb-permanent-header *::after {
+        animation: none !important;
+    }
+
+    .cu-body .cu-header#fb-permanent-header .cu-brand,
+    .cu-body .cu-header#fb-permanent-header .cu-brand img,
+    .cu-body .cu-header#fb-permanent-header .cu-nav > a,
+    .cu-body .cu-header#fb-permanent-header .cu-nav summary,
+    .cu-body .cu-header#fb-permanent-header .cu-account,
+    .cu-body .cu-header#fb-permanent-header .cu-bell,
+    .cu-body .cu-header#fb-permanent-header .cu-profile > summary,
+    .cu-body .cu-header#fb-permanent-header .cu-avatar {
+        transform: none !important;
+        translate: none !important;
+        rotate: none !important;
+        scale: 1 !important;
+        animation: none !important;
+    }
+
+    /* Hover hanya mengubah warna, bukan ukuran/posisi elemen. */
+    .cu-body .cu-header#fb-permanent-header .cu-nav > a,
+    .cu-body .cu-header#fb-permanent-header .cu-nav summary,
+    .cu-body .cu-header#fb-permanent-header .cu-bell,
+    .cu-body .cu-header#fb-permanent-header .cu-profile > summary {
+        transition: background-color 140ms ease, color 140ms ease,
+                    border-color 140ms ease !important;
+    }
+}
+
+/* Laptop desktop: pertahankan dimensi header compact yang sudah ada. */
+@media (min-width: 801px) and (max-width: 1250px) {
+    .cu-body .cu-header#fb-permanent-header {
+        height: 82px !important;
+        min-height: 82px !important;
+        max-height: 82px !important;
+        padding: 10px 14px 6px !important;
+    }
+
+    .cu-body::before {
+        height: 82px;
+        min-height: 82px;
+    }
+
+    .cu-body .cu-header#fb-permanent-header .cu-nav-wrap {
+        height: 66px !important;
+        min-height: 66px !important;
+        max-height: 66px !important;
+    }
+}

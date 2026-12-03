@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="{{ asset('css/pages/admin/detail-back.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/claim-proof-modal.css') }}?v=17">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/claims/handover-summary.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/admin/handover-camera.css') }}?v=20261203-nomirror-1">
+
 @endsection
 
 @section('content')
@@ -45,8 +47,8 @@
     @endif
 
     @php
-        $itemPhotoUrl = $claim->item?->photo_path ? asset('storage/' . $claim->item->photo_path) : null;
-        $proofUrl = $claim->proof_photo_path ? asset('storage/' . $claim->proof_photo_path) : null;
+        $itemPhotoUrl = $claim->item?->photo_path ? '/storage/' . ltrim($claim->item->photo_path, '/') : null;
+        $proofUrl = $claim->proof_photo_path ? '/storage/' . ltrim($claim->proof_photo_path, '/') : null;
         $isProofPdf = $proofUrl && strtolower(pathinfo($claim->proof_photo_path, PATHINFO_EXTENSION)) === 'pdf';
     @endphp
 
@@ -250,10 +252,56 @@
                                 secara langsung kepada penerima, bukan tempat barang ditemukan.</small></div>
                     </div>
                     <div class="fb-claim-handover-fields">
-                        <div><label for="handover_evidence">Foto / dokumen bukti penyerahan <span>*</span></label><input
-                                type="file" id="handover_evidence" name="handover_evidence" required
-                                accept="image/jpeg,image/png,application/pdf"><small>JPG, PNG, atau PDF · maksimal 5 MB.
-                                Berkas hanya dapat diakses admin.</small></div>
+                        <div class="fh-evidence-field">
+                            <label for="handover_evidence">Foto / dokumen bukti penyerahan <span>*</span></label>
+                            <div class="fh-evidence-actions">
+                                <button type="button" class="fh-evidence-action fh-evidence-camera" id="fh-open-camera">
+                                    <svg class="fh-evidence-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+                                        <circle cx="12" cy="13" r="3.5"/>
+                                    </svg>
+                                    <span>Ambil Foto</span>
+                                </button>
+                                <label class="fh-evidence-action" id="fh-open-file"
+                                    for="handover_evidence" role="button" tabindex="0">
+                                    <svg class="fh-evidence-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
+                                    </svg>
+                                    <span>Pilih File</span>
+                                </label>
+                            </div>
+                            <input type="file" id="handover_evidence" name="handover_evidence"
+                                accept="image/jpeg,image/png,application/pdf" class="fh-evidence-native">
+                            <div class="fh-evidence-preview" id="fh-evidence-preview" hidden>
+                                <img id="fh-evidence-preview-image" alt="Pratinjau foto bukti penyerahan">
+                                <span id="fh-evidence-file-name"></span>
+                                <button type="button" id="fh-evidence-clear" aria-label="Hapus file terpilih">×</button>
+                            </div>
+                            <div class="fh-camera-modal" id="fh-camera-modal" hidden>
+                                <div class="fh-camera-backdrop" data-camera-close></div>
+                                <section class="fh-camera-dialog" role="dialog" aria-modal="true" aria-labelledby="fh-camera-title">
+                                    <header class="fh-camera-header">
+                                        <div>
+                                            <h3 id="fh-camera-title">Ambil Foto Bukti</h3>
+                                            <p>Posisikan barang dan penerima di dalam bingkai kamera.</p>
+                                        </div>
+                                        <button type="button" class="fh-camera-close" data-camera-close aria-label="Tutup kamera">×</button>
+                                    </header>
+                                    <div class="fh-camera-view">
+                                        <video id="fh-camera-video" autoplay muted playsinline></video>
+                                        <div class="fh-camera-message" id="fh-camera-message" hidden></div>
+                                    </div>
+                                    <div class="fh-camera-controls">
+                                        <button type="button" class="fh-camera-cancel" data-camera-close>Batal</button>
+                                        <button type="button" class="fh-camera-capture" id="fh-camera-capture">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5.5"/></svg>
+                                            Ambil Gambar
+                                        </button>
+                                    </div>
+                                </section>
+                            </div>
+                            <small>Gunakan Ambil Foto untuk kamera langsung atau Pilih File untuk mengunggah JPG, PNG, maupun PDF. Maksimal 5 MB. Berkas hanya dapat diakses admin.</small>
+                        </div>
                         <div class="fb-claim-handover-notes"><label for="handover_notes">Catatan penyerahan <span
                                     class="fh-optional">opsional</span></label>
                             <textarea id="handover_notes" name="handover_notes" rows="3" maxlength="2000"
@@ -456,5 +504,196 @@
             </div>
         </dialog>
     @endforeach
+
+
+    <script>
+    (() => {
+        const fileInput = document.getElementById('handover_evidence');
+        const cameraButton = document.getElementById('fh-open-camera');
+        const fileLabel = document.getElementById('fh-open-file');
+        const preview = document.getElementById('fh-evidence-preview');
+        const previewImage = document.getElementById('fh-evidence-preview-image');
+        const fileName = document.getElementById('fh-evidence-file-name');
+        const clearButton = document.getElementById('fh-evidence-clear');
+        const cameraModal = document.getElementById('fh-camera-modal');
+        const video = document.getElementById('fh-camera-video');
+        const cameraMessage = document.getElementById('fh-camera-message');
+        const captureButton = document.getElementById('fh-camera-capture');
+
+        if (!fileInput || !cameraButton || !fileLabel || !preview) return;
+
+        let previewUrl = null;
+        let cameraStream = null;
+        const normalAccept = 'image/jpeg,image/png,application/pdf';
+
+        const stopCamera = () => {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            if (video) video.srcObject = null;
+        };
+
+        const closeCamera = () => {
+            stopCamera();
+            if (cameraModal) cameraModal.hidden = true;
+            document.body.classList.remove('fh-camera-open');
+            cameraButton.focus();
+        };
+
+        const showCameraError = message => {
+            cameraMessage.textContent = message;
+            cameraMessage.hidden = false;
+            video.hidden = true;
+            captureButton.disabled = true;
+        };
+
+        const openCamera = async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Kamera tidak didukung oleh browser ini. Buka aplikasi melalui localhost/HTTPS dan izinkan akses kamera.');
+                return;
+            }
+
+            cameraModal.hidden = false;
+            document.body.classList.add('fh-camera-open');
+            cameraMessage.hidden = true;
+            video.hidden = false;
+            captureButton.disabled = true;
+
+            try {
+                try {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({
+                        audio: false,
+                        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } }
+                    });
+                } catch (firstError) {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+                }
+
+                // Pastikan pratinjau kamera tidak dibalik seperti cermin.
+                video.style.transform = 'none';
+                video.style.webkitTransform = 'none';
+                video.srcObject = cameraStream;
+                await video.play();
+                captureButton.disabled = false;
+            } catch (error) {
+                let message = 'Kamera tidak dapat dibuka. Pastikan kamera tersedia dan izin kamera diberikan kepada browser.';
+                if (error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError')) {
+                    message = 'Izin kamera ditolak. Izinkan akses kamera melalui pengaturan situs di sebelah alamat browser, lalu coba lagi.';
+                } else if (error && error.name === 'NotFoundError') {
+                    message = 'Kamera tidak ditemukan pada perangkat ini. Gunakan tombol Pilih File.';
+                } else if (error && error.name === 'NotReadableError') {
+                    message = 'Kamera sedang digunakan aplikasi lain. Tutup aplikasi tersebut lalu coba lagi.';
+                }
+                showCameraError(message);
+                stopCamera();
+            }
+        };
+
+        const showFile = file => {
+            if (!file) return false;
+            if (!['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)) {
+                alert('Pilih foto JPG/PNG atau dokumen PDF.');
+                fileInput.value = '';
+                return false;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran bukti maksimal 5 MB.');
+                fileInput.value = '';
+                return false;
+            }
+            fileName.textContent = file.name || 'Foto bukti serah terima';
+            const isImage = file.type.startsWith('image/');
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = isImage ? URL.createObjectURL(file) : null;
+            previewImage.hidden = !isImage;
+            previewImage.src = previewUrl || '';
+            preview.hidden = false;
+            return true;
+        };
+
+        cameraButton.addEventListener('click', openCamera);
+
+        fileLabel.addEventListener('click', () => {
+            fileInput.setAttribute('accept', normalAccept);
+            fileInput.removeAttribute('capture');
+        });
+
+        captureButton.addEventListener('click', () => {
+            if (!video.videoWidth || !video.videoHeight) {
+                alert('Kamera belum siap. Tunggu beberapa saat lalu coba kembali.');
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const context = canvas.getContext('2d');
+            // Gunakan orientasi asli kamera; jangan menerapkan transform mirror.
+            context.setTransform(1, 0, 0, 1, 0, 0);
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(blob => {
+                if (!blob) {
+                    alert('Foto gagal diambil. Silakan coba kembali.');
+                    return;
+                }
+
+                const capturedFile = new File(
+                    [blob],
+                    'bukti-serah-terima-' + new Date().toISOString().replace(/[:.]/g, '-') + '.jpg',
+                    { type: 'image/jpeg', lastModified: Date.now() }
+                );
+
+                if (capturedFile.size > 5 * 1024 * 1024) {
+                    alert('Ukuran foto lebih dari 5 MB. Ambil ulang foto dengan resolusi lebih rendah atau dekatkan objek.');
+                    return;
+                }
+
+                try {
+                    const transfer = new DataTransfer();
+                    transfer.items.add(capturedFile);
+                    fileInput.files = transfer.files;
+                    fileInput.setAttribute('accept', normalAccept);
+                    showFile(capturedFile);
+                    closeCamera();
+                } catch (error) {
+                    alert('Browser tidak mendukung penyimpanan hasil kamera. Silakan gunakan Pilih File.');
+                }
+            }, 'image/jpeg', 0.88);
+        });
+
+        cameraModal?.querySelectorAll('[data-camera-close]').forEach(button => {
+            button.addEventListener('click', closeCamera);
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && cameraModal && !cameraModal.hidden) closeCamera();
+        });
+
+        fileInput.addEventListener('change', () => {
+            showFile(fileInput.files && fileInput.files[0]);
+            fileInput.setAttribute('accept', normalAccept);
+        });
+
+        clearButton?.addEventListener('click', () => {
+            fileInput.value = '';
+            preview.hidden = true;
+            previewImage.src = '';
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        });
+
+        fileInput.closest('form')?.addEventListener('submit', event => {
+            if (!fileInput.files?.length) {
+                event.preventDefault();
+                alert('Ambil foto atau pilih file bukti serah terima terlebih dahulu.');
+                cameraButton.focus();
+            }
+        });
+
+        window.addEventListener('pagehide', stopCamera);
+    })();
+    </script>
 
 @endsection

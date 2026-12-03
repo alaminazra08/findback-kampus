@@ -16,6 +16,7 @@ final class AdminSettings
         'brand_logo' => '',
         'brand_color' => '',
         'matching_min_score' => '50',
+        'revision_deadline_days' => '30',
         'notification_reports' => '1',
         'notification_claims' => '1',
         'notification_matching' => '1',
@@ -55,6 +56,11 @@ final class AdminSettings
     public static function minimumScore(): int
     {
         return max(0, min(100, (int) self::all()['matching_min_score']));
+    }
+
+    public static function revisionDeadlineDays(): int
+    {
+        return max(1, min(365, (int) self::all()['revision_deadline_days']));
     }
 
     public static function notificationsEnabled(string $category): bool

@@ -1,7 +1,7 @@
 @extends('user.layouts.campus')
 @section('title', 'Beranda')
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/user/dashboard-catalog-pagination.css') }}?v=3">
+
 
     <div class="fb-home-v4">
         <section class="cu-hero">
@@ -124,7 +124,5 @@
 </section>
 
     </div>
-<link rel="stylesheet" href="{{ asset('css/user/item-search-sync.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/user/dashboard-compact-responsive.css') }}?v=20261128-3">
 <script src="{{ asset('js/user/item-search-sync.js') }}?v=1" defer></script>
 @endsection

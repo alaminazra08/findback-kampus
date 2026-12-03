@@ -147,19 +147,6 @@ class StatisticsReportService
         }
 
         // ====================================================
-        // 06. KATEGORI BARANG TERBANYAK
-        // ====================================================
-
-        $topCategories = (clone $items)
-            ->select('category', DB::raw('COUNT(*) as total'))
-            ->whereNotNull('category')
-            ->where('category', '<>', '')
-            ->groupBy('category')
-            ->orderByDesc('total')
-            ->limit(6)
-            ->get();
-
-        // ====================================================
         // 07. LOKASI LAPORAN TERBANYAK
         // ====================================================
 
@@ -200,7 +187,6 @@ class StatisticsReportService
             'matchTotal',
             'matchStatuses',
             'trend',
-            'topCategories',
             'topLocations',
             'recent',
         );

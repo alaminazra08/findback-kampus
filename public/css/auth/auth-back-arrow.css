@@ -1,0 +1,63 @@
+/*
+ * FindBack Kampus — back arrow as a separate control outside auth card.
+ * Mobile only. The desktop back link remains in the original card.
+ */
+@media (max-width: 700px) {
+    .fb-auth-page .fb-auth-shell {
+        position: relative !important;
+    }
+
+    /* Dedicated arrow is a direct child of the full-screen auth shell,
+       not a descendant of the centered/transformed card. */
+    .fb-auth-page .fb-auth-back-mobile-corner {
+        position: absolute !important;
+        z-index: 100 !important;
+        top: max(14px, env(safe-area-inset-top)) !important;
+        left: max(14px, env(safe-area-inset-left)) !important;
+        right: auto !important;
+        bottom: auto !important;
+        display: grid !important;
+        place-items: center !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        min-height: 42px !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 1px solid rgba(255,255,255,.96) !important;
+        border-radius: 50% !important;
+        background: rgba(255,255,255,.97) !important;
+        color: #850c2d !important;
+        box-shadow: 0 4px 15px rgba(35,8,20,.22) !important;
+        text-decoration: none !important;
+        transform: none !important;
+    }
+
+    .fb-auth-page .fb-auth-back-mobile-corner svg {
+        display: block !important;
+        width: 21px !important;
+        height: 21px !important;
+    }
+
+    /* Prevent the old in-card link from overlapping the heading. */
+    .fb-auth-page .fb-auth-content .fb-auth-back {
+        display: none !important;
+    }
+
+    /* Register's old hero arrow is redundant; keep one consistent control. */
+    .fb-auth-page.fb-register-page .fb-register-mobile-back {
+        display: none !important;
+    }
+
+    .fb-auth-page .fb-auth-back-mobile-corner:focus-visible {
+        outline: 3px solid #d15b80 !important;
+        outline-offset: 3px !important;
+    }
+}
+
+@media (min-width: 701px) {
+    .fb-auth-page .fb-auth-back-mobile-corner {
+        display: none !important;
+    }
+}

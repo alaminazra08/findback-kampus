@@ -3063,3 +3063,31 @@
     .fb-admin-add-form :is(input, select, textarea),
     .fb-admin-add-actions button { transition: none; }
 }
+
+
+/* FindBack: konsistensi nama barang alfanumerik dan responsif */
+.fb-items-name,
+.fb-items-name strong,
+.fb-v20-item-cell,
+.fb-items-detail h2,
+.fb-admin-item-information h2,
+.fb-items-panel h2,
+.fb-v-heading h2,
+.fb-item-card-facts,
+.fb-report-item-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+@media (max-width: 768px) {
+    .fb-items-name strong,
+    .fb-v20-item-cell strong,
+    .fb-items-detail h2,
+    .fb-admin-item-information h2,
+    .fb-items-panel h2,
+    .fb-v-heading h2,
+    .fb-report-item-title {
+        max-width: 100%;
+        white-space: normal;
+    }
+}

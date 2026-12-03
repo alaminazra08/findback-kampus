@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/chat/findback-claim-chat.css') }}?v=20261111">
     <link rel="stylesheet" href="{{ asset('css/chat/claim-chat-premium.css') }}?v=20261120-photo">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/chat/show.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/chat/chat-consistency-responsive.css') }}?v=20261202-1">
     @include('shared.chat-tools-style')
 @endsection
 
@@ -89,14 +90,6 @@
     @if ($msg->message)
         <p>{{ $msg->message }}</p>
     @endif
-
-    {{-- Penanda pesan diedit --}}
-    @if ($msg->edited_at)
-        <small class="chat-edited">
-            Diedit
-        </small>
-    @endif
-
 @endif
 
 

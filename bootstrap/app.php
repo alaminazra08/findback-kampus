@@ -77,6 +77,19 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->header('Cache-Control', 'no-store');
         });
 
+        // FindBack: sesi/CSRF kedaluwarsa ketika pengguna menekan Keluar.
+        // Tetap lindungi endpoint dengan CSRF; arahkan pengguna ke login agar dapat
+        // membuat sesi baru, alih-alih menampilkan halaman 419.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $exception, \Illuminate\Http\Request $request) {
+            if ($exception->getStatusCode() !== 419 || !$request->isMethod('POST') || !$request->is('logout') || $request->expectsJson()) {
+                return null;
+            }
+
+            return redirect()->route('login', [], 303)
+                ->with('login_expired', 'Sesi Anda telah berakhir. Silakan login kembali.')
+                ->header('Cache-Control', 'no-store');
+        });
+
         // FindBack: tangani token CSRF kedaluwarsa saat generate pencocokan.
         // Tidak menonaktifkan CSRF, tidak memperpanjang sesi, dan tidak mengubah logout.
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $exception, \Illuminate\Http\Request $request) {

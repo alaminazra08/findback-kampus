@@ -21,11 +21,13 @@ final class ReportAudit
             'snapshot' => $item->only([
                 'title',
                 'type',
-                'category',
                 'location',
                 'event_date',
                 'description',
                 'photo_path',
+                'resolution_photo_path',
+                'resolution_description',
+                'resolution_confirmed_at',
                 'status',
             ]),
             'occurred_at' => now(),
@@ -44,6 +46,7 @@ final class ReportAudit
                 'created' => 'Laporan dibuat',
                 'verified' => 'Laporan terverifikasi',
                 'rejected' => 'Laporan ditolak',
+                'returned' => 'Barang diterima pemilik · Laporan selesai',
                 default => 'Aktivitas laporan',
             };
             $history->push([

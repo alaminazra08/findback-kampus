@@ -1,4 +1,4 @@
-@php($photoUrl = $reportPhotoUrl ?? asset('storage/' . ltrim($item->photo_path, '/')))
+@php($photoUrl = $reportPhotoUrl ?? ('/storage/' . ltrim($item->photo_path, '/')))
 <a class="fb-v-main-photo" href="{{ $photoUrl }}"
     data-fb-proof-open="fb-proof-dialog" data-fb-proof-title="Foto Barang"
     aria-haspopup="dialog" aria-controls="fb-proof-dialog">

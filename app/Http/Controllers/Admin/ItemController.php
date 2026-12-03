@@ -62,8 +62,7 @@ class ItemController extends Controller
             $query->where(function ($q) use ($search): void {
 
                 $q->where('title', 'like', '%' . $search . '%')
-                    ->orWhere('location', 'like', '%' . $search . '%')
-                    ->orWhere('category', 'like', '%' . $search . '%');
+                    ->orWhere('location', 'like', '%' . $search . '%');
 
                 if (preg_match('/^(?:BRG-)?(\d+)$/i', $search, $matches)) {
                     $q->orWhere('id', (int) $matches[1]);
@@ -147,7 +146,9 @@ class ItemController extends Controller
             'title' => [
                 'required',
                 'string',
-                'max:150',
+                'min:2',
+                'max:100',
+                'regex:/^(?=.*\\pL)[\\pL\\pN\\s().-]+$/u',
             ],
 
             'location' => [
@@ -165,7 +166,7 @@ class ItemController extends Controller
             'description' => [
                 'required',
                 'string',
-                'max:5000',
+                'max:300',
             ],
 
             'photo' => [
@@ -174,6 +175,9 @@ class ItemController extends Controller
                     ->types(['jpg', 'jpeg', 'png', 'webp'])
                     ->max(5 * 1024),
             ],
+        ], [
+            'title.regex' => 'Nama barang wajib mengandung huruf dan hanya boleh menggunakan huruf, angka, spasi, titik, tanda hubung, atau kurung.',
+            
         ]);
 
         /*

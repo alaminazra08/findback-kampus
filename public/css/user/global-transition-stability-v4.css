@@ -1,0 +1,166 @@
+/*
+ * FindBack Global Transition Stability V4
+ * Keep the shared shell geometrically fixed while user pages are swapped.
+ * Route styles are now loaded before the main content replacement.
+ */
+html {
+    overflow-anchor: none !important;
+    scroll-behavior: auto !important;
+}
+
+body.cu-body {
+    overflow-anchor: none !important;
+}
+
+body.cu-body .cu-main {
+    overflow-anchor: none !important;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Shared desktop shell: fixed dimensions, no transform-based movement. */
+@media (min-width: 801px) {
+    body.cu-body .cu-header#fb-permanent-header {
+        position: fixed !important;
+        inset: 0 0 auto 0 !important;
+        height: 88px !important;
+        min-height: 88px !important;
+        max-height: 88px !important;
+        transform: none !important;
+        translate: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body.cu-body::before {
+        height: 88px !important;
+        min-height: 88px !important;
+    }
+
+    body.cu-body .cu-header#fb-permanent-header .cu-nav-wrap {
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+    }
+}
+
+@media (min-width: 801px) and (max-width: 1250px) {
+    body.cu-body .cu-header#fb-permanent-header {
+        height: 82px !important;
+        min-height: 82px !important;
+        max-height: 82px !important;
+    }
+
+    body.cu-body::before {
+        height: 82px !important;
+        min-height: 82px !important;
+    }
+
+    body.cu-body .cu-header#fb-permanent-header .cu-nav-wrap {
+        height: 66px !important;
+        min-height: 66px !important;
+        max-height: 66px !important;
+    }
+}
+
+/* Mobile shell: exact header height and permanently centered bottom dock. */
+@media (max-width: 800px) {
+    body.cu-body .cu-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1100 !important;
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+        overflow: visible !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body.cu-body .cu-header .cu-nav-wrap {
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body.cu-body .cu-header .cu-brand,
+    body.cu-body .cu-header .cu-brand img,
+    body.cu-body .cu-header .cu-bell {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    body.cu-body .cu-mobile-nav,
+    body.cu-body .cu-mobile-nav.is-scrolled-away,
+    body.cu-body .cu-mobile-nav.is-scrolled-away:not(:focus-within) {
+        transform: translateX(-50%) !important;
+        translate: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Hero uses the already-fixed V3 dimensions; this prevents anchoring shifts
+   from changing the viewport position while its background is decoded. */
+.fb-home-v4 .cu-hero,
+.fb-home-v4 .cu-hero::before,
+.fb-home-v4 .cu-hero::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    will-change: auto !important;
+}
+
+.fb-home-v4 .cu-hero {
+    overflow-anchor: none !important;
+}
+
+/* Images in report cards already have fixed-height wrappers. Ensure the
+   decoded image never changes that wrapper's geometry. */
+body.cu-body .cu-item-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    contain: layout paint;
+}
+
+body.cu-body .cu-item-photo > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-position: center !important;
+}
+
+/* Keep interaction feedback limited to color/shadow, never geometry. */
+@media (hover: hover) and (pointer: fine) {
+    body.cu-body .cu-header .cu-nav > a,
+    body.cu-body .cu-header .cu-nav summary,
+    body.cu-body .cu-header .cu-bell,
+    body.cu-body .cu-header .cu-profile > summary {
+        transform: none !important;
+        translate: none !important;
+        scale: 1 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.cu-body .cu-header,
+    body.cu-body .cu-header *,
+    body.cu-body .cu-mobile-nav,
+    body.cu-body .cu-mobile-nav *,
+    .fb-home-v4 .cu-hero,
+    .fb-home-v4 .cu-hero *,
+    .fb-home-v4 .cu-hero::before,
+    .fb-home-v4 .cu-hero::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

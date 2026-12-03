@@ -154,7 +154,7 @@
     grid-template-columns: minmax(0, 1.7fr) minmax(310px, 1fr);
 }
 .fs-secondary-grid,
-.fs-secondary-grid.fb-stat-no-category {
+.fs-secondary-grid.fb-stat-secondary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .fs-panel {
@@ -262,7 +262,7 @@
         grid-template-columns: 1fr;
     }
     .fs-secondary-grid,
-    .fs-secondary-grid.fb-stat-no-category {
+    .fs-secondary-grid.fb-stat-secondary-grid {
         grid-template-columns: 1fr 1fr;
     }
 }
@@ -319,7 +319,7 @@
     }
     .fs-section-grid,
     .fs-secondary-grid,
-    .fs-secondary-grid.fb-stat-no-category {
+    .fs-secondary-grid.fb-stat-secondary-grid {
         grid-template-columns: 1fr;
         gap: 12px;
     }
@@ -570,7 +570,7 @@
         grid-template-columns: minmax(0, 1fr);
     }
     .fs-secondary-grid,
-    .fs-secondary-grid.fb-stat-no-category {
+    .fs-secondary-grid.fb-stat-secondary-grid {
         grid-template-columns: minmax(0, 1fr);
     }
     .fs-trend-panel {

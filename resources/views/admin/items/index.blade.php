@@ -120,8 +120,9 @@
                         </svg>
                         Nama Barang
                     </span>
-                    <input type="text" name="title" maxlength="150" required
-                           value="{{ old('title') }}" placeholder="Contoh: Dompet hitam">
+                    <input type="text" name="title" minlength="2" maxlength="100" required pattern="(?=.*\p{L})[\p{L}\p{N}\s().-]{2,100}"
+                           title="Nama barang wajib mengandung huruf; angka boleh digunakan untuk tipe atau seri. Gunakan hanya huruf, angka, spasi, titik, tanda hubung, atau kurung (2–100 karakter)."
+                           value="{{ old('title') }}" placeholder="Contoh: iPhone 15 Pro Max atau Dompet hitam">
                 </label>
 
                 <label class="fb-add-field">
@@ -157,8 +158,11 @@
                         </svg>
                         Deskripsi Barang
                     </span>
-                    <textarea name="description" maxlength="5000" rows="4" required
-                              placeholder="Tuliskan warna, ciri-ciri, dan kondisi barang...">{{ old('description') }}</textarea>
+                    <span class="fb-description-counter-wrap">
+                        <textarea name="description" maxlength="300" rows="4" required data-description-counter
+                                  placeholder="Tuliskan warna, ciri-ciri, dan kondisi barang...">{{ old('description') }}</textarea>
+                        <small class="fb-description-counter" data-description-count aria-live="polite">0/300</small>
+                    </span>
                 </label>
 
                 {{-- 03. FOTO BARANG --}}
@@ -372,7 +376,7 @@
 
                                         <img class="fb-v20-thumb"
 
-                                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->photo_path) }}"
+                                            src="{{ '/storage/' . ltrim($item->photo_path, '/') }}?v={{ $item->updated_at?->timestamp ?? $item->created_at?->timestamp ?? 0 }}"
 
                                             alt="Foto barang {{ $item->title }}" loading="lazy" decoding="async"
 
@@ -394,7 +398,7 @@
 
                                     @else
 
-                                        <span class="fb-v20-thumb-placeholder" aria-label="Tidak ada foto"><svg
+                                        <span class="fb-v20-thumb-placeholder" aria-label="Foto belum tersedia"><svg
 
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
 
@@ -527,4 +531,5 @@
 
     {{-- FINDBACK_ADMIN_AKSI_V17_END --}}
 
+@include('shared.description-counter')
 @endsection

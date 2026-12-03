@@ -1,0 +1,140 @@
+/*
+ * FindBack Kampus — Global user detail-action consistency V2
+ * Acuan visual: label di kiri, chevron di kanan, garis pemisah tipis di atas.
+ * Berlaku untuk kartu barang dan tautan detail pada tabel aktivitas/laporan user.
+ */
+
+/* Kartu barang: dashboard, katalog, barang hilang, dan barang ditemukan. */
+body .cu-item-copy .cu-card-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    margin: auto 0 0 !important;
+    padding: 10px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #e9e1e4 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #781330 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+}
+
+body .cu-item-copy .cu-card-link-label {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+
+body .cu-item-copy .cu-card-link-icon {
+    display: inline-flex !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #781330 !important;
+    transition: transform .18s ease;
+}
+
+body .cu-item-copy .cu-card-link-icon svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    max-width: none !important;
+}
+
+/* Tautan detail pada tabel laporan dan klaim pengguna memakai pola yang sama. */
+body.fb-activity-page .fb-activity-action-cell .fb-report-view {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 112px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 9px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #e9e1e4 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #781330 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    transition: color .18s ease;
+}
+
+body.fb-activity-page .fb-activity-action-cell .fb-report-view svg {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin-left: auto !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body .cu-item-copy .cu-card-link:hover .cu-card-link-icon {
+        transform: translateX(2px);
+    }
+
+    body.fb-activity-page .fb-activity-action-cell .fb-report-view:hover {
+        color: #9b1742 !important;
+        background: transparent !important;
+        transform: none !important;
+    }
+}
+
+body .cu-item-copy .cu-card-link:focus-visible,
+body.fb-activity-page .fb-activity-action-cell .fb-report-view:focus-visible {
+    outline: 2px solid #781330 !important;
+    outline-offset: 3px !important;
+    border-radius: 3px !important;
+}
+
+@media (max-width: 760px) {
+    body .cu-item-copy .cu-card-link {
+        min-height: 42px !important;
+        padding-top: 9px !important;
+        font-size: 11px !important;
+    }
+
+    body .cu-item-copy .cu-card-link-icon,
+    body .cu-item-copy .cu-card-link-icon svg,
+    body.fb-activity-page .fb-activity-action-cell .fb-report-view svg {
+        width: 17px !important;
+        height: 17px !important;
+    }
+
+    body.fb-activity-page .fb-activity-action-cell .fb-report-view {
+        min-height: 40px !important;
+        padding-top: 8px !important;
+        font-size: 11px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .cu-item-copy .cu-card-link-icon {
+        transition: none !important;
+    }
+}

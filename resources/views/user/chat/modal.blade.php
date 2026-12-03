@@ -47,12 +47,7 @@
                 : '' }}"
 
             data-chat-token="{{ csrf_token() }}"
-            data-update-url="{{ route(
-                'user.chat.messages.update',
-                ['message' => '__MESSAGE_ID__']
-            ) }}"
-
-            data-recall-url="{{ route(
+data-recall-url="{{ route(
                 'user.chat.messages.recall',
                 ['message' => '__MESSAGE_ID__']
             ) }}"
@@ -111,10 +106,6 @@
                                 <time datetime="{{ $message->created_at->toIso8601String() }}"
                                       title="{{ $message->created_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') }} WIB"
                                       data-compact-time="true">{{ $message->created_at->timezone('Asia/Jakarta')->format('H.i') }}</time>
-
-                               @if ($message->edited_at && !$message->recalled_at)
-                                    <span> · Diedit</span>
-                                @endif
                             </footer>
                         </div>
 
@@ -131,23 +122,6 @@
                                     aria-label="Tindakan pesan"
                                 >
                                     <button type="button" data-chat-select>Pilih pesan</button>
-
-                                    @if (
-                                        $isMine && !$message->recalled_at &&
-                                        $message->message
-                                    )
-                                        <button
-                                            type="button"
-                                            class="fb-chat-edit-btn"
-                                            data-update="{{ route(
-                                                'user.chat.messages.update',
-                                                $message
-                                            ) }}"
-                                            data-text="{{ $message->message }}"
-                                        >
-                                            ✎ Edit pesan
-                                        </button>
-                                    @endif
 
                                 </div>
                             </div>
@@ -239,89 +213,6 @@
         </div>
     </section>
 </div>
-
-{{-- Form untuk mengedit pesan --}}
-<form
-    id="fb-chat-edit-form"
-    method="POST"
-    hidden
->
-    @csrf
-    @method('PATCH')
-
-    <textarea
-        name="message"
-        id="fb-chat-edit-value"
-    ></textarea>
-</form>
-
-{{-- Dialog Edit Pesan --}}
-<div
-    id="fb-edit-overlay"
-    class="fb-dialog-overlay"
-    hidden
->
-    <div
-        class="fb-dialog-card fb-dialog-card-edit"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="fb-edit-title"
-    >
-        <div class="fb-dialog-head">
-            <h3 id="fb-edit-title">
-                Edit pesan
-            </h3>
-
-            <button
-                type="button"
-                id="fb-edit-close"
-                class="fb-dialog-close"
-                aria-label="Tutup"
-            >
-                &times;
-            </button>
-        </div>
-
-        <p class="fb-dialog-text">
-            Ubah isi pesan kamu lalu simpan.
-        </p>
-
-        <textarea
-            id="fb-edit-textarea"
-            class="fb-dialog-textarea"
-            maxlength="3000"
-            rows="5"
-            placeholder="Tulis isi pesan..."
-        ></textarea>
-
-        <small
-            id="fb-edit-help"
-            class="fb-dialog-help"
-        >
-            Maksimal 3000 karakter.
-        </small>
-
-        <div class="fb-dialog-actions">
-            <button
-                type="button"
-                id="fb-edit-cancel"
-                class="fb-dialog-btn fb-dialog-btn-light"
-            >
-                Batal
-            </button>
-
-            <button
-                type="button"
-                id="fb-edit-save"
-                class="fb-dialog-btn fb-dialog-btn-primary"
-            >
-                Simpan perubahan
-            </button>
-        </div>
-    </div>
-</div>
-
-
 
 <script src="{{ asset('js/shared/chat-tools.js') }}?v=17" defer></script>
 <script src="{{ asset('js/user/chat-modal.js') }}?v=30" defer></script>

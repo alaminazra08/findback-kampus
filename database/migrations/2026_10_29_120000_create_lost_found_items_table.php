@@ -22,7 +22,6 @@ return new class extends Migration
                 ->nullOnDelete();
 
             $table->string('name');
-            $table->string('category')->nullable();
 
             $table->enum('type', ['lost', 'found']);
 

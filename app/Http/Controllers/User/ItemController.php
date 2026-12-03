@@ -18,7 +18,7 @@ class ItemController extends Controller
             'search' => ['nullable', 'string', 'max:100'],
             'type' => ['nullable', 'in:lost,found'],
             'location' => ['nullable', 'string', 'max:100'],
-            'date' => ['nullable', 'date_format:Y-m-d'],
+            'date' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
         ]);
         $filters['search'] = trim($filters['search'] ?? '');
         $filters['location'] = trim($filters['location'] ?? '');

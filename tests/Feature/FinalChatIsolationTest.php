@@ -101,12 +101,11 @@ class FinalChatIsolationTest extends TestCase
             ['decision' => 'rejected', 'reason' => 'Lengkapi lokasi dan ciri barang.'])->assertSessionHasNoErrors();
         $this->actingAs($user)->get(route('user.reports.show', $item))->assertOk()->assertSee('Lengkapi lokasi');
         $this->post(route('user.reports.revision', $item), ['revision_id' => 0,
-            'title' => 'Tas diperbaiki', 'category' => 'Tas', 'location' => 'Laboratorium',
+            'title' => 'Tas diperbaiki', 'location' => 'Laboratorium',
             'event_date' => now()->toDateString(), 'description' => 'Tas dengan label nama',
             'response_note' => 'Sudah memperjelas lokasi barang', 'confirmation' => 1])
             ->assertSessionHasNoErrors();
         $this->assertSame('pending', $item->fresh()->status);
-        $this->assertSame('Tas', $item->fresh()->category);
         $this->actingAs($admin)->post(route('admin.reports.verification.review', $item),
             ['decision' => 'verified'])->assertSessionHasNoErrors();
         $this->actingAs($user)->get(route('user.reports.show', $item))->assertOk()->assertSee('Laporan terverifikasi');

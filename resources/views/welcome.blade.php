@@ -13,7 +13,7 @@
 
     <link rel="icon" href="{{ \App\Support\AdminSettings::logoUrl($fbBrand, 'favicon.png') }}">
 
-    <link rel="stylesheet" href="{{ asset('css/public/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/public/landing.css') }}?v=20261201-03">
     <link rel="stylesheet" href="{{ asset('css/shared/view-utilities.css') }}">
     <script src="{{ asset('js/shared/view-interactions.js') }}"></script>
 <!-- FINDBACK_TYPOGRAPHY_V1 -->
@@ -671,28 +671,35 @@
                         <p>Ikuti informasi dan kegiatan program studi kami.</p>
 
                         <div class="social-links">
-
-                            <!-- INSTAGRAM SISTEM INFORMASI -->
+                            <!-- KOLOM KIRI: INSTAGRAM DAN EMAIL -->
                             <a href="https://www.instagram.com/fstuinib?srtk=MWZoOGg0NHd0MTQwOQ==" target="_blank"
                                 rel="noopener noreferrer">
                                 <img src="{{ asset('images/instagram.png') }}" alt="Instagram" class="social-logo">
                                 <span>Instagram FST</span>
                             </a>
 
-                            <!-- YOUTUBE FAKULTAS -->
-                            <a href="https://www.youtube.com/@fakultassainsdanteknologiu1975" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="{{ asset('images/youtube.png') }}" alt="YouTube" class="social-logo">
-                                <span>YouTube FST</span>
-                            </a>
-
-                            <!-- EMAIL RESMI FST UIN IMAM BONJOL PADANG -->
                             <a href="mailto:lab-publikasi.saintek@uinib.ac.id"
                                 aria-label="Kirim email ke Lab Publikasi Saintek">
                                 <img src="{{ asset('images/email.png') }}" alt="Email" class="social-logo">
                                 <span>Email FST</span>
                             </a>
 
+                            <!-- KOLOM KANAN: WEBSITE DAN YOUTUBE -->
+                            <a href="https://saintek.uinib.ac.id/" target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Buka website resmi Fakultas Sains dan Teknologi UIN Imam Bonjol Padang">
+                                <img src="{{ asset('images/fst-website.webp') }}"
+                                    alt="Logo Fakultas Sains dan Teknologi"
+                                    class="social-logo social-logo-website"
+                                    width="27" height="27" loading="lazy">
+                                <span>Website FST</span>
+                            </a>
+
+                            <a href="https://www.youtube.com/@fakultassainsdanteknologiu1975" target="_blank"
+                                rel="noopener noreferrer">
+                                <img src="{{ asset('images/youtube.png') }}" alt="YouTube" class="social-logo">
+                                <span>YouTube FST</span>
+                            </a>
                         </div>
 
                     </div>

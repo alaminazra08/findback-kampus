@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AppSetting;
+use App\Models\LostFoundItem;
 use App\Support\AdminSettings;
+use App\Support\RevisionDeadline;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
 
 class SettingsController extends Controller
 {
@@ -38,9 +41,11 @@ class SettingsController extends Controller
             'home_heading' => ['nullable', 'string', 'max:120'],
             'site_description' => ['present', 'nullable', 'string', 'max:500'],
             'institution_name' => ['required', 'string', 'max:150'],
+            'contact_email' => ['nullable', 'email', 'max:255'],
             'brand_logo_upload' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:max_width=1600,max_height=1600'],
             'brand_logo_reset' => ['nullable', 'boolean'],
             'matching_min_score' => ['required', 'integer', 'between:0,100'],
+            'revision_deadline_days' => ['required', 'integer', 'between:1,365'],
         ]);
 
         $upload = $request->file('brand_logo_upload');
@@ -60,10 +65,11 @@ class SettingsController extends Controller
         unset($data['brand_logo_upload'], $data['brand_logo_reset']);
 
         $oldLogo = null;
+        $updatedActiveReports = 0;
         try {
             // Perubahan dibandingkan nilai efektif (termasuk default), bukan sekadar
             // keberadaan baris database. Tidak mencatat nilai sensitif pada log.
-            $changedKeys = DB::transaction(function () use ($data, &$oldLogo): array {
+            $changedKeys = DB::transaction(function () use ($data, &$oldLogo, &$updatedActiveReports): array {
                 $stored = AppSetting::query()
                     ->whereIn('setting_key', array_keys(AdminSettings::DEFAULTS))
                     ->lockForUpdate()
@@ -85,6 +91,36 @@ class SettingsController extends Controller
                             ['setting_value' => $value],
                         );
                     }
+                }
+
+                // Sinkronkan seluruh laporan yang masih aktif. Satu kebijakan tenggat
+                // dipakai bersama oleh antrean admin, detail pelapor, dan scheduler.
+                // Tenggat dihitung dari waktu penolakan awal (bukan waktu tombol Simpan).
+                if (array_key_exists('revision_deadline_days', $data)) {
+                    $deadlineDays = max(1, min(365, (int) $data['revision_deadline_days']));
+
+                    LostFoundItem::query()
+                        ->where('status', 'rejected')
+                        ->where(function ($query) {
+                            $query->whereNull('revision_expires_at')
+                                ->orWhere('revision_expires_at', '>', now());
+                        })
+                        ->orderBy('id')
+                        ->lockForUpdate()
+                        ->chunkById(100, function ($items) use ($deadlineDays, &$updatedActiveReports) {
+                            foreach ($items as $item) {
+                                $baseTime = $item->reviewed_at ?? $item->created_at ?? now();
+                                $newDeadline = RevisionDeadline::from($baseTime, $deadlineDays);
+
+                                $item->forceFill([
+                                    'revision_expires_at' => $newDeadline,
+                                    'revision_reminder_sent_at' => null,
+                                    'revision_final_warning_sent_at' => null,
+                                ])->save();
+
+                                $updatedActiveReports++;
+                            }
+                        });
                 }
 
                 return $changed;
@@ -114,8 +150,15 @@ class SettingsController extends Controller
         if ($request->expectsJson()) {
             $request->session()->flash('success', 'Pengaturan berhasil disimpan.');
 
+            $savedDays = AdminSettings::revisionDeadlineDays();
+            $syncMessage = $updatedActiveReports > 0
+                ? "Durasi {$savedDays} hari berhasil diterapkan pada {$updatedActiveReports} laporan yang masih aktif."
+                : "Pengaturan berhasil disimpan. Durasi {$savedDays} hari berlaku untuk laporan yang ditolak berikutnya.";
+
             return response()->json([
-                'message' => 'Pengaturan berhasil disimpan.',
+                'message' => $syncMessage,
+                'revision_deadline_days' => $savedDays,
+                'updated_active_reports' => $updatedActiveReports,
             ]);
         }
 

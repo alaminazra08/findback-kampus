@@ -14,84 +14,23 @@ class StatisticsController extends Controller
 
     public function index(Request $request)
     {
-        return view('admin.statistics.index', $this->reports->reportData($this->period($request)));
-    }
-
-    public function exportCsv(Request $request)
-    {
         $period = $this->period($request);
-        $query = $this->reports->itemsForPeriod($period);
-        $maxId = (clone $query)->max('id');
-        $filename = 'findback-laporan-barang-' . $period . '-' . now()->format('Ymd-His') . '.csv';
+        $data = $this->reports->reportData($period);
 
-        return response()->streamDownload(
-            function () use ($query, $maxId): void {
-                $output = fopen('php://output', 'w');
-                // UTF-8 BOM and semicolon delimiter for Indonesian Excel installations.
-                fwrite($output, "\xEF\xBB\xBFsep=;\r\n");
-                fputcsv(
-                    $output,
-                    [
-                        'ID',
-                        'Nama Barang',
-                        'Jenis',
-                        'Kategori',
-                        'Lokasi',
-                        'Tanggal Kejadian',
-                        'Status',
-                        'Tanggal Laporan',
-                        'Deskripsi',
-                    ],
-                    ';',
-                    '"',
-                    '',
-                );
-                if ($maxId !== null) {
-                    $query
-                        ->where('id', '<=', $maxId)
-                        ->select([
-                            'id',
-                            'title',
-                            'type',
-                            'category',
-                            'location',
-                            'event_date',
-                            'status',
-                            'created_at',
-                            'description',
-                        ])
-                        ->chunkById(500, function ($rows) use ($output): void {
-                            foreach ($rows as $row) {
-                                $values = [
-                                    $row->id,
-                                    $row->title,
-                                    $this->typeLabel($row->type),
-                                    $row->category,
-                                    $row->location,
-                                    $row->event_date,
-                                    $this->statusLabel($row->status),
-                                    $row->created_at,
-                                    $row->description,
-                                ];
-                                fputcsv(
-                                    $output,
-                                    array_map($this->csvCell(...), $values),
-                                    ';',
-                                    '"',
-                                    '',
-                                );
-                            }
-                        });
-                }
-                fclose($output);
-            },
-            $filename,
-            [
-                'Content-Type' => 'text/csv; charset=UTF-8',
-                'Cache-Control' => 'private, no-store',
-                'X-Content-Type-Options' => 'nosniff',
-            ],
-        );
+        // Halaman statistik menelusuri seluruh laporan pada periode terpilih,
+        // bukan hanya delapan baris pertama. Pagination menjaga halaman tetap ringan.
+        $recentPaginator = $this->reports
+            ->itemsForPeriod($period)
+            ->select('id', 'title', 'type', 'status', 'location', 'created_at', 'photo_path')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        $data['recent'] = $recentPaginator->getCollection();
+        $data['recentPaginator'] = $recentPaginator;
+
+        return view('admin.statistics.index', $data);
     }
 
     public function printReport(Request $request)
@@ -124,8 +63,22 @@ class StatisticsController extends Controller
         $data = $this->reports->reportData($period);
         $data['reports'] = $this->reports
             ->itemsForPeriod($period)
-            ->orderBy('created_at')
-            ->orderBy('id')
+            ->select([
+                'lost_found_items.id',
+                'lost_found_items.title',
+                'lost_found_items.type',
+                'lost_found_items.location',
+                'lost_found_items.status',
+                'lost_found_items.created_at',
+            ])
+            ->addSelect([
+                'reporter_name' => \Illuminate\Support\Facades\DB::table('users')
+                    ->select('name')
+                    ->whereColumn('users.id', 'lost_found_items.user_id')
+                    ->limit(1),
+            ])
+            ->orderBy('lost_found_items.created_at')
+            ->orderBy('lost_found_items.id')
             ->get();
         $data['settings'] = \App\Support\AdminSettings::all();
         $data['generatedAt'] = now()->timezone('Asia/Jakarta');
@@ -142,7 +95,7 @@ class StatisticsController extends Controller
             : null;
 
         $pdf = Pdf::loadView('admin.statistics.pdf', $data)
-            ->setPaper('a4', 'landscape')
+            ->setPaper('a4', 'portrait')
             ->setOptions([
                 'isRemoteEnabled' => false,
                 'defaultFont' => 'DejaVu Sans',
@@ -151,7 +104,7 @@ class StatisticsController extends Controller
         $pdf->render();
         $document = $pdf->getDomPDF();
         $document->getCanvas()->page_text(
-            715, 568, 'Halaman {PAGE_NUM} / {PAGE_COUNT}',
+            475, 815, 'Halaman {PAGE_NUM} / {PAGE_COUNT}',
             $document->getFontMetrics()->getFont('DejaVu Sans'), 8, [0.35, 0.27, 0.31],
         );
 
@@ -183,13 +136,26 @@ class StatisticsController extends Controller
                 ->whereIn('found.status', ['claimed', 'returned']);
         });
         $items = $query
-            ->select(['id', 'title', 'type', 'location', 'event_date'])
+            ->select(['id', 'title', 'type', 'location', 'event_date', 'description', 'photo_path'])
+            // Kelompokkan semua barang hilang lebih dahulu, lalu barang ditemukan.
+            ->orderByRaw("CASE WHEN type = 'lost' THEN 0 WHEN type = 'found' THEN 1 ELSE 2 END")
             ->orderByDesc('created_at')
             ->orderByDesc('id')
-            ->get();
-        $pages = $items->chunk(3)->values();
+            ->get()
+            ->map(function ($item) {
+                $item->board_photo = $this->boardPhotoData($item->photo_path);
+                return $item;
+            });
+        // Gabungkan barang hilang dan ditemukan dalam satu alur kartu.
+        // Query di atas sudah mengurutkan barang hilang lebih dahulu,
+        // lalu barang ditemukan; setiap halaman diisi maksimal 9 kartu (3x3).
+        // Dengan demikian, jenis berikutnya langsung mengisi ruang kosong
+        // setelah jenis sebelumnya tanpa membuat halaman terpisah.
+        $pages = $items->chunk(9)->map(function ($chunk) {
+            return ['items' => $chunk->values()];
+        })->values();
         if ($pages->isEmpty()) {
-            $pages = collect([collect()]);
+            $pages = collect([['items' => collect()]]);
         }
         return Pdf::loadView('admin.statistics.board', [
             'pages' => $pages,
@@ -204,7 +170,7 @@ class StatisticsController extends Controller
                 'all' => 'Semua data',
             ][$period],
         ])
-            ->setPaper([0, 0, 1080, 607.5])
+            ->setPaper([0, 0, 607.5, 1080])
             ->setOptions([
                 'isRemoteEnabled' => false,
                 'defaultFont' => 'DejaVu Sans',
@@ -219,20 +185,27 @@ class StatisticsController extends Controller
         return (string) ($validated['period'] ?? '30');
     }
 
-    private function typeLabel(string $type): string
+    private function boardPhotoData(?string $photoPath): ?string
     {
-        return ['lost' => 'Hilang', 'found' => 'Ditemukan'][$type] ?? $type;
-    }
+        if (!$photoPath) {
+            return null;
+        }
 
-    private function statusLabel(string $status): string
-    {
-        return \App\Support\WorkflowStatus::report($status);
-    }
+        $candidates = [
+            public_path(ltrim(str_replace('\\', '/', $photoPath), '/')),
+            public_path('storage/' . ltrim(str_replace('\\', '/', $photoPath), '/')),
+        ];
 
-    private function csvCell(mixed $value): string
-    {
-        $text = (string) ($value ?? '');
-        // Treat spreadsheet formula prefixes as literal text, including leading controls.
-        return preg_match('/^[\x00-\x20]*[=+@-]/u', $text) ? "'" . $text : $text;
+        foreach ($candidates as $absolutePath) {
+            if (!is_file($absolutePath) || !is_readable($absolutePath)) {
+                continue;
+            }
+
+            $mime = mime_content_type($absolutePath) ?: 'image/jpeg';
+
+            return 'data:' . $mime . ';base64,' . base64_encode((string) file_get_contents($absolutePath));
+        }
+
+        return null;
     }
 }

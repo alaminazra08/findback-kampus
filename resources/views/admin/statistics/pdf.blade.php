@@ -34,18 +34,10 @@
             <td>
                 <h2>Status Klaim</h2>
                 <table class="data">
-                    <thead>
-                        <tr>
-                            <th>Status</th>
-                            <th>Jumlah</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Status</th><th>Jumlah</th></tr></thead>
                     <tbody>
                         @foreach (\App\Support\WorkflowStatus::claims() as $key => $label)
-                            <tr>
-                                <td>{{ $label }}</td>
-                                <td>{{ $claimStatuses[$key] ?? 0 }}</td>
-                            </tr>
+                            <tr><td>{{ $label }}</td><td>{{ $claimStatuses[$key] ?? 0 }}</td></tr>
                         @endforeach
                     </tbody>
                 </table>
@@ -53,53 +45,74 @@
             <td>
                 <h2>Status Pencocokan</h2>
                 <table class="data">
-                    <thead>
-                        <tr>
-                            <th>Status</th>
-                            <th>Jumlah</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Status</th><th>Jumlah</th></tr></thead>
                     <tbody>
                         @foreach (\App\Support\WorkflowStatus::matches() as $key => $label)
-                            <tr>
-                                <td>{{ $label }}</td>
-                                <td>{{ $matchStatuses[$key] ?? 0 }}</td>
-                            </tr>
+                            <tr><td>{{ $label }}</td><td>{{ $matchStatuses[$key] ?? 0 }}</td></tr>
                         @endforeach
                     </tbody>
                 </table>
             </td>
         </tr>
     </table>
-    <h2>Daftar Laporan Barang ({{ $reports->count() }})</h2>
+
+    @php
+        $lostReports = $reports->where('type', 'lost');
+        $foundReports = $reports->where('type', 'found');
+    @endphp
+
+    <h2>Daftar Laporan Barang Hilang ({{ $lostReports->count() }})</h2>
     <table class="data">
         <thead>
             <tr>
-                <th style="width: 12%">Kode Laporan</th>
-                <th style="width: 20%">Nama Barang</th>
-                <th style="width: 11%">Jenis</th>
-                <th style="width: 10%">Kategori</th>
-                <th style="width: 17%">Lokasi</th>
-                <th style="width: 17%">Status</th>
-                <th style="width: 13%">Dilaporkan</th>
+                <th style="width: 25%">Nama Barang</th>
+                <th style="width: 25%">Nama Pelapor</th>
+                <th style="width: 19%">Lokasi</th>
+                <th style="width: 16%">Dilaporkan</th>
+                <th style="width: 15%">Status</th>
             </tr>
         </thead>
         <tbody>
-            @forelse($reports as $item)
+            @forelse($lostReports as $item)
                 <tr>
-                    <td>{{ \App\Support\WorkflowStatus::code((int) $item->id) }}</td>
                     <td>{{ $item->title }}</td>
-                    <td>{{ $item->type === 'found' ? 'Ditemukan' : 'Hilang' }}</td>
-                    <td>{{ $item->category ?: '-' }}</td>
-                    <td>{{ $item->location ?: '-' }}</td>
-                    <td>{{ \App\Support\WorkflowStatus::reports()[$item->status] ?? $item->status }}</td>
+                    <td>{{ $item->reporter_name ?: '—' }}</td>
+                    <td>{{ $item->location ?: '—' }}</td>
                     <td>{{ \Illuminate\Support\Carbon::parse($item->created_at)->locale('id')->translatedFormat('j M Y') }}</td>
-            </tr>@empty<tr>
-                    <td colspan="7">Belum ada laporan pada periode ini.</td>
+                    <td>{{ \App\Support\WorkflowStatus::reports()[$item->status] ?? $item->status }}</td>
                 </tr>
+            @empty
+                <tr><td colspan="5">Belum ada laporan barang hilang pada periode ini.</td></tr>
             @endforelse
         </tbody>
     </table>
+
+    <h2>Daftar Laporan Barang Ditemukan ({{ $foundReports->count() }})</h2>
+    <table class="data">
+        <thead>
+            <tr>
+                <th style="width: 25%">Nama Barang</th>
+                <th style="width: 25%">Nama Pelapor</th>
+                <th style="width: 19%">Lokasi</th>
+                <th style="width: 16%">Dilaporkan</th>
+                <th style="width: 15%">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($foundReports as $item)
+                <tr>
+                    <td>{{ $item->title }}</td>
+                    <td>{{ $item->reporter_name ?: '—' }}</td>
+                    <td>{{ $item->location ?: '—' }}</td>
+                    <td>{{ \Illuminate\Support\Carbon::parse($item->created_at)->locale('id')->translatedFormat('j M Y') }}</td>
+                    <td>{{ \App\Support\WorkflowStatus::reports()[$item->status] ?? $item->status }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="5">Belum ada laporan barang ditemukan pada periode ini.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+
     <p class="note">Periode mengikuti tanggal pembuatan masing-masing laporan/klaim/kandidat. Dikembalikan dihitung
         dari status terkini laporan pada periode tersebut, bukan tanggal serah terima. Dokumen ini untuk administrasi
         internal.</p>

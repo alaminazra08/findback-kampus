@@ -1,18 +1,109 @@
-/* Static text and panel controls on the settings page. */
+/*
+ * FindBack Kampus — Pengaturan Sistem
+ * Pola selective text diselaraskan dengan halaman Manajemen Akun dan Statistik.
+ * Informasi dan nilai formulir dapat disalin; navigasi dan kontrol aksi tidak.
+ */
+
+/* Default: cegah seleksi acak pada dekorasi dan area kontrol halaman. */
+.fb-settings {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Heading dan keterangan utama halaman tetap dapat dipilih/disalin. */
 .fb-settings .fb-settings-heading,
+.fb-settings .fb-settings-heading *,
+.fb-settings .fb-settings-alert,
+.fb-settings .fb-settings-alert *,
+.fb-settings .fb-settings-toast-copy,
+.fb-settings .fb-settings-toast-copy * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Informasi dalam setiap bagian pengaturan. */
+.fb-settings .fb-settings-section-help,
+.fb-settings .fb-settings-section-help *,
+.fb-settings .fb-settings-help,
+.fb-settings .fb-settings-note,
+.fb-settings .fb-settings-note *,
+.fb-settings .fb-settings-score-preview,
+.fb-settings .fb-settings-score-preview *,
+.fb-settings .fb-settings-technical dl,
+.fb-settings .fb-settings-technical dl *,
+.fb-settings [data-settings-state] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Label saja yang dapat disalin; jangan membuka seleksi pada wrapper label
+   yang juga membungkus input atau checkbox. */
+.fb-settings .fb-settings-field > span,
+.fb-settings .fb-settings-field > small,
+.fb-settings .fb-settings-logo-label,
+.fb-settings .fb-brand-reset {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Nilai input dapat dipilih/disalin dan tetap bisa diedit. */
+.fb-settings input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.fb-settings textarea,
+.fb-settings select,
+.fb-settings [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Ringkasan accordion merupakan kontrol buka/tutup, bukan teks untuk disalin. */
 .fb-settings .fb-settings-section > summary,
+.fb-settings .fb-settings-section > summary *,
 .fb-settings .fb-settings-technical > summary,
-.fb-settings .fb-settings-button {
+.fb-settings .fb-settings-technical > summary * {
+    -webkit-user-select: none;
+    user-select: none;
+    caret-color: transparent;
+    cursor: pointer;
+}
+
+/* Tombol, checkbox, radio, dan kontrol upload bukan target seleksi. */
+.fb-settings button,
+.fb-settings button *,
+.fb-settings .fb-settings-button,
+.fb-settings .fb-settings-button *,
+.fb-settings input[type="checkbox"],
+.fb-settings input[type="radio"],
+.fb-settings input[type="file"] {
     -webkit-user-select: none;
     user-select: none;
     caret-color: transparent;
 }
 
-.fb-settings .fb-settings-heading {
-    cursor: default;
+/* Ikon dan elemen dekoratif tidak ikut seleksi. */
+.fb-settings svg,
+.fb-settings svg *,
+.fb-settings .fb-settings-hero-icon,
+.fb-settings .fb-settings-section-icon,
+.fb-settings .fb-settings-deadline-unit {
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;
 }
 
-.fb-settings .fb-settings-section > summary,
-.fb-settings .fb-settings-technical > summary {
-    cursor: pointer;
+/* Tombol tutup toast tidak dapat diseleksi; pesan toast tetap dapat disalin. */
+.fb-settings .fb-settings-toast button,
+.fb-settings .fb-settings-toast button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Shell aplikasi konsisten: navigasi, topbar, dan footer tidak ikut diseleksi. */
+.fb-admin-body .fb-sidebar,
+.fb-admin-body .fb-sidebar *,
+.fb-admin-body .fb-topbar,
+.fb-admin-body .fb-topbar *,
+.fb-admin-body .fb-footer,
+.fb-admin-body .fb-footer * {
+    -webkit-user-select: none;
+    user-select: none;
 }

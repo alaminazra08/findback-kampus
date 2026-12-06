@@ -29,10 +29,18 @@ class AuthController extends Controller
 
     public function register(Request $request, RegistrationAdminNotifier $registrationNotifier): RedirectResponse
     {
+        // Normalisasi email sebelum validasi agar duplikat dengan perbedaan
+        // huruf besar/kecil atau spasi tetap ditolak secara konsisten.
+        $request->merge([
+            'email' => Str::lower(trim((string) $request->input('email'))),
+        ]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'email.unique' => 'Email ini sudah terdaftar. Silakan login atau gunakan email lain.',
         ]);
 
         $user = new User();

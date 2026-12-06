@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/pages/admin/dashboard-recent-consistency.css') }}?v=6">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/dashboard-date.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/dashboard-greeting.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/pages/admin/dashboard-selective-text.css') }}?v=1">
 @endsection
 
 @section('content')

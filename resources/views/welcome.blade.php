@@ -13,7 +13,7 @@
 
     <link rel="icon" href="{{ \App\Support\AdminSettings::logoUrl($fbBrand, 'favicon.png') }}">
 
-    <link rel="stylesheet" href="{{ asset('css/public/landing.css') }}?v=20261201-03">
+    <link rel="stylesheet" href="{{ asset('css/public/landing.css') }}?v=20261205-01">
     <link rel="stylesheet" href="{{ asset('css/shared/view-utilities.css') }}">
     <script src="{{ asset('js/shared/view-interactions.js') }}"></script>
 <!-- FINDBACK_TYPOGRAPHY_V1 -->

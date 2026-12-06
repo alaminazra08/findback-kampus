@@ -14,9 +14,12 @@
     <link rel="stylesheet" href="{{ asset('css/admin/report-list-polish.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/hover-consistency.css') }}?v=20261115-6">
     <link rel="stylesheet" href="{{ asset('css/admin/hover-line.css') }}?v=20261115-7">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-selective-text.css') }}?v=20261206-1">
 @endsection
 
 @section('content')
+
+    <div class="fb-items-page">
 
 
     {{-- FINDBACK_ADMIN_ITEMS_V16 --}}
@@ -532,4 +535,5 @@
     {{-- FINDBACK_ADMIN_AKSI_V17_END --}}
 
 @include('shared.description-counter')
+    </div>
 @endsection

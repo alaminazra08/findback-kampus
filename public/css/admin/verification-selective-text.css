@@ -1,0 +1,62 @@
+/* FindBack — Verification page selective text policy.
+   Shared by the verification queue and ?revision=history because both use
+   the same Blade view. Content stays selectable; controls do not.
+*/
+
+/* Main page heading and explanatory content can be copied. */
+.fb-admin-body .fb-verification-page .fb-page-heading h1,
+.fb-admin-body .fb-verification-page .fb-page-heading h1 *,
+.fb-admin-body .fb-verification-page .fb-page-heading .fb-eyebrow,
+.fb-admin-body .fb-verification-page .fb-page-heading .fb-heading-text,
+.fb-admin-body .fb-verification-page .fb-v-stat,
+.fb-admin-body .fb-verification-page .fb-v-stat *,
+.fb-admin-body .fb-verification-page .fb-panel-head,
+.fb-admin-body .fb-verification-page .fb-panel-head *,
+.fb-admin-body .fb-verification-page .fb-v26-flow,
+.fb-admin-body .fb-verification-page .fb-v26-flow *,
+.fb-admin-body .fb-verification-page .fb-user-table,
+.fb-admin-body .fb-verification-page .fb-user-table *,
+.fb-admin-body .fb-verification-page .fb-v-alert,
+.fb-admin-body .fb-verification-page .fb-v-alert *,
+.fb-admin-body .fb-verification-page .fb-review-history,
+.fb-admin-body .fb-verification-page .fb-review-history * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Navigation, tabs, action links, and buttons are controls—not copy targets. */
+.fb-admin-body .fb-verification-page a,
+.fb-admin-body .fb-verification-page a *,
+.fb-admin-body .fb-verification-page button,
+.fb-admin-body .fb-verification-page button *,
+.fb-admin-body .fb-verification-page [role="button"],
+.fb-admin-body .fb-verification-page [role="button"] *,
+.fb-admin-body .fb-topbar a,
+.fb-admin-body .fb-topbar a *,
+.fb-admin-body .fb-topbar button,
+.fb-admin-body .fb-topbar button *,
+.fb-admin-body .fb-sidebar a,
+.fb-admin-body .fb-sidebar a *,
+.fb-admin-body .fb-sidebar button,
+.fb-admin-body .fb-sidebar button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Search/filter fields and text-entry areas remain selectable and editable. */
+.fb-admin-body .fb-verification-page input,
+.fb-admin-body .fb-verification-page textarea,
+.fb-admin-body .fb-verification-page select,
+.fb-admin-body .fb-verification-page [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Table and content copy remain selectable; nested action controls stay protected. */
+.fb-admin-body .fb-verification-page .fb-user-table a,
+.fb-admin-body .fb-verification-page .fb-user-table a *,
+.fb-admin-body .fb-verification-page .fb-user-table button,
+.fb-admin-body .fb-verification-page .fb-user-table button * {
+    -webkit-user-select: none;
+    user-select: none;
+}

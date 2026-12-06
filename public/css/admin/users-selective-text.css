@@ -1,0 +1,102 @@
+/*
+ * FindBack Kampus — Manajemen Akun
+ * Selective text policy shared by /admin/users and /admin/users/{id}.
+ * Informasi akun tetap dapat dipilih/disalin; kontrol dan navigasi tidak.
+ */
+
+/* Default untuk area halaman: cegah seleksi acak pada elemen dekoratif. */
+.fb-admin-body .fb-users-page {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Halaman daftar: heading, notifikasi, ringkasan statistik, dan informasi panel. */
+.fb-admin-body .fb-users-page .fb-users-heading,
+.fb-admin-body .fb-users-page .fb-users-heading *,
+.fb-admin-body .fb-users-page .fb-users-alert,
+.fb-admin-body .fb-users-page .fb-users-alert *,
+.fb-admin-body .fb-users-page .fb-users-stats,
+.fb-admin-body .fb-users-page .fb-users-stats *,
+.fb-admin-body .fb-users-page .fb-users-panel-head,
+.fb-admin-body .fb-users-page .fb-users-panel-head *,
+.fb-admin-body .fb-users-page .fb-users-count,
+.fb-admin-body .fb-users-page .fb-users-table,
+.fb-admin-body .fb-users-page .fb-users-table th,
+.fb-admin-body .fb-users-page .fb-users-table td,
+.fb-admin-body .fb-users-page .fb-users-table td *,
+.fb-admin-body .fb-users-page .fb-users-empty,
+.fb-admin-body .fb-users-page .fb-users-empty *,
+.fb-admin-body .fb-users-page .fb-users-footnote,
+.fb-admin-body .fb-users-page .fb-users-pagination span {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Detail akun: identitas, email, ID, role, status, aktivitas, dan riwayat waktu. */
+.fb-admin-body .fb-users-page .fb-account-heading,
+.fb-admin-body .fb-users-page .fb-account-heading *,
+.fb-admin-body .fb-users-page .fb40-card h2,
+.fb-admin-body .fb-users-page .fb40-section-heading,
+.fb-admin-body .fb-users-page .fb40-section-heading *,
+.fb-admin-body .fb-users-page .fb-account-summary,
+.fb-admin-body .fb-users-page .fb-account-summary *,
+.fb-admin-body .fb-users-page .fb40-profile-text,
+.fb-admin-body .fb-users-page .fb40-profile-text *,
+.fb-admin-body .fb-users-page .fb40-facts,
+.fb-admin-body .fb-users-page .fb40-facts *,
+.fb-admin-body .fb-users-page .fb42-stats,
+.fb-admin-body .fb-users-page .fb42-stats *,
+.fb-admin-body .fb-users-page .fb40-notice,
+.fb-admin-body .fb-users-page .fb40-helper {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Kolom pencarian dan filter tetap dapat diedit serta teks nilainya dapat disalin. */
+.fb-admin-body .fb-users-page input,
+.fb-admin-body .fb-users-page select,
+.fb-admin-body .fb-users-page textarea,
+.fb-admin-body .fb-users-page [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Tombol, tautan navigasi, pagination, dan aksi bukan target salin teks. */
+.fb-admin-body .fb-users-page a,
+.fb-admin-body .fb-users-page a *,
+.fb-admin-body .fb-users-page button,
+.fb-admin-body .fb-users-page button *,
+.fb-admin-body .fb-users-page [role="button"],
+.fb-admin-body .fb-users-page [role="button"] *,
+.fb-admin-body .fb-users-page .fb-users-table td:last-child,
+.fb-admin-body .fb-users-page .fb-users-table td:last-child *,
+.fb-admin-body .fb-users-page .fb-users-pagination,
+.fb-admin-body .fb-users-page .fb-users-pagination *,
+.fb-admin-body .fb-users-page .fb-detail-return,
+.fb-admin-body .fb-users-page .fb-detail-return * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Label/teks pada formulir peran tetap dapat dibaca, tetapi kontrol aksi tidak diseleksi. */
+.fb-admin-body .fb-users-page .fb40-role-form label,
+.fb-admin-body .fb-users-page .fb40-role-form .fb40-helper {
+    -webkit-user-select: text;
+    user-select: text;
+}
+.fb-admin-body .fb-users-page .fb40-role-form button,
+.fb-admin-body .fb-users-page .fb40-role-form button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Shell aplikasi tidak ikut terseleksi pada kedua halaman. */
+.fb-admin-body .fb-sidebar,
+.fb-admin-body .fb-sidebar *,
+.fb-admin-body .fb-topbar,
+.fb-admin-body .fb-topbar *,
+.fb-admin-body .fb-footer,
+.fb-admin-body .fb-footer * {
+    -webkit-user-select: none;
+    user-select: none;
+}

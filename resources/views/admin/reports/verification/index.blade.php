@@ -16,10 +16,12 @@
     <link rel="stylesheet" href="{{ asset('css/admin/hover-line.css') }}?v=20261115-7">
     <link rel="stylesheet" href="{{ asset('css/admin/verification-stats-grid-v40.css') }}?v=40">
     <link rel="stylesheet" href="{{ asset('css/admin/verification-revision-responsive-v13.css') }}?v=13">
+    <link rel="stylesheet" href="{{ asset('css/admin/verification-selective-text.css') }}?v=1">
 @endsection
 
 @section('content')
 
+    <div class="fb-verification-page">
     <div class="fb-page-heading fb-work-heading">
         <div>
             <p class="fb-eyebrow">ADMINISTRASI · FINDBACK KAMPUS</p>
@@ -29,5 +31,6 @@
     </div>
     @include('admin.partials.decision-toast')
     @include('admin.reports.verification.results')
+    </div>
 
 @endsection

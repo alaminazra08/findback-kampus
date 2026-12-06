@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/header-consistency.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/admin-claims.css') }}?v=20261118-claims-v1">
     <link rel="stylesheet" href="{{ asset('css/admin/claims-premium-responsive.css') }}?v=20261118-claims-v3">
+    <link rel="stylesheet" href="{{ asset('css/admin/claims-selective-text.css') }}?v=20261206-1">
 @endsection
 
 @section('content')

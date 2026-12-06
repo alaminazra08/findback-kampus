@@ -12,6 +12,7 @@
     <link rel=stylesheet href={{ asset('css/pages/admin/matching/hover.css') }}?v=20261115-5>
     <link rel="stylesheet" href="{{ asset('css/admin/matching-stat-cards-verification-reference.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/admin/matching-page-premium-responsive.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/admin/matching-selective-text.css') }}?v=20261206-1">
 @endsection
 
 @section('content')

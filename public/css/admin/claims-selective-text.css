@@ -1,0 +1,62 @@
+/* FindBack — Klaim & Pengembalian: selective text selection.
+   Keep claim information copyable while preventing accidental selection
+   of navigation and action controls. No workflow or layout changes. */
+
+/* Page heading and explanatory copy. */
+.fb-admin-body .fb-claim-executive,
+.fb-admin-body .fb-claim-executive *,
+.fb-admin-body .fb-claim-panel-head,
+.fb-admin-body .fb-claim-panel-head *,
+.fb-admin-body .fb-claim-stats,
+.fb-admin-body .fb-claim-stats *,
+.fb-admin-body .fb-claim-table,
+.fb-admin-body .fb-claim-table th,
+.fb-admin-body .fb-claim-table td,
+.fb-admin-body .fb-claim-table td *,
+.fb-admin-body .fb-claim-empty,
+.fb-admin-body .fb-claim-empty *,
+.fb-admin-body .fb-claim-pages,
+.fb-admin-body .fb-claim-pages *,
+.fb-admin-body .fb-claim-toast-copy,
+.fb-admin-body .fb-claim-toast-copy * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Inputs stay editable/selectable; action controls are not text targets. */
+.fb-admin-body .fb-claim-filters input,
+.fb-admin-body .fb-claim-filters select,
+.fb-admin-body .fb-claim-filters textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.fb-admin-body .fb-claim-filters button,
+.fb-admin-body .fb-claim-filters button *,
+.fb-admin-body .fb-claim-filters a,
+.fb-admin-body .fb-claim-filters a *,
+.fb-admin-body .fb-claim-actions,
+.fb-admin-body .fb-claim-actions *,
+.fb-admin-body .fb-claim-toast-close,
+.fb-admin-body .fb-claim-toast-close *,
+.fb-admin-body .fb-claim-empty-action,
+.fb-admin-body .fb-claim-empty-action *,
+.fb-admin-body .fb-claim-pages a,
+.fb-admin-body .fb-claim-pages a *,
+.fb-admin-body .fb-sidebar,
+.fb-admin-body .fb-sidebar *,
+.fb-admin-body .fb-topbar,
+.fb-admin-body .fb-topbar *,
+.fb-admin-body .fb-footer,
+.fb-admin-body .fb-footer *,
+.fb-admin-body .fb-claim-panel-head button,
+.fb-admin-body .fb-claim-panel-head button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Toast message remains copyable; its close control remains non-selectable. */
+.fb-admin-body .fb-claim-toast {
+    -webkit-user-select: text;
+    user-select: text;
+}

@@ -1,0 +1,99 @@
+/*
+ * FindBack — Laporan & Statistik: selective text policy.
+ * Informasi dan angka laporan dapat disalin; navigasi dan kontrol interaktif
+ * bukan target seleksi. Hanya berlaku pada halaman /admin/statistics.
+ */
+
+/* Default: jangan seleksi elemen dekoratif dan area yang tidak ditetapkan sebagai data. */
+.fb-admin-body .fs-page {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Judul, keterangan, ringkasan, angka statistik, dan informasi panel. */
+.fb-admin-body .fs-page .fs-header h1,
+.fb-admin-body .fs-page .fs-header .fs-eyebrow,
+.fb-admin-body .fs-page .fs-header > div > p,
+.fb-admin-body .fs-page .fs-toolbar-label,
+.fb-admin-body .fs-page .fs-export-hint,
+.fb-admin-body .fs-page .fs-card,
+.fb-admin-body .fs-page .fs-card *,
+.fb-admin-body .fs-page .fs-panel-head,
+.fb-admin-body .fs-page .fs-panel-head *,
+.fb-admin-body .fs-page .fs-chart-scale,
+.fb-admin-body .fs-page .fs-chart-scale *,
+.fb-admin-body .fs-page .fs-chart-help,
+.fb-admin-body .fs-page .fs-legend,
+.fb-admin-body .fs-page .fs-legend *,
+.fb-admin-body .fs-page .fs-status-row,
+.fb-admin-body .fs-page .fs-status-row *,
+.fb-admin-body .fs-page .fs-empty,
+.fb-admin-body .fs-page .fs-note,
+.fb-admin-body .fs-page .fb-recent-reports .fb-panel-head,
+.fb-admin-body .fs-page .fb-recent-reports .fb-panel-head *,
+.fb-admin-body .fs-page .fb-recent-reports .fb-dashboard-mobile-card,
+.fb-admin-body .fs-page .fb-recent-reports .fb-dashboard-mobile-card *,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-table th,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-table td,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-table td *,
+.fb-admin-body .fs-page .fb-recent-reports .fb-dashboard-mobile-empty,
+.fb-admin-body .fs-page .fb-recent-reports .fb-empty,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-pagination-summary,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-pagination-summary * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Grafik: label sumbu, ringkasan, legenda, dan tooltip informatif tetap dapat disalin.
+   Area batang hanya visualisasi, bukan tombol atau tautan. */
+.fb-admin-body .fs-page .fs-chart,
+.fb-admin-body .fs-page .fs-chart * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Filter periode dan kontrol formulir tetap dapat dipakai serta nilainya dapat disalin. */
+.fb-admin-body .fs-page input,
+.fb-admin-body .fs-page textarea,
+.fb-admin-body .fs-page select,
+.fb-admin-body .fs-page [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Navigasi, tombol, menu unduh, tautan, dan pagination bukan target seleksi. */
+.fb-admin-body .fs-page button,
+.fb-admin-body .fs-page button *,
+.fb-admin-body .fs-page a,
+.fb-admin-body .fs-page a *,
+.fb-admin-body .fs-page summary,
+.fb-admin-body .fs-page summary *,
+.fb-admin-body .fs-page [role="button"],
+.fb-admin-body .fs-page [role="button"] *,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-table td[data-label="Aksi"],
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-table td[data-label="Aksi"] *,
+.fb-admin-body .fs-page .fb-recent-reports .fb-dashboard-mobile-footer a,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-pagination-links,
+.fb-admin-body .fs-page .fb-recent-reports .fb-recent-pagination-links * ,
+.fb-admin-body .fs-page .fb-recent-reports .fb-dashboard-more-wrap,
+.fb-admin-body .fs-page .fb-recent-reports .fb-dashboard-more-wrap * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Label periode tetap informasi; dropdown-nya sendiri tetap operasional. */
+.fb-admin-body .fs-page .fs-filter label {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Sidebar, topbar, and footer belong to the application shell, not report content. */
+.fb-admin-body .fb-sidebar,
+.fb-admin-body .fb-sidebar *,
+.fb-admin-body .fb-topbar,
+.fb-admin-body .fb-topbar *,
+.fb-admin-body .fb-footer,
+.fb-admin-body .fb-footer * {
+    -webkit-user-select: none;
+    user-select: none;
+}

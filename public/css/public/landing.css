@@ -1824,3 +1824,42 @@ p {
         flex-basis: 24px;
     }
 }
+
+
+/* 12 — SELECTIVE TEXT SELECTION ------------------------------------------- */
+/*
+ * Landing page policy:
+ * - Navigation, buttons, linked labels, and decorative markers are not
+ *   selectable as ordinary text.
+ * - Explanations, headings, descriptions, and informational content remain
+ *   selectable and copyable.
+ * - No global copy, context-menu, or keyboard shortcuts are blocked.
+ */
+.site-header a,
+.site-header button,
+.hero a,
+.site-footer a,
+button,
+.step-number,
+.feature-icon,
+.register-arrow {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Keep normal informational content selectable. */
+.site-header .brand-text,
+.hero h1,
+.hero h2,
+.hero h3,
+.hero p,
+.feature h3,
+.feature p,
+.step h3,
+.step p,
+.footer-info p,
+.footer-social p,
+.footer-bottom {
+    -webkit-user-select: text;
+    user-select: text;
+}

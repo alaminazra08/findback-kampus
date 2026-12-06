@@ -8,6 +8,7 @@ use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class EmailVerificationController extends Controller
@@ -38,13 +39,37 @@ class EmailVerificationController extends Controller
             'Tautan verifikasi tidak valid.'
         );
 
-        if (!$user->hasVerifiedEmail()) {
-            $user->markEmailAsVerified();
-            event(new Verified($user));
+        // Kunci baris agar dua klik hampir bersamaan tidak sama-sama
+        // dianggap sebagai verifikasi pertama.
+        [$user, $alreadyVerified] = DB::transaction(function () use ($id): array {
+            $lockedUser = User::query()
+                ->whereKey($id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedUser->hasVerifiedEmail()) {
+                return [$lockedUser, true];
+            }
+
+            $lockedUser->markEmailAsVerified();
+            event(new Verified($lockedUser));
+
+            return [$lockedUser, false];
+        });
+
+        // Tautan hanya boleh membuat sesi login pada verifikasi pertama.
+        // Klik ulang setelah logout harus kembali ke halaman login.
+        if ($alreadyVerified) {
+            if (Auth::check() && (int) Auth::id() === (int) $user->id) {
+                return redirect()->route($user->dashboardRoute());
+            }
+
+            return redirect()->route('login')
+                ->with('success', 'Email akun ini sudah diverifikasi. Silakan login untuk masuk kembali.');
         }
 
-        // The signed, unexpired verification URL is the proof of email ownership.
-        // Regenerate the session before authenticating to avoid session fixation.
+        // Verifikasi pertama menjadi bukti kepemilikan email dan langsung
+        // membuat sesi login, termasuk bila tautan dibuka dari perangkat lain.
         Auth::login($user);
         $request->session()->regenerate();
 

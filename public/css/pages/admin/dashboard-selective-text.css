@@ -1,0 +1,72 @@
+/* FINDBACK KAMPUS — ADMIN DASHBOARD SELECTIVE TEXT SELECTION
+   Loaded only on /admin/dashboard. Informational dashboard data stays copyable.
+   Navigation and action controls are not selected as ordinary text.
+*/
+
+/* Sidebar and topbar navigation */
+.fb-admin-body .fb-sidebar a,
+.fb-admin-body .fb-sidebar a *,
+.fb-admin-body .fb-sidebar button,
+.fb-admin-body .fb-sidebar button *,
+.fb-admin-body .fb-topbar a,
+.fb-admin-body .fb-topbar a *,
+.fb-admin-body .fb-topbar button,
+.fb-admin-body .fb-topbar button *,
+.fb-admin-body .fb-header a,
+.fb-admin-body .fb-header a *,
+.fb-admin-body .fb-header button,
+.fb-admin-body .fb-header button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Dashboard action links and controls */
+.fb-admin-body .fb-quick-card,
+.fb-admin-body .fb-quick-card *,
+.fb-admin-body a,
+.fb-admin-body a *,
+.fb-admin-body button,
+.fb-admin-body button *,
+.fb-admin-body [role="button"],
+.fb-admin-body [role="button"] * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Keep dashboard information and data copyable. */
+.fb-admin-body .fb-page-heading,
+.fb-admin-body .fb-page-heading *,
+.fb-admin-body .fb-report-card,
+.fb-admin-body .fb-report-card *,
+.fb-admin-body .fb-section-title,
+.fb-admin-body .fb-section-title *,
+.fb-admin-body .fb-panel,
+.fb-admin-body .fb-panel *,
+.fb-admin-body .fb-chart,
+.fb-admin-body .fb-chart *,
+.fb-admin-body .fb-compact-users,
+.fb-admin-body .fb-compact-users *,
+.fb-admin-body .fb-recent-reports,
+.fb-admin-body .fb-recent-reports *,
+.fb-admin-body table,
+.fb-admin-body table *,
+.fb-admin-body [role="status"],
+.fb-admin-body [role="alert"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Re-apply non-selection to actual controls nested in informational regions. */
+.fb-admin-body .fb-report-card a,
+.fb-admin-body .fb-report-card button,
+.fb-admin-body .fb-section-title a,
+.fb-admin-body .fb-section-title button,
+.fb-admin-body .fb-panel a,
+.fb-admin-body .fb-panel button,
+.fb-admin-body .fb-compact-users a,
+.fb-admin-body .fb-compact-users button,
+.fb-admin-body .fb-recent-reports a,
+.fb-admin-body .fb-recent-reports button {
+    -webkit-user-select: none;
+    user-select: none;
+}

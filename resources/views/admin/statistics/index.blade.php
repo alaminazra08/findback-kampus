@@ -6,6 +6,7 @@
 @section('page-styles')
     <link rel="stylesheet" href="{{ asset('css/admin/header-consistency.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/admin-statistics.css') }}?v=33">
+    <link rel="stylesheet" href="{{ asset('css/admin/statistics-selective-text.css') }}?v=20261206-1">
     <link rel="stylesheet" href="{{ asset('css/admin/findback-statistics-premium.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/pages/admin/statistics/index.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/statistics-download-menu.css') }}?v=1">

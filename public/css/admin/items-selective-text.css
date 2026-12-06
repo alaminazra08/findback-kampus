@@ -1,0 +1,71 @@
+/* FindBack — Laporan Barang selective text policy.
+   Keep report information copyable; prevent accidental text selection on controls.
+   Inputs and editable content remain selectable. */
+.fb-admin-body .fb-items-page .fb-items-heading,
+.fb-admin-body .fb-items-page .fb-items-heading *,
+.fb-admin-body .fb-items-page .fb-items-summary,
+.fb-admin-body .fb-items-page .fb-items-summary *,
+.fb-admin-body .fb-items-page .fb-items-panel-head,
+.fb-admin-body .fb-items-page .fb-items-panel-head *,
+.fb-admin-body .fb-items-page .fb-v24-filter-help,
+.fb-admin-body .fb-items-page .fb-items-table,
+.fb-admin-body .fb-items-page .fb-items-table *,
+.fb-admin-body .fb-items-page .fb-items-empty,
+.fb-admin-body .fb-items-page .fb-items-empty *,
+.fb-admin-body .fb-items-page .fb-items-pagination,
+.fb-admin-body .fb-items-page .fb-items-pagination *,
+.fb-admin-body .fb-items-page .fb-admin-add-alert,
+.fb-admin-body .fb-items-page .fb-admin-add-alert *,
+.fb-admin-body .fb-items-page .fb-admin-add-note,
+.fb-admin-body .fb-items-page .fb-admin-add-note *,
+.fb-admin-body .fb-items-page .fb-add-title-copy,
+.fb-admin-body .fb-items-page .fb-add-title-copy *,
+.fb-admin-body .fb-items-page .fb-add-label,
+.fb-admin-body .fb-items-page .fb-add-label *,
+.fb-admin-body .fb-items-page .fb-add-upload-title,
+.fb-admin-body .fb-items-page .fb-add-upload-hint,
+.fb-admin-body .fb-items-page .fb-add-file-name {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Navigation and action controls are interactive, not text-copy targets. */
+.fb-admin-body .fb-items-page a,
+.fb-admin-body .fb-items-page a *,
+.fb-admin-body .fb-items-page button,
+.fb-admin-body .fb-items-page button *,
+.fb-admin-body .fb-items-page [role="button"],
+.fb-admin-body .fb-items-page [role="button"] *,
+.fb-admin-body .fb-topbar a,
+.fb-admin-body .fb-topbar a *,
+.fb-admin-body .fb-topbar button,
+.fb-admin-body .fb-topbar button *,
+.fb-admin-body .fb-sidebar a,
+.fb-admin-body .fb-sidebar a *,
+.fb-admin-body .fb-sidebar button,
+.fb-admin-body .fb-sidebar button * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Search, filters, and form fields remain usable and their values copyable. */
+.fb-admin-body .fb-items-page input,
+.fb-admin-body .fb-items-page textarea,
+.fb-admin-body .fb-items-page select,
+.fb-admin-body .fb-items-page [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Status and item data remain copyable; only the action cell is excluded. */
+.fb-admin-body .fb-items-page .fb-items-table td[data-fb-v34="aksi"],
+.fb-admin-body .fb-items-page .fb-items-table td[data-fb-v34="aksi"] * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Dialog controls remain clickable; their descriptive text stays readable/copyable. */
+.fb-admin-body .fb-items-page .fb-admin-add-dialog :is(button, button *) {
+    -webkit-user-select: none;
+    user-select: none;
+}

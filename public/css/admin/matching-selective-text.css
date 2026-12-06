@@ -1,0 +1,83 @@
+/* FindBack — Pencocokan Barang selective text policy.
+   Mirror the Laporan Barang policy: meaningful information remains copyable;
+   interactive controls are not accidental text-selection targets. */
+
+/* Page headings, summaries, statistics, candidate data and empty-state guidance. */
+.fb-admin-body .match-wrap .match-index-heading,
+.fb-admin-body .match-wrap .match-index-heading > div,
+.fb-admin-body .match-wrap .match-index-heading h1,
+.fb-admin-body .match-wrap .match-index-heading p,
+.fb-admin-body .match-wrap .match-stats,
+.fb-admin-body .match-wrap .match-stat,
+.fb-admin-body .match-wrap .match-panel-top,
+.fb-admin-body .match-wrap .match-list-title,
+.fb-admin-body .match-wrap .match-list-title *,
+.fb-admin-body .match-wrap .match-guidance,
+.fb-admin-body .match-wrap .match-table,
+.fb-admin-body .match-wrap .match-table th,
+.fb-admin-body .match-wrap .match-table td,
+.fb-admin-body .match-wrap .match-table td *,
+.fb-admin-body .match-wrap .match-empty,
+.fb-admin-body .match-wrap .match-empty *,
+.fb-admin-body .match-wrap .match-pagination,
+.fb-admin-body .match-wrap .match-pagination *,
+.fb-admin-body .match-wrap .match-generation-hint,
+.fb-admin-body .match-wrap .fb-settings-toast-copy,
+.fb-admin-body .match-wrap .fb-settings-toast-copy *,
+.fb-admin-body .match-wrap .match-flash,
+.fb-admin-body #fb-match-confirm h2,
+.fb-admin-body #fb-match-confirm p {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Buttons, links, navigation and action-only areas are not text-copy targets. */
+.fb-admin-body .match-wrap a,
+.fb-admin-body .match-wrap a *,
+.fb-admin-body .match-wrap button,
+.fb-admin-body .match-wrap button *,
+.fb-admin-body .match-wrap [role="button"],
+.fb-admin-body .match-wrap [role="button"] *,
+.fb-admin-body #fb-match-confirm button,
+.fb-admin-body #fb-match-confirm button *,
+.fb-admin-body .fb-topbar a,
+.fb-admin-body .fb-topbar a *,
+.fb-admin-body .fb-topbar button,
+.fb-admin-body .fb-topbar button *,
+.fb-admin-body .fb-sidebar a,
+.fb-admin-body .fb-sidebar a *,
+.fb-admin-body .fb-sidebar button,
+.fb-admin-body .fb-sidebar button *,
+.fb-admin-body .fb-footer a,
+.fb-admin-body .fb-footer a * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Search and filter values remain selectable/editable. */
+.fb-admin-body .match-wrap input,
+.fb-admin-body .match-wrap select,
+.fb-admin-body .match-wrap textarea,
+.fb-admin-body .match-wrap [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* The action column contains navigation only; candidate information stays copyable. */
+.fb-admin-body .match-wrap .match-table td[data-label="Aksi"],
+.fb-admin-body .match-wrap .match-table td[data-label="Aksi"] * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Confirmation copy and notification message remain copyable; close/action buttons do not. */
+.fb-admin-body #fb-match-confirm form,
+.fb-admin-body #fb-match-confirm form * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+.fb-admin-body #fb-match-confirm h2,
+.fb-admin-body #fb-match-confirm p {
+    -webkit-user-select: text;
+    user-select: text;
+}

@@ -19,7 +19,7 @@
     <script src="{{ asset('js/pages/auth/admin-tab-login.js') }}"></script>
     @include('partials.findback-brand-theme')
     <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
-    <link rel="stylesheet" href="{{ asset('css/auth/auth-consistency.css') }}?v=20261202-auth-foto-adaptif-v2">
+    <link rel="stylesheet" href="{{ asset('css/auth/auth-consistency.css') }}?v=20261205-selective-text-v1">
     <link rel="stylesheet" href="{{ asset('css/auth/auth-back-arrow.css') }}?v=20261202-back-arrow-corner-v2">
     <link rel="stylesheet" href="{{ asset('css/auth/auth-mobile-focus-blur.css') }}?v=20261202-focus-blur-v1">
 </head>

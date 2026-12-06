@@ -1459,3 +1459,55 @@
         margin-top: 6px !important;
     }
 }
+
+
+/* V3: selective text selection for login and register pages.
+   Informational copy remains selectable; interactive/decorative controls do not.
+   Inputs and textareas are intentionally excluded so users can edit/copy their values.
+*/
+.fb-auth-page .fb-auth-back,
+.fb-auth-page .fb-auth-back *,
+.fb-auth-page .fb-auth-back-mobile-corner,
+.fb-auth-page .fb-auth-back-mobile-corner *,
+.fb-auth-page button,
+.fb-auth-page button *,
+.fb-auth-page a,
+.fb-auth-page a *,
+.fb-auth-page .fb-login-visual__top,
+.fb-auth-page .fb-login-visual__top *,
+.fb-auth-page .fb-register-desktop-brand,
+.fb-auth-page .fb-register-desktop-brand *,
+.fb-auth-page .fb-login-mobile-brand,
+.fb-auth-page .fb-login-mobile-brand *,
+.fb-auth-page .fb-auth-input-icon,
+.fb-auth-page .fb-auth-password-toggle,
+.fb-auth-page .fb-register-desktop-divider {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Keep headings, explanations, labels, validation messages and footnotes copyable. */
+.fb-auth-page .fb-auth-heading,
+.fb-auth-page .fb-auth-heading *,
+.fb-auth-page .fb-auth-field > label,
+.fb-auth-page .fb-auth-error,
+.fb-auth-page .fb-auth-alert,
+.fb-auth-page .fb-auth-switch,
+.fb-auth-page .fb-auth-footnote,
+.fb-auth-page .fb-login-visual__message,
+.fb-auth-page .fb-login-visual__message *,
+.fb-auth-page .fb-register-desktop-message,
+.fb-auth-page .fb-register-desktop-message * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+
+/* Final precedence: links and buttons remain non-selectable, including inside copy blocks. */
+.fb-auth-page a,
+.fb-auth-page a *,
+.fb-auth-page button,
+.fb-auth-page button * {
+    -webkit-user-select: none;
+    user-select: none;
+}

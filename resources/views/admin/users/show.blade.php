@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ asset('css/pages/admin/detail-back.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/account-detail-layout.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/account-profile-photo.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/users-selective-text.css') }}?v=20261206-1">
 @endsection
 
 @section('content')

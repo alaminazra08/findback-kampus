@@ -1,0 +1,681 @@
+/* FindBack — Matching Smart Cards V1.1
+ * Strictly mobile-scoped. Desktop layout and controls remain owned by existing stylesheets.
+ */
+.match-wrap .match-score-track { display: none; }
+
+@media (max-width: 700px) {
+    /* Search and filter controls: consistent mobile control language. */
+    .match-wrap .match-filters > input,
+    .match-wrap .match-filters > select,
+    .match-wrap .match-filters > button,
+    .match-wrap .match-filters > .match-reset-curved {
+        box-sizing: border-box;
+        min-height: 49px;
+        border: 1px solid #eadde3;
+        border-radius: 13px;
+        background-color: #fff;
+        color: #422d39;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.3;
+        box-shadow: 0 2px 8px rgba(65, 20, 42, .025);
+        transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+    .match-wrap .match-filters > input {
+        padding: 0 16px 0 44px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238b6c7b' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: 15px center;
+        background-size: 18px;
+    }
+    .match-wrap .match-filters > select { padding: 0 38px 0 15px; }
+    .match-wrap .match-filters > input:focus,
+    .match-wrap .match-filters > select:focus {
+        outline: none;
+        border-color: #b66b89;
+        box-shadow: 0 0 0 3px rgba(151, 28, 76, .10);
+    }
+    .match-wrap .match-filters > input::placeholder { color: #9b8992; opacity: 1; }
+    .match-wrap .match-filters > button,
+    .match-wrap .match-filters > .match-reset-curved {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font-weight: 750;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .match-wrap .match-filters > button {
+        background: #850c2d;
+        border-color: #850c2d;
+        color: #fff;
+        box-shadow: 0 6px 15px rgba(133, 12, 45, .12);
+    }
+    .match-wrap .match-filters > button:hover { background: #700923; border-color: #700923; }
+    .match-wrap .match-filters > .match-reset-curved { background: #fff; color: #85113b; }
+    .match-wrap .match-filters > .match-reset-curved:hover { background: #fff7fa; border-color: #d7afbf; }
+    .match-wrap .match-filters > button:focus-visible,
+    .match-wrap .match-filters > .match-reset-curved:focus-visible {
+        outline: 3px solid #e6b7c9;
+        outline-offset: 2px;
+    }
+    .match-wrap .match-score-wrap { display: grid; grid-template-columns: auto minmax(75px, 1fr); align-items: center; gap: 10px; width: 100%; }
+    .match-wrap .match-score-track {
+        display: block;
+        width: 100%;
+        height: 6px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #f3dfe7;
+    }
+    .match-wrap .match-score-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #a91b50, #7e0c35);
+    }
+    .match-wrap .match-pill { display: inline-flex; align-items: center; justify-content: center; white-space: normal; text-align: center; }
+
+    .match-wrap,
+    .match-wrap .match-panel,
+    .match-wrap .match-panel-top,
+    .match-wrap .match-table-scroll { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+    .match-wrap .match-panel { overflow: hidden; }
+    .match-wrap .match-panel-top { padding: 20px 16px 18px; gap: 15px; }
+    .match-wrap .match-panel-top h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+    .match-wrap .match-panel-top p { margin: 0; font-size: 12px; line-height: 1.55; color: #897783; }
+
+    .match-wrap .match-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+    }
+    .match-wrap .match-filters > input,
+    .match-wrap .match-filters > select {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        min-height: 49px;
+        font-size: 13px;
+    }
+    .match-wrap .match-filters > button,
+    .match-wrap .match-filters > .match-reset-curved {
+        grid-column: auto;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 0 8px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+
+    .match-wrap .match-table-scroll { overflow: visible; padding: 0 12px 14px; }
+    .match-wrap .match-table { display: block; width: 100%; border: 0; border-collapse: separate; border-spacing: 0; }
+    .match-wrap .match-table thead { display: none; }
+    .match-wrap .match-table tbody { display: grid; gap: 13px; width: 100%; }
+    .match-wrap .match-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0;
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px 14px;
+        border: 1px solid #eee0e6;
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: 0 5px 16px rgba(58, 19, 39, .045);
+        box-sizing: border-box;
+    }
+    .match-wrap .match-table tbody tr:hover { background: #fff; }
+    .match-wrap .match-table tbody td {
+        display: block;
+        min-width: 0;
+        width: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    /* Card header: matching number + status badge. */
+    .match-wrap .match-table tbody td:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        padding: 3px 8px 11px 0;
+        color: #4b2638;
+        font-size: 13px;
+        font-weight: 800;
+    }
+    .match-wrap .match-table tbody td:nth-child(1)::before {
+        content: "PENCOCOKAN  #";
+        display: inline;
+        margin-right: 4px;
+        color: #9a8490;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .65px;
+    }
+    .match-wrap .match-table tbody td:nth-child(5) {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        padding: 0 0 9px 8px;
+        text-align: right;
+    }
+    .match-wrap .match-table tbody td:nth-child(5)::before { display: none; }
+    .match-wrap .match-table .match-pill {
+        max-width: 155px;
+        min-height: 27px;
+        padding: 6px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        line-height: 1.25;
+        font-weight: 750;
+    }
+
+    /* Lost and found items are separated into readable sections. */
+    .match-wrap .match-table tbody td:nth-child(2),
+    .match-wrap .match-table tbody td:nth-child(3) {
+        grid-column: 1 / -1;
+        padding: 12px 0;
+        border-top: 1px solid #f1e8ec;
+    }
+    .match-wrap .match-table tbody td:nth-child(2)::before,
+    .match-wrap .match-table tbody td:nth-child(3)::before {
+        display: block;
+        margin: 0 0 7px;
+        color: #98838e;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .75px;
+        text-transform: uppercase;
+    }
+    .match-wrap .match-table tbody td:nth-child(2)::before { content: "BARANG HILANG"; }
+    .match-wrap .match-table tbody td:nth-child(3)::before { content: "BARANG DITEMUKAN"; }
+    .match-wrap .match-table .match-item-cell,
+    .match-wrap .match-table .match-item-cell > div {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-width: 0;
+        width: 100%;
+        text-align: left;
+    }
+    .match-wrap .match-table .match-item-cell strong {
+        color: #402334;
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 800;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    .match-wrap .match-table .match-item-cell small {
+        margin-top: 3px;
+        color: #8f7e88;
+        font-size: 12px;
+        line-height: 1.45;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    /* Similarity score gets a compact visual meter. */
+    .match-wrap .match-table tbody td:nth-child(4) {
+        grid-column: 1 / -1;
+        padding: 12px 12px 13px;
+        border-top: 1px solid #f1e8ec;
+        border-radius: 11px;
+        background: #fff7fa;
+    }
+    .match-wrap .match-table tbody td:nth-child(4)::before {
+        content: "SKOR KEMIRIPAN";
+        display: block;
+        margin: 0 0 6px;
+        color: #8e7581;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .75px;
+    }
+    .match-wrap .match-score-wrap { display: grid; grid-template-columns: auto minmax(75px, 1fr); align-items: center; gap: 10px; width: 100%; }
+    .match-wrap .match-score {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #85113b;
+        font-size: 19px;
+        font-weight: 850;
+        line-height: 1.2;
+    }
+    .match-wrap .match-score-track { display: block; }
+
+    /* Detail action is easy to tap and visually consistent with other pages. */
+    .match-wrap .match-table tbody td:nth-child(6) {
+        grid-column: 1 / -1;
+        padding-top: 12px;
+    }
+    .match-wrap .match-table tbody td:nth-child(6)::before { display: none; }
+    .match-wrap .match-table .match-detail-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        min-height: 45px;
+        margin: 0;
+        padding: 0 12px;
+        border: 1px solid #e7cbd6;
+        border-radius: 12px;
+        background: #fff;
+        color: #850c36;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+    .match-wrap .match-table .match-detail-link:hover { background: #fff7fa; border-color: #d7aabd; }
+
+    .match-wrap .match-empty { grid-column: 1 / -1; padding: 28px 15px !important; text-align: center !important; }
+    .match-wrap .match-pagination { padding: 13px 16px; }
+}
+
+
+@media (max-width: 380px) {
+    .match-wrap .match-filters { gap: 8px; }
+    .match-wrap .match-filters > button,
+    .match-wrap .match-filters > .match-reset-curved { font-size: 11px; gap: 6px; }
+    .match-wrap .match-table tbody tr { padding-inline: 12px; }
+    .match-wrap .match-table .match-pill { max-width: 128px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-wrap .match-filters > input,
+    .match-wrap .match-filters > select,
+    .match-wrap .match-filters > button,
+    .match-wrap .match-filters > .match-reset-curved { transition: none; }
+}
+
+
+/* FINDBACK_MATCHING_MOBILE_POLISH_V3
+   Mobile-only visual refinement. Desktop/tablet layout and matching logic untouched. */
+@media (max-width: 700px) {
+    .match-wrap .match-table tbody tr {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-areas:
+            "number status"
+            "lost lost"
+            "found found"
+            "score score"
+            "action action";
+        align-items: center;
+        padding: 14px 14px 13px;
+        gap: 0;
+    }
+    .match-wrap .match-table tbody td:nth-child(1) {
+        grid-area: number !important;
+        padding: 2px 8px 12px 0 !important;
+        align-self: center;
+    }
+    .match-wrap .match-table tbody td:nth-child(5) {
+        grid-area: status !important;
+        justify-self: end;
+        align-self: center;
+        padding: 0 0 10px 8px !important;
+        text-align: right;
+    }
+    .match-wrap .match-table tbody td:nth-child(2) {
+        grid-area: lost !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(3) {
+        grid-area: found !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(4) {
+        grid-area: score !important;
+        margin-top: 2px;
+        padding: 12px 13px !important;
+        border: 0;
+        border-radius: 13px;
+        background: #fff5f9;
+    }
+    .match-wrap .match-table tbody td:nth-child(6) {
+        grid-area: action !important;
+        padding-top: 12px !important;
+    }
+
+    /* Visual item rows: soft icon tile + readable item details. */
+    .match-wrap .match-table tbody td:nth-child(2),
+    .match-wrap .match-table tbody td:nth-child(3) {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 0 !important;
+        border-top: 1px solid #f0e5ea;
+    }
+    .match-wrap .match-table tbody td:nth-child(2)::before,
+    .match-wrap .match-table tbody td:nth-child(3)::before {
+        margin-bottom: 9px;
+    }
+    .match-wrap .match-table .match-item-cell {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 13px;
+        width: 100%;
+        text-align: left !important;
+    }
+    .match-wrap .match-table .match-item-cell::before {
+        content: "";
+        display: block;
+        flex: 0 0 58px;
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        background-color: #fbeaf1;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 29px 29px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2395113e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8.5 12 4l7 4.5-7 4.5-7-4.5Z'/%3E%3Cpath d='m5 12 7 4.5 7-4.5M5 15.5 12 20l7-4.5'/%3E%3C/svg%3E");
+    }
+    .match-wrap .match-table .match-item-cell > div {
+        display: flex !important;
+        flex: 1 1 auto;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center;
+        min-width: 0;
+        width: auto !important;
+        text-align: left !important;
+    }
+    .match-wrap .match-table .match-item-cell strong {
+        font-size: 15px !important;
+        font-weight: 800;
+        text-align: left !important;
+    }
+    .match-wrap .match-table .match-item-cell small {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 5px !important;
+        text-align: left !important;
+    }
+    .match-wrap .match-table .match-item-cell small::before {
+        content: "";
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        flex: 0 0 13px;
+        background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f7e88' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+    }
+
+    /* Stronger score hierarchy and full-width primary action. */
+    .match-wrap .match-table tbody td:nth-child(4)::before {
+        display: inline-block;
+        margin: 0;
+        font-size: 10px;
+        letter-spacing: .55px;
+    }
+    .match-wrap .match-score-wrap {
+        grid-template-columns: auto minmax(65px, 1fr);
+        gap: 11px;
+        margin-top: 7px;
+    }
+    .match-wrap .match-table .match-score {
+        font-size: 23px !important;
+        font-weight: 850;
+    }
+    .match-wrap .match-score-track {
+        height: 9px !important;
+        border-radius: 99px;
+        background: #efd5df !important;
+    }
+    .match-wrap .match-score-fill {
+        background: linear-gradient(90deg, #b51c55, #810d39) !important;
+    }
+    .match-wrap .match-table .match-detail-link {
+        min-height: 50px !important;
+        border: 0 !important;
+        border-radius: 13px !important;
+        background: linear-gradient(105deg, #a51649, #810d39) !important;
+        color: #fff !important;
+        font-size: 14px !important;
+        box-shadow: 0 7px 16px rgba(129, 13, 57, .14);
+    }
+    .match-wrap .match-table .match-detail-link svg {
+        width: 19px;
+        height: 19px;
+    }
+    .match-wrap .match-table .match-pill {
+        max-width: 165px;
+        min-height: 28px;
+        padding: 6px 10px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+}
+@media (max-width: 380px) {
+    .match-wrap .match-table .match-item-cell::before {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+    }
+    .match-wrap .match-table .match-pill { max-width: 142px; }
+}
+
+
+/* FINDBACK_MATCHING_MOBILE_POLISH_V4
+   Compact card layout: status in header, full-width detail action.
+   Mobile only; no data, routes, controllers or matching logic changed. */
+@media (max-width: 700px) {
+    .match-wrap .match-table tbody tr {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-rows: auto auto auto auto auto !important;
+        align-items: center;
+        row-gap: 0 !important;
+        padding: 13px 13px 12px !important;
+    }
+
+    /* Header: match number on the left, status on the right. */
+    .match-wrap .match-table tbody td:nth-child(1) {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        align-self: center !important;
+        padding: 2px 5px 10px 0 !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(5) {
+        display: block !important;
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        justify-self: end !important;
+        align-self: center !important;
+        padding: 0 0 9px 4px !important;
+        text-align: right !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(5) .match-pill {
+        display: inline-flex !important;
+        max-width: 145px !important;
+        min-height: 26px !important;
+        padding: 5px 9px !important;
+        font-size: 9px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Compact item sections. */
+    .match-wrap .match-table tbody td:nth-child(2) {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        padding: 9px 0 !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(3) {
+        grid-column: 1 / -1 !important;
+        grid-row: 3 !important;
+        padding: 9px 0 !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(2)::before,
+    .match-wrap .match-table tbody td:nth-child(3)::before {
+        margin-bottom: 6px !important;
+    }
+    .match-wrap .match-table .match-item-cell::before {
+        flex-basis: 52px !important;
+        width: 52px !important;
+        height: 52px !important;
+        border-radius: 12px !important;
+        background-size: 25px 25px !important;
+    }
+
+    /* Score panel. */
+    .match-wrap .match-table tbody td:nth-child(4) {
+        grid-column: 1 / -1 !important;
+        grid-row: 4 !important;
+        margin-top: 5px !important;
+        padding: 10px 12px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(4)::before {
+        margin-bottom: 5px !important;
+    }
+    .match-wrap .match-table .match-score {
+        font-size: 22px !important;
+    }
+
+    /* Primary action spans the complete card width. */
+    .match-wrap .match-table tbody td:nth-child(6) {
+        grid-column: 1 / -1 !important;
+        grid-row: 5 !important;
+        width: 100% !important;
+        padding-top: 10px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(6) .match-detail-link {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        min-height: 48px !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: linear-gradient(105deg, #a51649, #810d39) !important;
+        color: #fff !important;
+        box-shadow: 0 6px 14px rgba(129, 13, 57, .13);
+        font-size: 13px !important;
+    }
+}
+@media (max-width: 380px) {
+    .match-wrap .match-table tbody td:nth-child(5) .match-pill {
+        max-width: 125px !important;
+        font-size: 8px !important;
+    }
+}
+
+
+/* FINDBACK_MATCHING_MOBILE_POLISH_V5
+   Number label without hash; outline detail action to match item-list pages. */
+@media (max-width: 700px) {
+    .match-wrap .match-table tbody td:nth-child(1)::before {
+        content: "PENCOCOKAN";
+        margin-right: 6px;
+    }
+
+    .match-wrap .match-table tbody td:nth-child(6) .match-detail-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 9px !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        min-height: 48px !important;
+        padding: 0 14px !important;
+        border: 1px solid #e7cbd6 !important;
+        border-radius: 12px !important;
+        background: #fff !important;
+        color: #85113b !important;
+        box-shadow: none !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        text-decoration: none !important;
+        transition: color .18s ease, background-color .18s ease,
+                    border-color .18s ease, box-shadow .18s ease;
+    }
+    .match-wrap .match-table tbody td:nth-child(6) .match-detail-link svg {
+        color: currentColor !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(6) .match-detail-link:hover,
+    .match-wrap .match-table tbody td:nth-child(6) .match-detail-link:focus-visible {
+        border-color: #85113b !important;
+        background: #85113b !important;
+        color: #fff !important;
+        box-shadow: 0 5px 13px rgba(133, 17, 59, .14) !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(6) .match-detail-link:focus-visible {
+        outline: 3px solid #e9bfd0;
+        outline-offset: 2px;
+    }
+}
+
+
+/* FINDBACK_MATCHING_MOBILE_POLISH_V6
+   Tighten match number/header and remove redundant separators. */
+@media (max-width: 700px) {
+    /* Keep the label and ID together on the left; status remains on the right. */
+    .match-wrap .match-table tbody td:nth-child(1) {
+        display: block !important;
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        justify-self: start !important;
+        align-self: center !important;
+        width: auto !important;
+        padding: 2px 4px 9px 0 !important;
+        text-align: left !important;
+        white-space: nowrap;
+        border: 0 !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(1)::before {
+        content: "PENCOCOKAN" !important;
+        display: inline !important;
+        margin: 0 5px 0 0 !important;
+        color: #95818b !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: .55px !important;
+        vertical-align: baseline;
+    }
+    .match-wrap .match-table tbody td:nth-child(5) {
+        border: 0 !important;
+        padding-bottom: 9px !important;
+    }
+
+    /* One clean divider between the two item sections only. */
+    .match-wrap .match-table tbody td:nth-child(2) {
+        border-top: 0 !important;
+        padding-top: 8px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(3) {
+        border-top: 1px solid #f0e5ea !important;
+        padding-top: 10px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(4) {
+        border-top: 0 !important;
+        margin-top: 5px !important;
+        padding-top: 10px !important;
+    }
+
+    /* Reduce excess vertical space without shrinking touch targets. */
+    .match-wrap .match-table tbody td:nth-child(2)::before,
+    .match-wrap .match-table tbody td:nth-child(3)::before {
+        margin-bottom: 5px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(6) {
+        padding-top: 10px !important;
+    }
+}
+@media (max-width: 380px) {
+    .match-wrap .match-table tbody td:nth-child(1)::before {
+        font-size: 8px !important;
+        letter-spacing: .35px !important;
+    }
+}

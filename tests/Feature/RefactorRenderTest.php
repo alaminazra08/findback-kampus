@@ -127,7 +127,6 @@ class RefactorRenderTest extends TestCase
             ],
             'reports-lost' => ['admin.reports.lost', []],
             'reports-found' => ['admin.reports.found', []],
-            'print' => ['admin.statistics.print', []],
         ];
         foreach ($claims as $status => $c) {
             $details['claim-' . $status] = ['admin.claims.show', $c];

@@ -1,0 +1,112 @@
+/*
+ * FindBack Matching Header V5
+ * Aligns the active matching header with the Laporan Barang header pattern.
+ * Desktop: title/description on the left, fixed-width primary action on the right.
+ * Mobile: title, description, then a full-width primary action.
+ * No matching, scoring, synchronization, or decision logic is changed.
+ */
+
+.match-wrap.is-active > .match-index-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 20px !important;
+    margin: 0 0 24px !important;
+}
+
+.match-wrap.is-active > .match-index-heading > div:first-child {
+    flex: 1 1 auto !important;
+    min-width: 0;
+}
+
+.match-wrap.is-active > .match-index-heading > .match-primary-action {
+    display: flex !important;
+    flex: 0 0 12rem !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: 12rem !important;
+    min-width: 0;
+    max-width: 100%;
+    gap: 0 !important;
+    margin: 0 !important;
+}
+
+.match-wrap.is-active > .match-index-heading > .match-primary-action > .fb-admin-header-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 3.25rem !important;
+    margin: 0 !important;
+    padding: .625rem 1rem !important;
+    border: 1px solid #8e123d !important;
+    border-radius: .8125rem !important;
+    background: linear-gradient(135deg, #981542, #790d35) !important;
+    color: #fff !important;
+    box-shadow: 0 9px 22px rgb(121 13 53 / 16%) !important;
+    font-family: inherit;
+    font-size: .8125rem !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    text-align: center;
+    white-space: normal;
+    gap: .5rem;
+}
+
+.match-wrap.is-active > .match-index-heading > .match-primary-action > .fb-admin-header-action .match-action-svg {
+    display: block;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: 0 0 1.125rem;
+}
+
+.match-wrap.is-active > .match-index-heading > .match-primary-action > .fb-admin-header-action:focus-visible {
+    outline: 3px solid rgb(152 21 66 / 24%);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .match-wrap.is-active > .match-index-heading > .match-primary-action > .fb-admin-header-action:hover {
+        background: #680923 !important;
+        box-shadow: 0 12px 24px rgb(121 13 53 / 22%) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .match-wrap.is-active > .match-index-heading {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 14px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .match-wrap.is-active > .match-index-heading > div:first-child {
+        flex: 0 1 auto !important;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .match-wrap.is-active > .match-index-heading > .match-primary-action {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: none;
+        align-self: stretch !important;
+    }
+
+    .match-wrap.is-active > .match-index-heading > .match-primary-action > .fb-admin-header-action {
+        width: 100% !important;
+        min-height: 3.25rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-wrap.is-active > .match-index-heading > .match-primary-action > .fb-admin-header-action {
+        transition: none !important;
+    }
+}

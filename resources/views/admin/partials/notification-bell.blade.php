@@ -1,9 +1,7 @@
 @php
     $adminNotifications = auth()->user()->notifications()->latest()->orderByDesc('id')->limit(4)->get();
-    $links = \App\Http\Controllers\Admin\NotificationController::destinations(
-        $adminNotifications->filter(fn ($notification) => $notification->read_at !== null)
-    );
     $unreadCount = auth()->user()->unreadNotifications()->count();
+    $adminNotificationDestinations = \App\Http\Controllers\Admin\NotificationController::destinations($adminNotifications);
     $claimChatUnread = \App\Models\ChatMessage::query()
         ->whereNull('read_at')
         ->whereNull('recalled_at')
@@ -39,13 +37,14 @@
         @else
             <ul class="fb-notif-list fb-notice-preview-list">
                 @foreach ($adminNotifications as $notification)
-                    <li data-notification-id="{{ $notification->id }}" data-category="{{ $notification->data['category'] ?? '' }}"
+                    <li data-notification-id="{{ $notification->id }}"
+                        data-category="{{ $notification->data['category'] ?? '' }}"
+                        data-destination="{{ $adminNotificationDestinations[$notification->id] ?? route('admin.dashboard') }}"
                         class="fb-notif-item fb-notice-preview-row {{ $notification->read_at ? '' : 'is-unread' }}">
-                        @if (!$notification->read_at)
                             <form class="fb-notice-preview-row-form" method="POST" action="{{ route('admin.notifications.read', $notification->id) }}">
                                 @csrf @method('PATCH')
                                 <button class="fb-notice-preview-row-button" type="submit"
-                                    aria-label="Tandai dibaca dan buka: {{ \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Notifikasi') }}">
+                                    aria-label="Buka notifikasi: {{ \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Notifikasi') }}">
                                     <span class="fb-notif-dot" aria-hidden="true"></span>
                                     <span class="fb-notif-content fb-notice-preview-copy">
                                         <strong>{{ \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Pemberitahuan FindBack') }}</strong>
@@ -54,16 +53,7 @@
                                     </span>
                                 </button>
                             </form>
-                        @else
-                            <a class="fb-notice-preview-row-link" href="{{ $links[$notification->id] }}" aria-label="Buka notifikasi: {{ \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Notifikasi') }}">
-                                <span class="fb-notif-dot" aria-hidden="true"></span>
-                                <span class="fb-notif-content fb-notice-preview-copy">
-                                    <strong>{{ \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Pemberitahuan FindBack') }}</strong>
-                                    <span class="fb-notice-preview-message">{{ \App\Support\WorkflowStatus::notificationText($notification->data['message'] ?? 'Ada pembaruan baru.') }}</span>
-                                    <time datetime="{{ $notification->created_at->toIso8601String() }}">{{ $notification->created_at->diffForHumans() }}</time>
-                                </span>
-                            </a>
-                        @endif
+
                     </li>
                 @endforeach
             </ul>

@@ -1,0 +1,84 @@
+/* Distinct archive state; keeps the existing FindBack desktop/mobile design system. */
+.match-wrap.is-archive .match-heading {
+    align-items: flex-start;
+}
+
+.match-wrap.is-archive .match-heading > div:first-child {
+    flex: 1 1 620px;
+    min-width: 0;
+}
+
+.match-wrap.is-archive .match-heading > div:first-child > p:last-child {
+    max-width: 850px;
+    line-height: 1.7;
+}
+
+.match-wrap.is-archive .fb-admin-header-actions {
+    flex: 0 1 270px;
+    width: 100%;
+    max-width: 270px;
+}
+
+.match-wrap .match-archive-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    line-height: 1.35;
+}
+
+.match-wrap .match-archive-back:hover {
+    color: #751a3e;
+    border-color: #d9aabd;
+    background: #fff7fa;
+}
+
+.match-wrap .match-archive-banner {
+    margin-bottom: 18px;
+}
+
+.match-wrap.is-archive .match-panel-top {
+    align-items: flex-end;
+}
+
+@media (max-width: 760px) {
+    .match-wrap.is-archive .match-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .match-wrap.is-archive .match-heading > div:first-child {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .match-wrap.is-archive .fb-admin-header-actions {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+    }
+
+    .match-wrap .match-archive-back {
+        min-height: 46px;
+        width: 100%;
+    }
+
+    .match-wrap .match-archive-banner {
+        padding: 12px 13px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-wrap .match-archive-back {
+        transition: none !important;
+    }
+}

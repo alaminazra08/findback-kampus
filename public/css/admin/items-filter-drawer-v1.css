@@ -1,0 +1,329 @@
+/*
+ * FindBack Admin > Laporan Barang
+ * Search clear control + collapsible filter panel.
+ * Desktop keeps the existing horizontal filter layout; mobile gets a compact,
+ * tap-friendly filter disclosure without native select overflow.
+ */
+.fb-items-page .fb-items-filter-v1 {
+    position: relative;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-search-wrap {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-search-wrap > .fb-items-search {
+    width: 100%;
+    min-width: 0;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-search-clear {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: #f8edf1;
+    color: #86143f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-search-clear[hidden] {
+    display: none !important;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-search-clear svg {
+    width: 14px;
+    height: 14px;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-search input {
+    padding-right: 42px !important;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle {
+    display: none;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-filter-panel {
+    display: contents;
+}
+.fb-items-page .fb-items-filter-v1 .fb-items-filter-actions {
+    display: contents;
+}
+.fb-items-page .fb-items-active-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -3px 0 15px;
+    min-width: 0;
+}
+.fb-items-page .fb-items-active-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 0;
+}
+.fb-items-page .fb-items-active-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 29px;
+    padding: 5px 11px;
+    border: 1px solid #f0d4df;
+    border-radius: 999px;
+    background: #fff3f7;
+    color: #86143f;
+    font-size: 11px;
+    font-weight: 750;
+}
+.fb-items-page .fb-items-clear-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    color: #86143f;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.fb-items-page .fb-items-clear-all svg {
+    width: 15px;
+    height: 15px;
+}
+.fb-items-page .fb-items-clear-all:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .fb-main .fb-items-page .fb-items-panel form.fb-items-filter-v1 {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+        margin: 17px 0 13px !important;
+        width: 100% !important;
+    }
+    .fb-main .fb-items-page .fb-items-panel form.fb-items-filter-v1 > .fb-items-search-wrap {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+    }
+    .fb-items-page .fb-items-filter-v1 .fb-items-search,
+    .fb-items-page .fb-items-filter-v1 .fb-items-search input {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 46px !important;
+        box-sizing: border-box !important;
+    }
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle {
+        display: flex !important;
+        position: relative;
+        width: 100% !important;
+        min-height: 54px !important;
+        padding: 10px 42px 10px 13px !important;
+        border: 1px solid #f0d8e2 !important;
+        border-radius: 13px !important;
+        background: linear-gradient(110deg, #fff5f8, #fff 75%) !important;
+        color: #4a1a30 !important;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3px;
+        text-align: left;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+    .fb-items-page .fb-items-filter-toggle-main {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+    .fb-items-page .fb-items-filter-toggle-main svg {
+        width: 17px;
+        height: 17px;
+        color: #8b1644;
+    }
+    .fb-items-page .fb-items-filter-toggle-meta {
+        color: #927985;
+        font-size: 10px;
+        line-height: 1.3;
+        padding-left: 25px;
+    }
+    .fb-items-page .fb-items-filter-chevron {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        color: #8b1644;
+        transform: translateY(-50%);
+        transition: transform .2s ease;
+    }
+    .fb-items-page .fb-items-filter-toggle[aria-expanded="true"] .fb-items-filter-chevron {
+        transform: translateY(-50%) rotate(180deg);
+    }
+    .fb-items-page .fb-items-filter-panel {
+        display: none !important;
+        grid-column: 1 / -1 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 11px !important;
+        padding: 13px !important;
+        border: 1px solid #eee0e7;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 22px rgba(73, 18, 42, .055);
+    }
+    .fb-items-page .fb-items-filter-panel.is-open {
+        display: grid !important;
+        animation: fbFilterReveal .18s ease-out;
+    }
+    .fb-items-page .fb-items-filter-panel > .fb-v20-field {
+        display: grid !important;
+        grid-column: 1 / -1 !important;
+        gap: 6px;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    .fb-items-page .fb-items-filter-panel > .fb-v20-field > span {
+        font-size: 10.5px !important;
+        font-weight: 750 !important;
+        color: #806a76 !important;
+    }
+    .fb-items-page .fb-items-filter-panel select {
+        height: 45px !important;
+        min-height: 45px !important;
+        width: 100% !important;
+        border-radius: 10px !important;
+        font-size: 12px !important;
+        padding: 0 11px !important;
+        background-color: #fff !important;
+    }
+    .fb-items-page .fb-items-filter-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+        width: 100% !important;
+        margin-top: 3px;
+    }
+    .fb-items-page .fb-items-filter-actions > button,
+    .fb-items-page .fb-items-filter-actions > a {
+        display: inline-flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        height: 44px !important;
+        padding: 0 8px !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        border-radius: 10px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+    }
+    .fb-items-page .fb-items-active-filters {
+        align-items: flex-start;
+        margin: 0 0 13px;
+        padding: 0 1px;
+        gap: 8px;
+    }
+    .fb-items-page .fb-items-active-filter-list {
+        gap: 6px;
+    }
+    .fb-items-page .fb-items-active-chip {
+        min-height: 27px;
+        padding: 4px 9px;
+        font-size: 10px;
+    }
+    .fb-items-page .fb-items-clear-all {
+        min-height: 27px;
+        font-size: 10px;
+    }
+    .fb-items-page .fb-v24-filter-help {
+        margin-top: 7px !important;
+    }
+}
+@media (max-width: 380px) {
+    .fb-items-page .fb-items-filter-actions > button,
+    .fb-items-page .fb-items-filter-actions > a {
+        font-size: 10px !important;
+        gap: 4px !important;
+    }
+    .fb-items-page .fb-items-active-filters {
+        flex-wrap: wrap;
+    }
+}
+@keyframes fbFilterReveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fb-items-page .fb-items-filter-panel.is-open { animation: none; }
+    .fb-items-page .fb-items-filter-chevron { transition: none; }
+}
+
+
+/* V2 interaction fix: preserve desktop's original filter row; enable the
+   disclosure controls only on touch-sized layouts. */
+@media (min-width: 701px) {
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle,
+    .fb-items-page .fb-items-filter-v1 .fb-items-search-clear,
+    .fb-items-page .fb-items-active-filters {
+        display: none !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .fb-main .fb-items-page .fb-items-panel form.fb-items-filter-v1 {
+        position: relative !important;
+        isolation: isolate;
+        overflow: visible !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle {
+        position: relative !important;
+        z-index: 5 !important;
+        pointer-events: auto !important;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(134, 20, 63, .12);
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle *,
+    .fb-items-page .fb-items-filter-v1 .fb-items-search-clear * {
+        pointer-events: none;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-panel {
+        position: relative !important;
+        z-index: 4 !important;
+        pointer-events: auto !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-panel select,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-panel button,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-panel a {
+        pointer-events: auto !important;
+        touch-action: manipulation;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-search-clear {
+        display: inline-flex !important;
+        z-index: 6 !important;
+        pointer-events: auto !important;
+        touch-action: manipulation;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-search-clear[hidden] {
+        display: none !important;
+    }
+
+    .fb-items-page .fb-items-active-filters {
+        display: flex !important;
+    }
+}

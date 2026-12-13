@@ -17,8 +17,6 @@ class StatisticsController extends Controller
         $period = $this->period($request);
         $data = $this->reports->reportData($period);
 
-        // Halaman statistik menelusuri seluruh laporan pada periode terpilih,
-        // bukan hanya delapan baris pertama. Pagination menjaga halaman tetap ringan.
         $recentPaginator = $this->reports
             ->itemsForPeriod($period)
             ->select('id', 'title', 'type', 'status', 'location', 'created_at', 'photo_path')
@@ -31,30 +29,6 @@ class StatisticsController extends Controller
         $data['recentPaginator'] = $recentPaginator;
 
         return view('admin.statistics.index', $data);
-    }
-
-    public function printReport(Request $request)
-    {
-        $period = $this->period($request);
-        $data = $this->reports->reportData($period);
-        $data['reports'] = $this->reports
-            ->itemsForPeriod($period)
-            ->orderBy('created_at')
-            ->orderBy('id')
-            ->get();
-        $data['settings'] = \App\Support\AdminSettings::all();
-        $data['generatedAt'] = now()->timezone('Asia/Jakarta');
-        $data['periodLabel'] = [
-            '7' => '7 hari',
-            '30' => '30 hari',
-            '90' => '90 hari',
-            '365' => '365 hari (12 bulan)',
-            'all' => 'Semua data',
-        ][$period];
-        $data['since'] = $this->reports->since($period);
-        return response()
-            ->view('admin.statistics.print', $data)
-            ->header('Cache-Control', 'private, no-store');
     }
 
     public function downloadPdf(Request $request)
@@ -118,6 +92,7 @@ class StatisticsController extends Controller
             ->itemsForPeriod($period)
             ->where('status', 'verified')
             ->whereIn('type', ['lost', 'found']);
+
         // Barang yang telah mendapat pemilik tidak lagi diumumkan sebagai tersedia.
         $query->whereNotExists(function ($claims): void {
             $claims
@@ -135,28 +110,27 @@ class StatisticsController extends Controller
                 ->where('item_matches.status', 'confirmed')
                 ->whereIn('found.status', ['claimed', 'returned']);
         });
+
+        // Ambil hanya informasi publik. Foto laporan pengguna tidak dimasukkan ke PDF.
         $items = $query
-            ->select(['id', 'title', 'type', 'location', 'event_date', 'description', 'photo_path'])
-            // Kelompokkan semua barang hilang lebih dahulu, lalu barang ditemukan.
+            ->select(['id', 'title', 'type', 'location', 'event_date', 'description'])
             ->orderByRaw("CASE WHEN type = 'lost' THEN 0 WHEN type = 'found' THEN 1 ELSE 2 END")
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->get()
             ->map(function ($item) {
-                $item->board_photo = $this->boardPhotoData($item->photo_path);
+                $item->board_photo = null;
                 return $item;
             });
-        // Gabungkan barang hilang dan ditemukan dalam satu alur kartu.
-        // Query di atas sudah mengurutkan barang hilang lebih dahulu,
-        // lalu barang ditemukan; setiap halaman diisi maksimal 9 kartu (3x3).
-        // Dengan demikian, jenis berikutnya langsung mengisi ruang kosong
-        // setelah jenis sebelumnya tanpa membuat halaman terpisah.
-        $pages = $items->chunk(9)->map(function ($chunk) {
-            return ['items' => $chunk->values()];
-        })->values();
+
+        // Setiap elemen $pages langsung berupa kumpulan model laporan.
+        // Bentuk ini juga membuat pages->flatten(1) menghasilkan model laporan.
+        $pages = $items->chunk(6)->values();
+
         if ($pages->isEmpty()) {
-            $pages = collect([['items' => collect()]]);
+            $pages = collect([collect()]);
         }
+
         return Pdf::loadView('admin.statistics.board', [
             'pages' => $pages,
             'total' => $items->count(),
@@ -182,30 +156,7 @@ class StatisticsController extends Controller
     private function period(Request $request): string
     {
         $validated = $request->validate(['period' => ['nullable', 'in:7,30,90,365,all']]);
+
         return (string) ($validated['period'] ?? '30');
-    }
-
-    private function boardPhotoData(?string $photoPath): ?string
-    {
-        if (!$photoPath) {
-            return null;
-        }
-
-        $candidates = [
-            public_path(ltrim(str_replace('\\', '/', $photoPath), '/')),
-            public_path('storage/' . ltrim(str_replace('\\', '/', $photoPath), '/')),
-        ];
-
-        foreach ($candidates as $absolutePath) {
-            if (!is_file($absolutePath) || !is_readable($absolutePath)) {
-                continue;
-            }
-
-            $mime = mime_content_type($absolutePath) ?: 'image/jpeg';
-
-            return 'data:' . $mime . ';base64,' . base64_encode((string) file_get_contents($absolutePath));
-        }
-
-        return null;
     }
 }

@@ -1,7 +1,7 @@
 (() => {
     'use strict';
 
-    const { account, itemDetail, verificationDetail, matchingDetail, userDetail, claimDetail, ...routes } = document.currentScript.dataset;
+    const { account, itemDetail, verificationDetail, matchingDetail, userDetail, claimDetail, chatDetail, ...routes } = document.currentScript.dataset;
     const pages = new Map(Object.entries(routes).map(([page, href]) => [new URL(href).pathname, page]));
     const main = () => document.querySelector('main[data-fb-nav-page]');
     const menuLinks = '.fb-sidebar a.fb-nav-link[href]';
@@ -12,6 +12,7 @@
         { url: matchingDetail, page: 'match-detail', list: 'matching' },
         { url: userDetail, page: 'user-detail', list: 'users' },
         { url: claimDetail, page: 'claim-detail', list: 'claims' },
+        { url: chatDetail, page: 'chat-detail', list: 'chat' },
     ].map(({ url, page, list }) => ({
         prefix: new URL(url).pathname.slice(0, -'__item__'.length),
         page,
@@ -24,23 +25,69 @@
     const handled = url => url.origin === location.origin && !url.hash && pageFor(url.pathname) !== null;
     const position = () => ({ top: window.scrollY, left: window.scrollX });
     const pagePositions = new Map();
+    const statePrefix = 'findback:admin:page-state:' + (account || 'guest') + ':';
+    const filterKey = path => statePrefix + 'filters:' + path;
+    const positionKey = path => statePrefix + 'scroll:' + path;
+    function rememberPosition(path, value = position()) {
+        if (!path || !pages.has(path)) return;
+        pagePositions.set(path, value);
+        try { sessionStorage.setItem(positionKey(path), JSON.stringify(value)); } catch (_) {}
+    }
+    function recalledPosition(path) {
+        if (pagePositions.has(path)) return pagePositions.get(path);
+        try {
+            const value = JSON.parse(sessionStorage.getItem(positionKey(path)) || 'null');
+            if (value && Number.isFinite(value.top) && Number.isFinite(value.left)) {
+                pagePositions.set(path, value);
+                return value;
+            }
+        } catch (_) {}
+        return undefined;
+    }
+    let scrollSaveTimer;
+    addEventListener('scroll', () => {
+        clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = setTimeout(() => {
+            const path = new URL(displayed, location.href).pathname;
+            rememberPosition(path);
+        }, 140);
+    }, { passive: true });
     let displayed = location.href;
     const lastListUrls = new Map();
     let pending;
     let pendingUrl;
     let prefetched;
+    // Short-lived, per-tab HTML cache. This makes recently visited/prefetched
+    // admin pages feel instant without persisting authenticated HTML to storage.
+    const pageCache = new Map();
+    const PAGE_CACHE_TTL = 7000;
+    const PAGE_CACHE_LIMIT = 8;
+
+    function rememberPage(url, result) {
+        pageCache.delete(url.href);
+        pageCache.set(url.href, { result, until: Date.now() + PAGE_CACHE_TTL });
+        while (pageCache.size > PAGE_CACHE_LIMIT) pageCache.delete(pageCache.keys().next().value);
+    }
+
+    function clearPageCache() {
+        pageCache.clear();
+        prefetched?.controller.abort();
+        prefetched = null;
+    }
 
     function filters(url, save = false) {
         if (!handled(url) || !pages.has(url.pathname) || pageFor(url.pathname) === 'dashboard') return url;
-        const key = 'findback:admin:filters:' + account + ':' + url.pathname;
+        const key = filterKey(url.pathname);
         try {
-            if (save) {
+            if (save || url.search) {
                 const params = new URLSearchParams(url.search);
+                // Pagination belongs to the current visit, not the remembered filter.
                 params.delete('page');
                 if (params.size) sessionStorage.setItem(key, params.toString());
                 else sessionStorage.removeItem(key);
-            } else if (!url.search) {
-                url.search = sessionStorage.getItem(key) || '';
+            } else {
+                const remembered = sessionStorage.getItem(key) || '';
+                if (remembered) url.search = remembered;
             }
         } catch {
             // Navigation still works when session storage is unavailable.
@@ -48,26 +95,52 @@
         return url;
     }
 
-    async function load(url, signal) {
-        const response = await fetch(url, { signal, cache: 'no-store', headers: { Accept: 'text/html' } });
+    async function load(url, signal, priority = 'high') {
+        const cached = pageCache.get(url.href);
+        if (cached && cached.until > Date.now()) return cached.result;
+        if (cached) pageCache.delete(url.href);
+
+        const response = await fetch(url, {
+            signal,
+            cache: 'no-store',
+            priority,
+            headers: { Accept: 'text/html' },
+        });
         const destination = new URL(response.url);
         if (!response.ok || !handled(destination) || destination.pathname !== url.pathname ||
             !response.headers.get('content-type')?.includes('text/html')) {
             throw new Error('Unexpected navigation response');
         }
-        return { html: await response.text(), destination };
+        const result = { html: await response.text(), destination };
+        if (!signal.aborted) rememberPage(url, result);
+        return result;
     }
 
     function warm(event) {
         if (!main() || pending || navigator.connection?.saveData) return;
         const link = event.target.closest?.(entryLinks + ', main[data-fb-nav-page] a[href]');
         if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+
+        // Pagination is intentionally not prefetched on hover/focus. Moving the
+        // pointer across page numbers used to request several full HTML pages
+        // even when the user opened only one of them. Notification pagination
+        // has its own lightweight AJAX controller and must not trigger a second
+        // full-page request in parallel.
+        if (link.closest('.fb-pagination, [data-fb-pagination], .pagination, [aria-label*="Navigasi halaman"]')) return;
+
+        // Explicit native links bypass partial-page navigation so detail/reset
+        // actions still work when a client-side fetch or DOM swap cannot complete.
+        if (link.hasAttribute('data-fb-native-navigation')) return;
         const url = linkUrl(link);
-        if (!handled(url) || url.href === displayed || (prefetched?.url === url.href && prefetched.until > Date.now())) return;
+        if (!handled(url) || url.href === displayed ||
+            (prefetched?.url === url.href && prefetched.until > Date.now() && !prefetched.controller.signal.aborted)) return;
         prefetched?.controller.abort();
         const controller = new AbortController();
-        const task = load(url, controller.signal).catch(() => null);
-        prefetched = { url: url.href, task, controller, until: Date.now() + 3000 };
+        // Keep a warmed response available while the user moves through the menu.
+        // The old 3-second window often expired before the click, causing a second request.
+        const priority = event.type === 'pointerover' ? 'low' : 'high';
+        const task = load(url, controller.signal, priority).catch(() => null);
+        prefetched = { url: url.href, task, controller, until: Date.now() + PAGE_CACHE_TTL };
     }
 
     function waitForStyles(doc, destination, signal, staged) {
@@ -115,6 +188,7 @@
     }
 
     async function navigate(url, back = false, historyScroll = undefined, submittedPage = null, itemsPagination = false) {
+        document.dispatchEvent(new Event('fb:admin-navigation-start'));
         pending?.abort();
         const controller = new AbortController();
         const { signal } = controller;
@@ -170,12 +244,14 @@
             signal.throwIfAborted();
             const currentPosition = position();
             const fromPath = new URL(displayed).pathname;
+            rememberPosition(fromPath, currentPosition);
             const fromPage = pageFor(fromPath);
             if (detailRoutes.some(({ list }) => list === fromPage)) lastListUrls.set(fromPage, displayed);
             const samePage = fromPath === destination.pathname;
+            const previousPosition = recalledPosition(destination.pathname);
             const scrollTarget = back
-                ? historyScroll ?? (samePage ? currentPosition : pagePositions.get(destination.pathname))
-                : samePage ? currentPosition : pagePositions.get(destination.pathname);
+                ? historyScroll ?? (samePage ? currentPosition : previousPosition)
+                : samePage ? currentPosition : previousPosition;
 
             if (!back) {
                 pagePositions.set(fromPath, currentPosition);
@@ -258,6 +334,44 @@
     }
 
     if (main() && location.search) filters(new URL(location.href), true);
+
+    // A deliberate reset must also clear the shared remembered state for that page.
+    document.addEventListener('click', event => {
+        const reset = event.target.closest?.(
+            '.fb-users-reset, .fb-claim-reset, .fb-claim-empty-action, .fb-items-reset, .match-reset-curved, ' +
+            '.fb-notif-filter-reset, .fb-report-reset, .fb-v-reset, [data-fb-reset], [data-fb-filter-reset]'
+        );
+        if (!reset) return;
+        const target = reset.closest('a[href]');
+        const path = target ? new URL(target.href, location.href).pathname : location.pathname;
+        if (!pages.has(path)) return;
+        try { sessionStorage.removeItem(filterKey(path)); } catch (_) {}
+    }, true);
+
+    // Mutations can change list/detail content; never reuse an HTML snapshot after a POST.
+    document.addEventListener('submit', event => {
+        const form = event.target;
+        if (form instanceof HTMLFormElement && form.method.toLowerCase() === 'post') clearPageCache();
+    }, true);
+
+    // Persist GET filter/search state before a traditional full-page navigation too.
+    document.addEventListener('submit', event => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || form.method.toLowerCase() !== 'get') return;
+        const action = new URL(form.action || location.href, location.href);
+        if (!handled(action) || !pages.has(action.pathname) || pageFor(action.pathname) === 'dashboard') return;
+        const params = new URLSearchParams(new FormData(form));
+        for (const [name, value] of [...params]) if (!String(value).trim() || value === 'all') params.delete(name);
+        action.search = params.toString();
+        filters(action, true);
+    }, true);
+
+    addEventListener('pagehide', () => {
+        const current = new URL(location.href);
+        if (handled(current) && pages.has(current.pathname)) filters(current, true);
+        rememberPosition(current.pathname, position());
+    });
+
     document.addEventListener('pointerover', warm, { passive: true });
     document.addEventListener('focusin', warm);
     document.addEventListener('pointerdown', warm, { passive: true });
@@ -266,6 +380,12 @@
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !main()) return;
         const link = event.target.closest?.(entryLinks + ', main[data-fb-nav-page] a[href]');
         if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+        // Explicit native links bypass partial-page navigation so detail/reset
+        // actions still work when a client-side fetch or DOM swap cannot complete.
+        if (link.hasAttribute('data-fb-native-navigation')) {
+            document.dispatchEvent(new Event('fb:admin-navigation-start'));
+            return;
+        }
         const url = linkUrl(link);
         if (!handled(url)) return;
         event.preventDefault();
@@ -378,7 +498,17 @@
     }
 
     document.addEventListener('fb:notification-open', followAction);
-    document.addEventListener('fb:item-published', followAction);
+    document.addEventListener('fb:item-published', event => { clearPageCache(); followAction(event); });
+    document.addEventListener('fb:notifications-read-all', clearPageCache);
+    document.addEventListener('fb:claim-chat-read', clearPageCache);
+
+    document.addEventListener('fb:admin-search-committed', () => {
+        displayed = location.href;
+        const current = new URL(displayed);
+        filters(current, true);
+        const list = pageFor(current.pathname);
+        if (detailRoutes.some(({ list: name }) => name === list)) lastListUrls.set(list, displayed);
+    });
 
     document.addEventListener('fb:notification-history', () => {
         displayed = location.href;
@@ -390,12 +520,54 @@
         }
     });
     window.addEventListener('popstate', event => {
+        document.dispatchEvent(new Event('fb:admin-navigation-start'));
         pending?.abort();
         const url = new URL(location.href);
         if (url.href === displayed) return;
         if (!handled(url) || !main()) location.reload();
         else navigate(url, true, event.state?.adminScroll);
     });
+    // Keep forms safe: a live refresh must never discard text the admin is editing.
+    document.addEventListener('input', event => {
+        const form = event.target.closest?.('form');
+        if (form) form.dataset.fbLiveDirty = 'true';
+    }, true);
+    document.addEventListener('change', event => {
+        const form = event.target.closest?.('form');
+        if (form) form.dataset.fbLiveDirty = 'true';
+    }, true);
+    document.addEventListener('submit', event => {
+        const form = event.target.closest?.('form');
+        if (form) form.removeAttribute('data-fb-live-dirty');
+    }, true);
+
+    let liveRefreshQueued = false;
+    document.addEventListener('fb:admin-data-changed', () => {
+        const currentMain = main();
+        if (!currentMain || !handled(new URL(displayed))) return;
+        if (pending || liveRefreshQueued) return;
+
+        const active = document.activeElement;
+        const editing = active && (
+            active.matches?.('input, textarea, select, [contenteditable="true"]') ||
+            active.closest?.('[contenteditable="true"]')
+        );
+        const unsafe = editing ||
+            document.querySelector('form[data-fb-live-dirty="true"]') ||
+            document.querySelector('dialog[open], [aria-busy="true"]') ||
+            currentMain.dataset.fbNavPage === 'settings' ||
+            currentMain.dataset.fbNavPage === 'profile';
+
+        if (unsafe) return;
+
+        liveRefreshQueued = true;
+        clearPageCache();
+        const target = new URL(displayed, location.href);
+        navigate(target, true, position()).finally(() => {
+            liveRefreshQueued = false;
+        });
+    });
+
     window.addEventListener('pagehide', () => {
         const navigation = pending;
         pending = undefined;

@@ -69,7 +69,7 @@ class MyClaimController extends Controller
             $query->where('items.type', $filters['type']);
         }
 
-        $claims = $query->orderByDesc('claims.created_at')->paginate(5)->withQueryString();
+        $claims = $query->orderByDesc('claims.created_at')->paginate(10)->withQueryString();
 
         return view(
             'user.claims.index',

@@ -1,0 +1,87 @@
+/* FindBack V11: keep the mobile Filter Laporan launcher anchored in place.
+   Only the bottom sheet moves; desktop rules are deliberately untouched. */
+@media (max-width: 700px) {
+    html.fb-items-filter-sheet-open,
+    body.fb-items-filter-sheet-open {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:hover,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:active,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:focus,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:focus-visible,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"],
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"]:active {
+        position: relative !important;
+        inset: auto !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 58px !important;
+        min-height: 58px !important;
+        margin: 0 0 14px !important;
+        padding: 9px 42px 9px 13px !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        translate: none !important;
+        scale: none !important;
+        border: 1px solid #e8e2e6 !important;
+        border-radius: 14px !important;
+        background: #fff !important;
+        background-image: none !important;
+        box-shadow: 0 3px 12px rgba(54, 24, 39, .035) !important;
+        color: #3f2632 !important;
+        outline: none !important;
+        transition: none !important;
+        animation: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle-main,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle-meta,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-chevron {
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-chevron {
+        position: absolute !important;
+        top: 50% !important;
+        right: 14px !important;
+        pointer-events: none !important;
+    }
+
+    /* Prevent accidental horizontal movement while the sheet is presented. */
+    .fb-items-filter-portal-root {
+        position: static !important;
+        width: auto !important;
+        height: 0 !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+        translate: none !important;
+        filter: none !important;
+        contain: none !important;
+    }
+
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open,
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        transform: none !important;
+        box-sizing: border-box !important;
+    }
+}

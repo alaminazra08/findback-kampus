@@ -1,0 +1,214 @@
+/*
+ * FindBack Admin — Pusat Notifikasi mobile refinement V1
+ * Mobile-only overrides. Desktop styles are intentionally untouched.
+ */
+@media (max-width: 760px) {
+    .fb-notif-center .fb-notif-center-panel {
+        overflow: hidden;
+        border-radius: 18px;
+    }
+
+    /* Make each notification read as a separate, calm card. */
+    .fb-notif-center .fb-notif-center-list {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        background: #fcfafb;
+    }
+
+    .fb-notif-center .fb-notif-center-row {
+        display: grid;
+        grid-template-columns: 7px 42px minmax(0, 1fr);
+        align-items: start;
+        column-gap: 10px;
+        row-gap: 11px;
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid #f0e2e8;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(68, 24, 44, .035);
+    }
+
+    .fb-notif-center .fb-notif-center-row:last-child {
+        border-bottom: 1px solid #f0e2e8;
+    }
+
+    .fb-notif-center .fb-notif-center-row.is-unread {
+        background: #fffafd;
+        border-color: #ead3de;
+    }
+
+    .fb-notif-center .fb-notif-center-row:hover {
+        background: #fff;
+    }
+
+    .fb-notif-center .fb-notif-center-dot {
+        margin-top: 17px;
+        width: 7px;
+        height: 7px;
+    }
+
+    .fb-notif-center .fb-notif-center-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+    }
+
+    .fb-notif-center .fb-notif-center-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .fb-notif-center .fb-notif-center-copy {
+        min-width: 0;
+        padding-top: 1px;
+    }
+
+    .fb-notif-center .fb-notif-center-name-row {
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .fb-notif-center .fb-notif-center-copy h2 {
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-notif-center .fb-notif-center-copy p {
+        margin: 4px 0 6px;
+        font-size: 12px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-notif-center .fb-notif-center-copy time {
+        display: block;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    /* Badges and action align to the icon/content edge, not the status dot. */
+    .fb-notif-center .fb-notif-center-meta {
+        grid-column: 2 / -1;
+        grid-row: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .fb-notif-center .fb-notif-center-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .fb-notif-center .fb-notif-category-badge,
+    .fb-notif-center .fb-notif-status-badge {
+        max-width: 100%;
+        min-width: 0;
+        padding: 6px 9px;
+        font-size: 10px;
+        line-height: 1.35;
+        white-space: normal;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-notif-center .fb-notif-center-action {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .fb-notif-center .fb-notif-center-action form {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .fb-notif-center .fb-notif-center-action a,
+    .fb-notif-center .fb-notif-center-action button {
+        display: inline-flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0 14px;
+        justify-content: center;
+        border-radius: 11px;
+        background: #fff8fa;
+        border: 1px solid #e8c8d4;
+        color: #89113f;
+        font-size: 12px;
+        font-weight: 750;
+        white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 140ms ease, border-color 140ms ease,
+                    transform 140ms ease;
+    }
+
+    .fb-notif-center .fb-notif-center-action a:active,
+    .fb-notif-center .fb-notif-center-action button:active {
+        background: #f5dfe8;
+        border-color: #dda9bd;
+        transform: scale(.99);
+    }
+
+    .fb-notif-center .fb-notif-center-action a:focus-visible,
+    .fb-notif-center .fb-notif-center-action button:focus-visible {
+        outline: 3px solid rgba(137, 17, 63, .2);
+        outline-offset: 2px;
+    }
+
+    .fb-notif-center .fb-notif-center-footer {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .fb-notif-center .fb-notif-center-pagination {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+
+    .fb-notif-center .fb-notif-center-pagination nav {
+        width: max-content;
+        max-width: 100%;
+    }
+
+    .fb-notif-center .fb-notif-center-empty {
+        padding: 42px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-notif-center .fb-notif-center-list {
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .fb-notif-center .fb-notif-center-row {
+        grid-template-columns: 6px 38px minmax(0, 1fr);
+        column-gap: 8px;
+        padding: 12px 10px;
+    }
+
+    .fb-notif-center .fb-notif-center-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-notif-center .fb-notif-center-action a,
+    .fb-notif-center .fb-notif-center-action button {
+        transition: none !important;
+    }
+}

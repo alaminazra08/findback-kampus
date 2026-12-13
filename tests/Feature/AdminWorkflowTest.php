@@ -133,6 +133,52 @@ class AdminWorkflowTest extends TestCase
         $this->assertSame('confirmed', $old->fresh()->status);
     }
 
+
+    public function test_matching_generation_includes_same_reporter_pair_and_notification_opens_pair_detail(): void
+    {
+        $admin = $this->user('admin');
+        $otherAdmin = $this->user('admin');
+        $reporter = $this->user('user');
+        $lost = $this->item([
+            'user_id' => $reporter->id,
+            'type' => 'lost',
+            'status' => 'verified',
+            'title' => 'Dompet kulit cokelat',
+            'description' => 'Dompet kulit cokelat dengan jahitan biru dan kartu mahasiswa.',
+            'location' => 'Gedung Fakultas A',
+        ]);
+        $found = $this->item([
+            'user_id' => $reporter->id,
+            'type' => 'found',
+            'status' => 'verified',
+            'title' => 'Dompet kulit cokelat',
+            'description' => 'Dompet kulit cokelat dengan jahitan biru dan kartu mahasiswa.',
+            'location' => 'Gedung Fakultas A',
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('admin.matching.generate'))
+            ->assertRedirect(route('admin.matching.index'));
+
+        $match = ItemMatch::query()
+            ->where('lost_item_id', $lost->id)
+            ->where('found_item_id', $found->id)
+            ->first();
+
+        $this->assertNotNull($match);
+        $this->assertFalse($admin->notifications()->where('data->category', 'matching')->exists());
+        $notification = $otherAdmin->notifications()
+            ->where('data->category', 'matching')
+            ->latest()
+            ->first();
+
+        $this->assertNotNull($notification);
+        $this->assertSame($match->id, (int) $notification->data['record_id']);
+        $this->actingAs($otherAdmin)
+            ->patch(route('admin.notifications.read', $notification->id))
+            ->assertRedirect(route('admin.matching.show', $match));
+    }
+
     public function test_read_notification_reopens_exact_record_and_stays_scoped(): void
     {
         $a = $this->user('admin');
@@ -167,7 +213,9 @@ class AdminWorkflowTest extends TestCase
         $destination = route('admin.items.show', $item);
 
         $this->patchJson(route('admin.notifications.read', $notification->id))
-            ->assertOk()->assertJsonPath('destination', $destination);
+            ->assertOk()
+            ->assertJsonPath('destination', $destination);
+
         $this->get(route('admin.notifications.feed'))->assertOk()->assertSee($destination);
         $this->get(route('admin.notifications.index'))->assertOk()->assertSee($destination);
     }

@@ -1,0 +1,103 @@
+/* FindBack Admin — unified "Lihat Detail" action
+   Loaded at the end of the shared admin layout so page-specific legacy rules
+   cannot give detail links a different permanent color. Layout/width rules are
+   intentionally preserved; only visual treatment and touch feedback are shared.
+*/
+body.fb-admin-body .fb-main :is(
+    .fb-admin-detail-action,
+    .match-wrap .match-detail-link,
+    .fb-users-page .fb-users-detail-link,
+    .fb-report-detail-link,
+    .fb-recent-detail
+) {
+    color: #89113f !important;
+    background: #fff8fa !important;
+    border: 1px solid #e8c8d4 !important;
+    border-radius: 11px !important;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+        color 140ms ease,
+        background-color 140ms ease,
+        border-color 140ms ease,
+        box-shadow 140ms ease,
+        transform 140ms ease !important;
+}
+
+body.fb-admin-body .fb-main :is(
+    .fb-admin-detail-action,
+    .match-wrap .match-detail-link,
+    .fb-users-page .fb-users-detail-link,
+    .fb-report-detail-link,
+    .fb-recent-detail
+):hover {
+    color: #89113f !important;
+    background: #fcecf2 !important;
+    border-color: #dda9bd !important;
+    box-shadow: 0 3px 10px rgb(137 17 63 / 7%);
+}
+
+body.fb-admin-body .fb-main :is(
+    .fb-admin-detail-action,
+    .match-wrap .match-detail-link,
+    .fb-users-page .fb-users-detail-link,
+    .fb-report-detail-link,
+    .fb-recent-detail
+):active {
+    color: #89113f !important;
+    background: #f5dfe8 !important;
+    border-color: #d9afbf !important;
+    box-shadow: none !important;
+    transform: scale(.985);
+}
+
+body.fb-admin-body .fb-main :is(
+    .fb-admin-detail-action,
+    .match-wrap .match-detail-link,
+    .fb-users-page .fb-users-detail-link,
+    .fb-report-detail-link,
+    .fb-recent-detail
+):focus-visible {
+    color: #89113f !important;
+    background: #fff8fa !important;
+    outline: 3px solid rgb(137 17 63 / 20%) !important;
+    outline-offset: 2px;
+}
+
+body.fb-admin-body .fb-main :is(
+    .fb-admin-detail-action,
+    .match-wrap .match-detail-link,
+    .fb-users-page .fb-users-detail-link,
+    .fb-report-detail-link,
+    .fb-recent-detail
+) svg {
+    color: currentColor;
+    flex-shrink: 0;
+}
+
+/* Consistent minimum touch target without forcing a new width or card layout. */
+@media (max-width: 767px) {
+    body.fb-admin-body .fb-main :is(
+        .fb-admin-detail-action,
+        .match-wrap .match-detail-link,
+        .fb-users-page .fb-users-detail-link,
+        .fb-report-detail-link,
+        .fb-recent-detail
+    ) {
+        min-height: 44px;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fb-admin-body .fb-main :is(
+        .fb-admin-detail-action,
+        .match-wrap .match-detail-link,
+        .fb-users-page .fb-users-detail-link,
+        .fb-report-detail-link,
+        .fb-recent-detail
+    ) {
+        transition: none !important;
+    }
+}

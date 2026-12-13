@@ -20,7 +20,7 @@
                     <strong>Belum ada notifikasi</strong>
                     <p>Notifikasi yang sesuai dengan filter ini akan muncul di sini.</p>
                     @if ($category !== 'all' || $search !== '')
-                        <a href="{{ route('admin.notifications.index') }}">Reset filter</a>
+                        <a href="{{ route('admin.notifications.index') }}" data-fb-reset>Reset filter</a>
                     @endif
                 </div>
             @else
@@ -31,11 +31,20 @@
                             $isUnread = $notification->read_at === null;
                             $title = \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Pemberitahuan FindBack');
                             $message = \App\Support\WorkflowStatus::notificationText($notification->data['message'] ?? 'Ada pembaruan baru.');
+                            $statusLabel = trim((string) ($notification->data['status_label'] ?? ''));
+                            if ($statusLabel !== '') {
+                                $message = str_ireplace($statusLabel, '', $message);
+                                $message = preg_replace('/\bstatus(?:\s+terbaru)?\s*:?/iu', '', $message);
+                                $message = preg_replace('/\s+/', ' ', $message);
+                                $message = trim($message, " \t\n\r\0\x0B.,;:-");
+                            }
                         @endphp
                         <article class="fb-notif-center-row {{ $isUnread ? 'is-unread' : '' }}"
                             data-fb-notification-id="{{ $notification->id }}"
                             data-fb-notification-category="{{ $notification->data['category'] ?? '' }}"
-                            data-fb-record-id="{{ $notification->data['record_id'] ?? '' }}">
+                            data-fb-record-id="{{ $notification->data['record_id'] ?? '' }}"
+                            data-fb-notification-destination="{{ $readLinks[$notification->id] ?? route('admin.dashboard') }}"
+                            @if (!empty($notification->grouped_source_titles)) data-fb-source-titles="{{ implode(' | ', $notification->grouped_source_titles) }}" @endif>
                             <span class="fb-notif-center-dot" aria-hidden="true"></span>
                             <span class="fb-notif-center-icon is-{{ $kind }}">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $categoryIcons[$kind] }}"/></svg>
@@ -50,67 +59,32 @@
                             </div>
                             <div class="fb-notif-center-meta">
                                 <div class="fb-notif-center-badges">
-                                    <span class="fb-notif-category-badge is-{{ $kind }}">{{ $categoryLabels[$kind] }}</span>
                                     @if (!empty($notification->data['status_label']))
                                         <span class="fb-notif-status-badge is-{{ in_array($notification->data['status_key'] ?? '', ['verified', 'approved', 'returned'], true) ? 'success' : (in_array($notification->data['status_key'] ?? '', ['rejected'], true) ? 'danger' : 'pending') }}">
                                             {{ $notification->data['status_label'] }}
                                         </span>
+                                    @elseif (in_array($kind, ['registrations', 'system'], true))
+                                        <span class="fb-notif-category-badge is-{{ $kind }}">{{ $categoryLabels[$kind] }}</span>
                                     @endif
                                 </div>
                                 <div class="fb-notif-center-action">
-                                    @if ($isUnread)
-                                        <form method="POST" action="{{ route('admin.notifications.read', $notification->id) }}">
-                                            @csrf @method('PATCH')
-                                            @include('admin.partials.detail-action', ['detailUrl' => null])
-                                        </form>
-                                    @else
-                                        @include('admin.partials.detail-action', ['detailUrl' => $readLinks[$notification->id] ?? route('admin.dashboard')])
-                                    @endif
+                                    <form method="POST"
+                                        action="{{ route('admin.notifications.read', $notification->id) }}"
+                                        data-fb-notification-destination="{{ $readLinks[$notification->id] ?? route('admin.dashboard') }}"
+                            @if (!empty($notification->grouped_source_titles)) data-fb-source-titles="{{ implode(' | ', $notification->grouped_source_titles) }}" @endif>
+                                        @csrf @method('PATCH')
+                                        @include('admin.partials.detail-action', ['detailUrl' => null])
+                                    </form>
                                 </div>
                             </div>
                         </article>
                     @endforeach
                 </div>
-                <div class="fb-notif-center-footer">
-                    <p>Menampilkan {{ $notifications->firstItem() ?? 0 }}–{{ $notifications->lastItem() ?? 0 }} dari {{ $notifications->total() }} notifikasi</p>
-                    <nav class="fb-notif-center-pagination" aria-label="Navigasi halaman notifikasi">
-                        @php
-                            $currentPage = $notifications->currentPage();
-                            $lastPage = $notifications->lastPage();
-                            $startPage = max(1, $currentPage - 1);
-                            $endPage = min($lastPage, $currentPage + 1);
-                        @endphp
-
-                        <a class="fb-page-link fb-page-prev {{ $notifications->onFirstPage() ? 'is-disabled' : '' }}"
-                            href="{{ $notifications->onFirstPage() ? '#' : $notifications->previousPageUrl() }}"
-                            @if ($notifications->onFirstPage()) aria-disabled="true" tabindex="-1" @endif
-                            aria-label="Halaman sebelumnya">‹</a>
-
-                        @if ($startPage > 1)
-                            <a class="fb-page-link" href="{{ $notifications->url(1) }}">1</a>
-                            @if ($startPage > 2)
-                                <span class="fb-page-ellipsis" aria-hidden="true">…</span>
-                            @endif
-                        @endif
-
-                        @foreach (range($startPage, $endPage) as $page)
-                            <a class="fb-page-link {{ $page === $currentPage ? 'is-active' : '' }}"
-                                href="{{ $notifications->url($page) }}"
-                                @if ($page === $currentPage) aria-current="page" @endif>{{ $page }}</a>
-                        @endforeach
-
-                        @if ($endPage < $lastPage)
-                            @if ($endPage < $lastPage - 1)
-                                <span class="fb-page-ellipsis" aria-hidden="true">…</span>
-                            @endif
-                            <a class="fb-page-link" href="{{ $notifications->url($lastPage) }}">{{ $lastPage }}</a>
-                        @endif
-
-                        <a class="fb-page-link fb-page-next {{ $notifications->hasMorePages() ? '' : 'is-disabled' }}"
-                            href="{{ $notifications->nextPageUrl() ?? '#' }}"
-                            @if (!$notifications->hasMorePages()) aria-disabled="true" tabindex="-1" @endif
-                            aria-label="Halaman berikutnya">›</a>
-                    </nav>
-                </div>
+                @include('shared.pagination', [
+                    'paginator' => $notifications,
+                    'wrapperClass' => 'fb-notif-center-footer',
+                    'navClass' => 'fb-notif-center-pagination',
+                    'itemLabel' => 'notifikasi',
+                ])
             @endif
 </div>

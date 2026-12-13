@@ -2,11 +2,9 @@
     "use strict";
 
     const mobileQuery = window.matchMedia("(max-width: 800px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
     // Directional hysteresis: small scroll noise must not toggle the dock.
-    const HIDE_DISTANCE = 30;
-    const REVEAL_DISTANCE = 18;
+    const HIDE_DISTANCE = 24;
+    const REVEAL_DISTANCE = 12;
     const TOP_GUARD = 40;
 
     let lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
@@ -34,7 +32,7 @@
         framePending = false;
         const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
 
-        if (!mobileQuery.matches || reducedMotion.matches) {
+        if (!mobileQuery.matches) {
             reveal();
             lastY = currentY;
             directionStartY = currentY;
@@ -114,12 +112,6 @@
         mobileQuery.addEventListener("change", onBreakpointChange);
     } else {
         mobileQuery.addListener(onBreakpointChange);
-    }
-
-    if (reducedMotion.addEventListener) {
-        reducedMotion.addEventListener("change", onBreakpointChange);
-    } else {
-        reducedMotion.addListener(onBreakpointChange);
     }
 
     resetForPage();

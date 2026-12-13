@@ -39,7 +39,7 @@ class ChatController extends Controller
                 });
             })
             ->orderByDesc('chat_messages_max_created_at')
-            ->paginate(20)
+            ->paginate(10)
             ->withQueryString();
 
         $selectedUser = null;

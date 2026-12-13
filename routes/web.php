@@ -210,13 +210,20 @@ Route::middleware(['auth', 'role:admin', 'admin-tab'])
         Route::get('/notifications/feed', [AdminNotificationController::class, 'feed'])
             ->name('notifications.feed');
 
+        // Lightweight polling endpoint shared by every admin page (cPanel friendly).
+        Route::get('/live-sync', [\App\Http\Controllers\Admin\LiveSyncController::class, '__invoke'])
+            ->middleware('throttle:120,1')
+            ->name('live-sync');
+
         Route::post('/notifications/read-all', [
             AdminNotificationController::class,
             'markAllAsRead',
         ])->name('notifications.read-all');
 
+        // Notification IDs are always resolved through the authenticated admin's
+        // notification relation in the controller. Do not hard-code UUID format here:
+        // older/custom notification IDs must still be openable.
         Route::patch('/notifications/{id}/read', [AdminNotificationController::class, 'markAsRead'])
-            ->whereUuid('id')
             ->name('notifications.read');
 
         // ----------------------------------------------------
@@ -331,7 +338,6 @@ Route::middleware(['auth', 'role:admin', 'admin-tab'])
 
         // Generate pencocokan otomatis
         Route::post('/matching/generate', [AdminMatchingController::class, 'generate'])
-            ->middleware('throttle:3,1')
             ->name('matching.generate');
 
         // Detail pencocokan
@@ -358,11 +364,6 @@ Route::middleware(['auth', 'role:admin', 'admin-tab'])
             ->middleware('throttle:10,1')
             ->name('statistics.export.board');
 
-
-        // Print laporan
-        Route::get('/statistics/print', [AdminStatisticsController::class, 'printReport'])
-            ->middleware('throttle:10,1')
-            ->name('statistics.print');
 
         // Dashboard statistik
         Route::get('/statistics', [AdminStatisticsController::class, 'index'])->name(

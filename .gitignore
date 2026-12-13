@@ -66,3 +66,11 @@ Thumbs.db
 
 # Source sementara hasil ekstraksi
 /findback-kampus/
+/README-*.txt
+/README.txt
+/PATCH-*.txt
+/PETUNJUK-*.txt
+/INSTALL-V*.cmd
+/MATCHING-ACCURACY-*.txt
+/FindBack-*/
+/backup-admin-items-fix/

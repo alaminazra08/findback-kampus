@@ -16,9 +16,7 @@
 .fb-admin-body .fb-claim-empty,
 .fb-admin-body .fb-claim-empty *,
 .fb-admin-body .fb-claim-pages,
-.fb-admin-body .fb-claim-pages *,
-.fb-admin-body .fb-claim-toast-copy,
-.fb-admin-body .fb-claim-toast-copy * {
+.fb-admin-body .fb-claim-pages * {
     -webkit-user-select: text;
     user-select: text;
 }
@@ -37,8 +35,6 @@
 .fb-admin-body .fb-claim-filters a *,
 .fb-admin-body .fb-claim-actions,
 .fb-admin-body .fb-claim-actions *,
-.fb-admin-body .fb-claim-toast-close,
-.fb-admin-body .fb-claim-toast-close *,
 .fb-admin-body .fb-claim-empty-action,
 .fb-admin-body .fb-claim-empty-action *,
 .fb-admin-body .fb-claim-pages a,
@@ -55,8 +51,3 @@
     user-select: none;
 }
 
-/* Toast message remains copyable; its close control remains non-selectable. */
-.fb-admin-body .fb-claim-toast {
-    -webkit-user-select: text;
-    user-select: text;
-}

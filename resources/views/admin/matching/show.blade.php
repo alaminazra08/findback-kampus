@@ -10,12 +10,13 @@
     <link rel="stylesheet" href="{{ asset('css/pages/admin/detail-back.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/claim-proof-modal.css') }}?v=16">
     <link rel="stylesheet" href="{{ asset('css/admin/matching-detail-layout.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/pages/admin/matching/synchronization-v1.css') }}?v=20261212-1">
 @endsection
 
 @section('content')
 <div class="match-wrap match-detail-page">
         <div class="fb-match-return-bar">
-            <a class="fb-detail-return" data-fb-detail-back href="{{ route('admin.matching.index') }}"><span aria-hidden="true">←</span> Kembali ke daftar</a>
+            <a class="fb-detail-return" data-fb-detail-back href="{{ route('admin.matching.index', request()->only(['status', 'q', 'page'])) }}"><span aria-hidden="true">←</span> Kembali ke daftar</a>
         </div>
         <header class="match-detail-hero" aria-labelledby="match-detail-title">
             <div class="match-detail-hero-main">
@@ -27,7 +28,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
                         <path d="m12 3-9 5 9 5 9-5-9-5ZM3 8v8l9 5 9-5V8M12 13v8" />
                     </svg>
-                    Kandidat {{ $match->id }}
+                    Kandidat {{ $candidateNumber }}
                 </span>
                 <div class="match-detail-hero-score">
                     <div class="match-detail-score-value">
@@ -57,6 +58,12 @@
             </div>
         </header>
         @include('admin.partials.decision-toast', ['decisionSuccessTitle' => 'Pencocokan dikonfirmasi', 'decisionError' => session('error')])
+        @if ($match->status === 'below_threshold')
+            <div class="match-archive-banner" role="status">
+                <strong>Kandidat diarsipkan karena berada di bawah ambang minimum.</strong>
+                <span>Skor saat ini {{ number_format((float) $match->match_score, 0) }}%. Jika ambang minimum diturunkan dan pasangan memenuhi syarat, gunakan tombol Sinkronkan Ulang pada halaman pencocokan untuk mengaktifkannya kembali.</span>
+            </div>
+        @endif
         @if ($errors->any())
             <div class="match-flash error" role="alert">{{ $errors->first() }}</div>
         @endif

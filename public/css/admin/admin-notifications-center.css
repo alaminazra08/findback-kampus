@@ -1054,3 +1054,332 @@
         min-height: 42px;
     }
 }
+
+
+/* FindBack Notification Center V22
+   Align the notification center with the shared admin spacing and card system.
+   Scoped to this page; no global admin components are changed. */
+.fb-notif-center {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 40px;
+}
+.fb-notif-center,
+.fb-notif-center * {
+    box-sizing: border-box;
+}
+.fb-notif-center-heading {
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+.fb-notif-center-heading > div {
+    min-width: 0;
+}
+.fb-notif-center-heading > form {
+    flex: 0 0 auto;
+}
+.fb-notif-primary-btn {
+    min-height: 46px;
+    border-radius: 12px;
+}
+.fb-notif-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.fb-notif-stat-card {
+    min-width: 0;
+    min-height: 132px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(53, 21, 38, .045);
+}
+.fb-notif-center-panel {
+    min-width: 0;
+    border-radius: 18px;
+}
+.fb-notif-toolbar {
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 20px;
+}
+.fb-notif-tabs {
+    flex: 0 0 auto;
+}
+.fb-notif-search-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 132px auto auto;
+    align-items: center;
+    gap: 8px;
+    width: min(100%, 760px);
+    min-width: 0;
+}
+.fb-notif-search {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+}
+.fb-notif-search-form select,
+.fb-notif-filter-submit,
+.fb-notif-filter-reset {
+    min-width: 0;
+    height: 42px;
+    border-radius: 11px;
+}
+.fb-notif-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid #ead9e1;
+    background: #fff;
+    color: #87113e;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.fb-notif-filter-reset svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.fb-notif-filter-reset:hover {
+    border-color: #d7a3b8;
+    background: #fff6f9;
+}
+.fb-notif-center-row {
+    grid-template-columns: 8px 48px minmax(0, 1fr) minmax(190px, auto);
+    gap: 14px;
+    padding: 17px 20px;
+}
+.fb-notif-center-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+.fb-notif-center-badges {
+    justify-content: flex-end;
+}
+.fb-notif-center-action {
+    flex: 0 0 auto;
+}
+.fb-notif-center-action a,
+.fb-notif-center-action button {
+    min-height: 40px;
+    border-radius: 10px;
+}
+.fb-notif-center-footer {
+    flex-wrap: wrap;
+}
+.fb-notif-center-pagination {
+    min-width: 0;
+}
+.fb-notif-center-empty {
+    min-height: 260px;
+    align-content: center;
+}
+@media (max-width: 1250px) {
+    .fb-notif-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .fb-notif-search-form {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) 150px auto auto;
+    }
+}
+@media (max-width: 900px) {
+    .fb-notif-center-heading {
+        align-items: flex-start;
+    }
+    .fb-notif-stat-card {
+        min-height: 118px;
+        padding: 17px;
+    }
+    .fb-notif-center-row {
+        grid-template-columns: 7px 42px minmax(0, 1fr);
+        gap: 10px;
+    }
+    .fb-notif-center-meta {
+        grid-column: 2 / -1;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 3px;
+    }
+    .fb-notif-center-badges {
+        justify-content: flex-start;
+    }
+}
+@media (max-width: 760px) {
+    .fb-notif-center {
+        padding: 0 0 28px;
+    }
+    .fb-notif-center-heading {
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+    .fb-notif-center-title-row h1 {
+        font-size: clamp(27px, 7vw, 34px);
+    }
+    .fb-notif-center-subtitle {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    .fb-notif-center-heading > form,
+    .fb-notif-primary-btn {
+        width: 100%;
+    }
+    .fb-notif-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    .fb-notif-stat-card {
+        min-height: 112px;
+        padding: 13px;
+        border-radius: 15px;
+    }
+    .fb-notif-stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+    .fb-notif-stat-card .fb-notif-stat-copy > span {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+    .fb-notif-stat-card .fb-notif-stat-copy > strong {
+        margin-top: 11px;
+        font-size: 27px;
+    }
+    .fb-notif-stat-card .fb-notif-stat-copy > small {
+        margin-top: 5px;
+        font-size: 10px;
+    }
+    .fb-notif-stat-icon {
+        flex-basis: 36px !important;
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 11px;
+    }
+    .fb-notif-toolbar {
+        padding: 13px;
+        gap: 12px;
+    }
+    .fb-notif-tabs {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 3px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+    .fb-notif-tabs a {
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding-inline: 12px;
+    }
+    .fb-notif-search-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+    }
+    .fb-notif-search {
+        grid-column: 1 / -1;
+        height: 44px;
+    }
+    .fb-notif-search-form select {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 44px;
+    }
+    .fb-notif-filter-submit,
+    .fb-notif-filter-reset {
+        width: 100%;
+        min-height: 43px;
+        height: auto;
+    }
+    .fb-notif-center-row {
+        grid-template-columns: 6px 40px minmax(0, 1fr);
+        gap: 9px;
+        padding: 14px 12px;
+    }
+    .fb-notif-center-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+    .fb-notif-center-copy h2 {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+    .fb-notif-center-copy p {
+        font-size: 12px;
+    }
+    .fb-notif-center-meta {
+        grid-column: 2 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding-top: 2px;
+    }
+    .fb-notif-center-badges {
+        justify-content: flex-start;
+    }
+    .fb-notif-center-action,
+    .fb-notif-center-action form,
+    .fb-notif-center-action a,
+    .fb-notif-center-action button {
+        width: 100%;
+    }
+    .fb-notif-center-action a,
+    .fb-notif-center-action button {
+        min-height: 42px;
+    }
+    .fb-notif-center-footer {
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+    }
+    .fb-notif-center-pagination {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+    .fb-notif-center-empty {
+        min-height: 220px;
+        padding: 38px 18px;
+    }
+}
+@media (max-width: 380px) {
+    .fb-notif-stat-card {
+        padding: 11px;
+    }
+    .fb-notif-stat-card .fb-notif-stat-copy > strong {
+        font-size: 24px;
+    }
+    .fb-notif-stat-card .fb-notif-stat-icon {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fb-notif-center *,
+    .fb-notif-center *::before,
+    .fb-notif-center *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

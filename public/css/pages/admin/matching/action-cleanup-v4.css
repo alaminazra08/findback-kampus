@@ -1,0 +1,25 @@
+/*
+ * FindBack Matching Action Cleanup V4
+ * - Keeps the primary action concise (icon + label only).
+ * - Justifies the active matching description on mobile only.
+ * - Does not alter matching logic, synchronization, routes, or decisions.
+ */
+
+.match-wrap .match-index-heading > div:first-child > .match-page-description {
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    .match-wrap .match-index-heading > div:first-child > .match-page-description {
+        text-align: justify;
+        text-align-last: left;
+        text-justify: inter-word;
+        line-height: 1.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-wrap .fb-admin-header-action {
+        transition: none !important;
+    }
+}

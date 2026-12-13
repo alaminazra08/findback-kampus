@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="{{ asset('css/admin/users-stat-cards-signature-rail.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/admin/account-profile-photo.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/users-selective-text.css') }}?v=20261206-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/users-pagination-clean.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/users-table-stability.css') }}?v=2">
 @endsection
 
 @section('content')
@@ -105,8 +107,17 @@
                 <a class="fb-users-reset" href="{{ route('admin.users.index') }}" aria-label="Atur ulang filter pencarian"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 8.5H13.5C17.5 8.5 20 11 20 14.5C20 18 17.5 20 14 20H10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 8.5L10 3.5V13.5L4.2 8.5Z" fill="currentColor"/></svg><span>Atur Ulang</span></a>
             </form>
 
-            <div class="fb-users-table-scroll">
+            <div class="fb-users-results" aria-live="polite">
+                <div class="fb-users-table-scroll">
                 <table class="fb-users-table">
+                    <colgroup>
+                        <col class="fb-users-col-person">
+                        <col class="fb-users-col-role">
+                        <col class="fb-users-col-method">
+                        <col class="fb-users-col-verification">
+                        <col class="fb-users-col-date">
+                        <col class="fb-users-col-action">
+                    </colgroup>
                     <thead>
                         <tr>
                             <th>Pengguna</th>
@@ -123,7 +134,7 @@
                                 <td>
                                     <div class="fb-users-person"><span
                                             class="fb-users-avatar" data-account-photo="{{ $account->id }}">@include('admin.users.profile-photo', ['account' => $account])</span>
-                                        <div><strong>{{ $account->name }}</strong><small>{{ $account->email }}</small>
+                                        <div><strong>{{ $account->name }}</strong><small><!--email_off-->{{ $account->email }}<!--/email_off--></small>
                                         </div>
                                     </div>
                                 </td>
@@ -152,25 +163,13 @@
                     </tbody>
                 </table>
             </div>
-            @if ($users->hasPages())
-                <div class="fb-users-pagination">
-                    <span>Menampilkan {{ $users->firstItem() }}–{{ $users->lastItem() }} dari {{ $users->total() }}
-                        akun</span>
-                    <div>
-                        @if ($users->onFirstPage())
-                            <span class="is-disabled">← Sebelumnya</span>
-                        @else
-                            <a href="{{ $users->previousPageUrl() }}">← Sebelumnya</a>
-                        @endif
-                        <span>Hal. {{ $users->currentPage() }} / {{ $users->lastPage() }}</span>
-                        @if ($users->hasMorePages())
-                            <a href="{{ $users->nextPageUrl() }}">Berikutnya →</a>
-                        @else
-                            <span class="is-disabled">Berikutnya →</span>
-                        @endif
-                    </div>
-                </div>
-            @endif
+            @include('shared.pagination', [
+                'paginator' => $users,
+                'wrapperClass' => 'fb-users-pagination',
+                'itemLabel' => 'akun',
+            ])
+            </div>
+
         </section>
         <p class="fb-users-footnote">Untuk keamanan, password, token sesi, dan identitas Google internal tidak ditampilkan.
         </p>

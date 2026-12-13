@@ -8,7 +8,7 @@
 <body>
     @php($logo = 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('images/logo-findback.png'))))
     @foreach ($pages as $page)
-        @php($items = $page['items'])
+        @php($items = $page)
         <section class="slide {{ $loop->last ? 'last' : '' }}">
             <header class="header">
                 <table class="brand"><tr>

@@ -112,7 +112,7 @@
 
         {{-- PENCARIAN DAN FILTER --}}
 
-        <form method="GET" action="{{ route('admin.reports.lost') }}" class="fb-refactor fb-report-filter">
+        <form method="GET" action="{{ route('admin.reports.lost') }}" class="fb-refactor fb-report-filter fb-lost-filters">
 
             <input type="search" name="search" value="{{ request('search') }}"
                 placeholder="Cari nama barang, kategori, lokasi..." aria-label="Cari laporan hilang"
@@ -236,10 +236,12 @@
 
         {{-- PAGINATION --}}
 
-        @if ($reports && $reports->hasPages())
-            <div class="fb-refactor fb-space-top">
-                {{ $reports->withQueryString()->links() }}
-            </div>
+        @if ($reports)
+            @include('shared.pagination', [
+                'paginator' => $reports->withQueryString(),
+                'wrapperClass' => 'fb-report-pagination',
+                'itemLabel' => 'laporan',
+            ])
         @endif
 
     </section>

@@ -70,7 +70,7 @@
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const link = e.target.closest?.('a[href]');
-      if (!link || link.target || link.hasAttribute('download')) return;
+      if (!link || link.hasAttribute('data-fb-native-navigation') || link.target || link.hasAttribute('download')) return;
       if (!link.matches('.fb-claim-panel .fb-claim-reset, .fb-claim-panel .fb-claim-tabs a, .fb-claim-panel .fb-claim-empty-action') &&
           !link.closest('.fb-claim-panel .fb-claim-pages')) return;
       const url = valid(link.href);

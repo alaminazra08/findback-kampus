@@ -102,7 +102,7 @@
     border-color: #a84b70;
     box-shadow: 0 0 0 3px rgba(143, 23, 69, 0.09);
 }
-.fb-claim-filters button,
+.fb-claim-filters > button[type="submit"],
 .fb-claim-reset,
 .fb-claim-back,
 .fb-claim-button {
@@ -117,11 +117,11 @@
     font-weight: 800;
     cursor: pointer;
 }
-.fb-claim-filters button {
+.fb-claim-filters > button[type="submit"] {
     background: #85143d;
     color: white;
 }
-.fb-claim-filters button:hover {
+.fb-claim-filters > button[type="submit"]:hover {
     background: #a21d4c;
 }
 .fb-claim-reset,
@@ -410,7 +410,7 @@
     .fb-claim-filters input {
         grid-column: 1/-1;
     }
-    .fb-claim-filters button,
+    .fb-claim-filters > button[type="submit"],
     .fb-claim-reset {
         width: 100%;
     }
@@ -658,7 +658,7 @@
     border-radius: 12px;
     border-color: #e8d8df;
 }
-.fb-claim-filters button,
+.fb-claim-filters > button[type="submit"],
 .fb-claim-reset {
     min-height: 49px;
     border-radius: 12px;
@@ -671,13 +671,13 @@
         box-shadow 0.18s ease,
         border-color 0.18s ease;
 }
-.fb-claim-filters button {
+.fb-claim-filters > button[type="submit"] {
     background: #850c2d;
     border-color: #850c2d;
     color: #fff;
     box-shadow: 0 7px 14px rgba(133, 12, 45, 0.1);
 }
-.fb-claim-filters button::before {
+.fb-claim-filters > button[type="submit"]::before {
     content: "";
     display: inline-block;
     width: 15px;
@@ -691,7 +691,7 @@
     color: #8b1b43;
     text-decoration: none !important;
 }
-.fb-claim-filters button:hover {
+.fb-claim-filters > button[type="submit"]:hover {
     background: #9b1540;
     box-shadow: 0 9px 20px rgba(133, 12, 45, 0.17);
 }
@@ -914,7 +914,7 @@
     .fb-claim-filters input {
         grid-column: 1/-1;
     }
-    .fb-claim-filters button,
+    .fb-claim-filters > button[type="submit"],
     .fb-claim-reset {
         width: 100%;
     }
@@ -958,7 +958,7 @@
     .fb-claim-filters select {
         grid-column: 1/-1;
     }
-    .fb-claim-filters button,
+    .fb-claim-filters > button[type="submit"],
     .fb-claim-reset {
         min-height: 47px;
     }
@@ -1088,7 +1088,7 @@
     .fb-claim-detail-link,
     .fb-claim-proof-link,
     .fb-claim-button,
-    .fb-claim-filters button {
+    .fb-claim-filters > button[type="submit"] {
         transition: none;
     }
 }

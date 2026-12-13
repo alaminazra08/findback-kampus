@@ -1,0 +1,177 @@
+/* FindBack Admin — stable account table geometry (desktop + mobile). */
+.fb-users-page .fb-users-panel,
+.fb-users-page .fb-users-results,
+.fb-users-page .fb-users-table-scroll {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Adaptive result height: the panel follows the number of displayed rows. */
+.fb-users-page .fb-users-results {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.fb-users-page .fb-users-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+}
+
+/* Fixed layout + explicit column tracks prevent content-dependent column jumps. */
+.fb-users-page .fb-users-table {
+    width: 100% !important;
+    min-width: 920px !important;
+    table-layout: fixed !important;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.fb-users-page .fb-users-table col.fb-users-col-person { width: 29%; }
+.fb-users-page .fb-users-table col.fb-users-col-role { width: 12%; }
+.fb-users-page .fb-users-table col.fb-users-col-method { width: 13%; }
+.fb-users-page .fb-users-table col.fb-users-col-verification { width: 18%; }
+.fb-users-page .fb-users-table col.fb-users-col-date { width: 13%; }
+.fb-users-page .fb-users-table col.fb-users-col-action { width: 15%; }
+
+.fb-users-page .fb-users-table thead th {
+    height: 44px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.fb-users-page .fb-users-table tbody td {
+    box-sizing: border-box;
+    height: 72px;
+    vertical-align: middle;
+}
+
+.fb-users-page .fb-users-table th:first-child,
+.fb-users-page .fb-users-table td:first-child {
+    text-align: left;
+    padding-left: 22px;
+}
+
+.fb-users-page .fb-users-table th:not(:first-child),
+.fb-users-page .fb-users-table td:not(:first-child) {
+    text-align: center;
+}
+
+.fb-users-page .fb-users-table .fb-users-person,
+.fb-users-page .fb-users-table .fb-users-person > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.fb-users-page .fb-users-table .fb-users-person strong,
+.fb-users-page .fb-users-table .fb-users-person small {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fb-users-page .fb-users-table .fb-users-person small {
+    white-space: nowrap;
+}
+
+.fb-users-page .fb-users-table td:nth-child(2),
+.fb-users-page .fb-users-table td:nth-child(3),
+.fb-users-page .fb-users-table td:nth-child(4),
+.fb-users-page .fb-users-table td:nth-child(5) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.fb-users-page .fb-users-table td:last-child {
+    padding-left: 8px;
+    padding-right: 16px;
+    white-space: nowrap;
+}
+
+.fb-users-page .fb-users-table .fb-users-detail-link {
+    min-width: 116px;
+    max-width: 100%;
+}
+
+/* Empty state keeps a modest readable area; populated tables grow naturally. */
+.fb-users-page .fb-users-table .fb-users-empty {
+    height: 150px;
+    padding: 24px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    color: #817681;
+    white-space: normal;
+}
+
+/* Keep pagination attached to the bottom of the result panel. */
+.fb-users-page .fb-users-pagination--clean {
+    flex: 0 0 auto;
+    margin-top: auto;
+}
+
+@media (max-width: 1100px) and (min-width: 768px) {
+    .fb-users-page .fb-users-table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Mobile keeps the existing compact account-card presentation. */
+@media (max-width: 767px) {
+    .fb-users-page .fb-users-results {
+        display: block;
+        min-height: 0;
+    }
+
+    .fb-users-page .fb-users-table-scroll {
+        min-height: 0;
+        overflow: visible !important;
+        scrollbar-gutter: auto;
+    }
+
+    .fb-users-page .fb-users-table,
+    .fb-users-page .fb-users-table tbody {
+        min-width: 0 !important;
+        width: 100% !important;
+        table-layout: auto !important;
+    }
+
+    .fb-users-page .fb-users-table colgroup {
+        display: none;
+    }
+
+    .fb-users-page .fb-users-table tbody tr {
+        height: auto;
+        min-height: 0;
+    }
+
+    .fb-users-page .fb-users-table tbody td {
+        height: auto;
+    }
+
+    .fb-users-page .fb-users-table .fb-users-empty {
+        display: block;
+        height: auto;
+        min-height: 130px;
+        box-sizing: border-box;
+        padding: 34px 18px !important;
+    }
+
+    .fb-users-page .fb-users-table .fb-users-person small {
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-users-page .fb-users-table,
+    .fb-users-page .fb-users-table * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

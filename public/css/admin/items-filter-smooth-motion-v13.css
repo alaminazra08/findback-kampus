@@ -1,0 +1,62 @@
+/* FindBack V13 — smooth mobile bottom-sheet motion.
+   Only the portaled filter panel animates. The launcher card and desktop UI stay fixed. */
+@media (max-width: 700px) {
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open,
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+        display: grid !important;
+        will-change: translate, opacity;
+        backface-visibility: hidden;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open {
+        animation: fbItemsSheetEnterV13 380ms cubic-bezier(.16, 1, .3, 1) both !important;
+        pointer-events: auto !important;
+    }
+
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+        animation: fbItemsSheetExitV13 380ms cubic-bezier(.4, 0, .2, 1) both !important;
+        pointer-events: none !important;
+    }
+
+    #fb-items-filter-backdrop,
+    .fb-items-filter-backdrop {
+        transition: opacity 260ms ease !important;
+        opacity: 1 !important;
+    }
+
+    #fb-items-filter-backdrop.is-closing,
+    .fb-items-filter-backdrop.is-closing {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* The launcher is deliberately static; only its chevron may indicate state. */
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle {
+        transform: none !important;
+        translate: none !important;
+        animation: none !important;
+    }
+}
+
+@keyframes fbItemsSheetEnterV13 {
+    from { translate: 0 100%; opacity: .98; }
+    to   { translate: 0 0; opacity: 1; }
+}
+
+@keyframes fbItemsSheetExitV13 {
+    from { translate: 0 0; opacity: 1; }
+    to   { translate: 0 100%; opacity: .98; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open,
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+        animation-duration: 1ms !important;
+    }
+    #fb-items-filter-backdrop,
+    .fb-items-filter-backdrop {
+        transition-duration: 1ms !important;
+    }
+}

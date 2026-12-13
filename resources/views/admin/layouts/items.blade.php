@@ -66,7 +66,9 @@
     <link rel="stylesheet" href="{{ asset('css/admin/brand-polish.css') }}?v=1">
 <!-- FINDBACK_TYPOGRAPHY_V1 -->
 <link rel="stylesheet" href="{{ asset('css/shared/typography.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin/notification-toast.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/admin/notification-toast.css') }}?v=5-admin-dropdown-only">
+    <link rel="stylesheet" href="{{ asset('css/shared/live-activity-toast.css') }}?v=20261213-compact-global-toast">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-live-sync.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/work-page-heading.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/design-system.css') }}?v=9">
     {{-- FINDBACK: hide native search clear controls consistently on all admin pages --}}
@@ -75,7 +77,21 @@
     <link rel="stylesheet" href="{{ asset('css/admin/admin-profile-page.css') }}?v=5">
     @include('partials.findback-brand-theme')
     <link rel="stylesheet" href="{{ asset('css/shared/notification-preview.css') }}?v=5">
+    {{-- V32: load item search clear fix after shared admin styles --}}
+    <link rel="stylesheet" href="{{ asset('css/admin/items-search-clear-v32.css') }}?v=20261209-32">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-search-consistency.css') }}?v=20261210-6">
+    {{-- V1: unified detail-action appearance across all admin pages and breakpoints --}}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-detail-action-consistency-v1.css') }}?v=20261210-1">
+    @if (request()->is('admin/claims'))
+        <link rel="stylesheet" href="{{ asset('css/admin/claims-toolbar-mobile-1-1-2-v24.css') }}?v=20261210-24">
+    @endif
+    <script src="{{ asset('js/admin/admin-search-consistency.js') }}?v=20261210-notif-live-search-6" defer></script>
     <script src="{{ asset('js/shared/notification-bell-motion.js') }}?v=3" defer></script>
+    {{-- Notifications mobile polish V3: loaded last; mobile-only overrides. --}}
+    @if (request()->is('admin/notifications'))
+        <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-mobile-v3.css') }}?v=20261210-3">
+    @endif
+
 </head>
 
 <body class="fb-responsive fb-admin-body">
@@ -343,6 +359,8 @@
                     'admin.matching.show' => 'match-detail',
                     'admin.claims.show' => 'claim-detail',
                     'admin.users.show' => 'user-detail',
+                    'admin.chat.index' => 'chat',
+                    'admin.chat.show' => 'chat-detail',
                     'admin.profile.index' => 'profile',
                     'admin.settings.index' => 'settings',
                 ][request()->route()?->getName()] ?? null;
@@ -362,11 +380,18 @@
 
     </div>
 
+    {{-- Shared toast component must load first so every admin activity uses one renderer. --}}
+    <script src="{{ asset('js/admin/admin-toast-standard.js') }}?v=6-inline-action-global-compact" defer></script>
+
     {{-- NOTIFIKASI --}}
     <script
-        src="{{ asset('js/admin/admin-notifications.js') }}?v=7"
+        src="{{ asset('js/admin/admin-notifications.js') }}?v=11-single-toast-renderer"
         defer>
     </script>
+
+    {{-- Shared admin live-sync heartbeat: lightweight polling for cPanel hosting. --}}
+    <script src="{{ asset('js/admin/admin-live-sync.js') }}?v=2-no-generic-toast"
+        data-endpoint="{{ route('admin.live-sync') }}" defer></script>
 
     {{-- SIDEBAR MOBILE --}}
     <script src="{{ asset('js/admin/sidebar-mobile.js') }}?v=20261111" defer></script>
@@ -381,26 +406,27 @@
     <script src="{{ asset('js/admin/admin-analytics.js') }}?v=4" defer></script>
     <script src="{{ asset('js/admin/dashboard-date.js') }}?v=3" defer></script>
     <script src="{{ asset('js/admin/admin-items-upload.js') }}?v=3" defer></script>
-    <script src="{{ asset('js/pages/admin/matching/filter-navigation.js') }}?v=6" defer></script>
+    <script src="{{ asset('js/pages/admin/matching/filter-navigation.js') }}?v=20261213-ajax-matching-v2" defer></script>
     <script src="{{ asset('js/pages/admin/statistics/index.js') }}?v=2" defer></script>
     @unless(request()->routeIs('admin.settings.index'))
         <script src="{{ asset('js/admin/settings-panels.js') }}?v=1" defer></script>
     @endunless
-    <script src="{{ asset('js/admin/notification-stats-live.js') }}?v=10" defer></script>
+    <script src="{{ asset('js/admin/notification-stats-live.js') }}?v=13-latest-page-wins" defer></script>
     <script src="{{ asset('js/admin/settings-score.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/admin/settings-smart-save.js') }}?v=19-ajax-no-reload" defer></script>
+    <script src="{{ asset('js/admin/settings-smart-save.js') }}?v=20-auto-matching-sync" defer></script>
     <script src="{{ asset('js/revision-deadline-live.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/admin/claims-toast.js') }}?v=2" defer></script>
+    <script src="{{ asset('js/admin/claim-handover-camera.js') }}?v=1" defer></script>
     <script defer src="{{ asset('js/admin/statistics-cards-consistency.js') }}?v=1"></script>
     <script defer src="{{ asset('js/admin/statistics-download-menu.js') }}?v=5"></script>
     <script defer src="{{ asset('js/admin/statistics-period-dropdown.js') }}?v=6"></script>
     <script defer src="{{ asset('js/admin/statistics-dropdown-layer.js') }}?v=7"></script>
     <script defer src="{{ asset('js/pages/admin/matching/photo-viewer.js') }}?v=8"></script>
     @include('admin.partials.detail-interactions')
-    <script src="{{ asset('js/admin/admin-toast-standard.js') }}?v=3" defer></script>
     <script src="{{ asset('js/admin/admin-scroll-continuity.js') }}?v=2" defer></script>
     <script src="{{ asset('js/admin/account-photo-live.js') }}?v=3" defer></script>
-    <script src="{{ asset('js/admin/admin-fast-navigation.js') }}?v=15" defer
+    {{-- Persistent delegated controls for the Laporan Barang filter, including fast page navigation. --}}
+    <script src="{{ asset('js/admin/items-filter-controls.js') }}?v=20261209-29" defer></script>
+    <script src="{{ asset('js/admin/admin-fast-navigation.js') }}?v=22-pagination-prefetch-guard" defer
         data-account="{{ auth()->id() }}"
         data-dashboard="{{ route('admin.dashboard') }}"
         data-verification="{{ route('admin.reports.verification') }}"
@@ -411,12 +437,17 @@
         data-matching-detail="{{ route('admin.matching.show', ['match' => '__item__']) }}"
         data-claims="{{ route('admin.claims.index') }}"
         data-claim-detail="{{ route('admin.claims.show', ['claim' => '__item__']) }}"
+        data-chat="{{ route('admin.chat.index') }}"
+        data-chat-detail="{{ route('admin.chat.show', ['user' => '__item__']) }}"
         data-statistics="{{ route('admin.statistics.index') }}"
         data-profile="{{ route('admin.profile.index') }}"
         data-users="{{ route('admin.users.index') }}"
         data-user-detail="{{ route('admin.users.show', ['user' => '__item__']) }}"
         data-settings="{{ route('admin.settings.index') }}"
         data-notifications="{{ route('admin.notifications.index') }}"></script>
+    {{-- Global pagination styles are loaded last to override legacy page-specific rules. --}}
+    <link rel="stylesheet" href="{{ asset('css/shared/pagination.css') }}?v=20261212-global-pagination-v2">
+
 </body>
 
 </html>

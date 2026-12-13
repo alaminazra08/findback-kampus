@@ -1,0 +1,18 @@
+/*
+ * FindBack — verification photo single-slot fix.
+ * A real uploaded photo and its fallback placeholder share one visual slot.
+ * The placeholder stays hidden while the photo loads successfully, and is
+ * shown only by the existing image-error handler when the photo is missing.
+ * Applies to desktop table rows and mobile verification cards.
+ */
+.fb-verification-page .fb-v25-table .fb-v25-item > .fb-v25-thumb-empty[hidden],
+.fb-verification-page .fb-v25-table .fb-v25-item > img.fb-v25-thumb[hidden] {
+    display: none !important;
+}
+
+/* Reuse the thumbnail dimensions already defined by each responsive layout. */
+.fb-verification-page .fb-v25-table .fb-v25-item > .fb-v25-thumb-empty:not([hidden]) {
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box;
+}

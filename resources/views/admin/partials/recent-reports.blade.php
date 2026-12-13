@@ -26,13 +26,23 @@
                         <strong>{{ $report['name'] ?? '—' }}</strong>
                         <span class="fb-report-type {{ ($report['type'] ?? '') === 'found' ? 'is-found' : 'is-lost' }}">{{ ($report['type'] ?? '') === 'found' ? 'Ditemukan' : 'Hilang' }}</span>
                     </div>
+                    @if ($recentPageContext ?? false)
+                        <span class="fb-report-status fb-mobile-status status-{{ $report['status'] ?? '' }}">{{ \App\Support\WorkflowStatus::report($report['status'] ?? '') }}</span>
+                    @endif
                 </div>
                 <div class="fb-dashboard-mobile-details">
-                    <span>Lokasi: <strong>{{ $report['location'] ?? '—' }}</strong></span>
-                    <span>{{ $report['date'] ?? '—' }}</span>
+                    @if ($recentPageContext ?? false)
+                        <span class="fb-mobile-location"><small>Lokasi</small><strong>{{ $report['location'] ?? '—' }}</strong></span>
+                        <span class="fb-mobile-date"><small>Tanggal</small><strong>{{ $report['date'] ?? '—' }}</strong></span>
+                    @else
+                        <span>Lokasi: <strong>{{ $report['location'] ?? '—' }}</strong></span>
+                        <span>{{ $report['date'] ?? '—' }}</span>
+                    @endif
                 </div>
                 <div class="fb-dashboard-mobile-footer">
-                    <span class="fb-report-status status-{{ $report['status'] ?? '' }}">{{ \App\Support\WorkflowStatus::report($report['status'] ?? '') }}</span>
+                    @unless ($recentPageContext ?? false)
+                        <span class="fb-report-status status-{{ $report['status'] ?? '' }}">{{ \App\Support\WorkflowStatus::report($report['status'] ?? '') }}</span>
+                    @endunless
                     <a href="{{ route('admin.items.show', $report['id']) }}" class="fb-recent-detail"
                            aria-label="Lihat detail {{ $report['name'] ?? 'barang' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>Lihat Detail</span></a>
                 </div>
@@ -103,38 +113,12 @@
             </tbody>
         </table>
     </div>
-    @if (!empty($recentPaginator) && $recentPaginator->hasPages())
-        <nav class="fb-recent-pagination" aria-label="Navigasi halaman laporan terbaru">
-            <div class="fb-recent-pagination-summary">
-                <span class="fb-recent-pagination-range">
-                    Menampilkan
-                    <strong>{{ number_format($recentPaginator->firstItem(), 0, ',', '.') }}–{{ number_format($recentPaginator->lastItem(), 0, ',', '.') }}</strong>
-                    dari <strong>{{ number_format($recentPaginator->total(), 0, ',', '.') }}</strong> laporan
-                </span>
-                <span class="fb-recent-pagination-page">Halaman {{ $recentPaginator->currentPage() }} dari {{ $recentPaginator->lastPage() }}</span>
-            </div>
-            <div class="fb-recent-pagination-links" aria-label="Pilih halaman">
-                @if ($recentPaginator->onFirstPage())
-                    <span class="fb-page-control is-disabled" aria-disabled="true">Sebelumnya</span>
-                @else
-                    <a class="fb-page-control" href="{{ $recentPaginator->previousPageUrl() }}">Sebelumnya</a>
-                @endif
-
-                @foreach ($recentPaginator->getUrlRange(max(1, $recentPaginator->currentPage() - 1), min($recentPaginator->lastPage(), $recentPaginator->currentPage() + 1)) as $page => $url)
-                    @if ($page === $recentPaginator->currentPage())
-                        <span class="fb-page-number is-current" aria-current="page">{{ $page }}</span>
-                    @else
-                        <a class="fb-page-number" href="{{ $url }}" aria-label="Halaman {{ $page }}">{{ $page }}</a>
-                    @endif
-                @endforeach
-
-                @if ($recentPaginator->hasMorePages())
-                    <a class="fb-page-control" href="{{ $recentPaginator->nextPageUrl() }}">Berikutnya</a>
-                @else
-                    <span class="fb-page-control is-disabled" aria-disabled="true">Berikutnya</span>
-                @endif
-            </div>
-        </nav>
+    @if (!empty($recentPaginator))
+        @include('shared.pagination', [
+            'paginator' => $recentPaginator,
+            'wrapperClass' => 'fb-recent-pagination',
+            'itemLabel' => 'laporan',
+        ])
     @endif
     @if ($showAllReportsLink ?? false)
         <div class="fb-dashboard-more-wrap">

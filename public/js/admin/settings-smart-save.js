@@ -6,15 +6,13 @@
     if (!root || root.dataset.smartSaveReady === '1') return;
 
     const form = root.querySelector('form.fb-settings-form');
-    const toast = root.querySelector('#fb-settings-toast');
     const button = form?.querySelector('button[type="submit"]');
-    if (!form || !toast || !button) return;
+    if (!form || !button) return;
 
     root.dataset.smartSaveReady = '1';
-    const title = toast.querySelector('#fb-settings-toast-title');
-    const message = toast.querySelector('#fb-settings-toast-message');
-    const close = toast.querySelector('#fb-settings-toast-close');
     const state = form.querySelector('[data-settings-state]');
+    const thresholdInput = form.querySelector('[data-fb-auto-sync-threshold]');
+    let savedThreshold = thresholdInput?.value ?? null;
     const originalButton = button.innerHTML;
 
     const snapshot = (data = new FormData(form)) => JSON.stringify(
@@ -27,7 +25,6 @@
     );
 
     let savedSnapshot = snapshot();
-    let toastTimeout = null;
     let buttonTimeout = null;
     let saving = false;
 
@@ -38,41 +35,28 @@
     form.addEventListener('input', updateState);
     form.addEventListener('change', updateState);
 
-    function dismiss() {
-      toast.classList.remove('is-visible');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        if (!toast.classList.contains('is-visible')) toast.hidden = true;
-      }, 230);
-    }
-
     function show(kind, heading, detail) {
-      clearTimeout(toastTimeout);
-      toast.hidden = false;
-      toast.classList.toggle('is-error', kind === 'error');
-      toast.setAttribute('role', kind === 'error' ? 'alert' : 'status');
-      title.textContent = heading;
-      message.textContent = detail;
-      requestAnimationFrame(() => toast.classList.add('is-visible'));
-      if (kind !== 'error') toastTimeout = setTimeout(dismiss, 4500);
+      // Use the shared admin toast renderer so one action creates one visible toast.
+      window.FindBackAdminToast?.show({
+        title: heading,
+        message: detail,
+        tone: kind === 'error' ? 'error' : 'success',
+        activity: /ambang|kandidat|pencocokan/i.test(`${heading} ${detail}`) ? 'matching' : 'activity',
+        duration: kind === 'error' ? 8000 : 4500,
+      });
     }
 
-    function setSaving(active) {
+    function setSaving(active, thresholdChanged = false) {
       saving = active;
       button.disabled = active;
       button.setAttribute('aria-busy', active ? 'true' : 'false');
       if (active) {
-        button.innerHTML = '<span>Menyimpan...</span>';
+        button.innerHTML = thresholdChanged
+          ? '<span>Menyimpan &amp; menyinkronkan...</span>'
+          : '<span>Menyimpan...</span>';
       } else {
         button.innerHTML = originalButton;
       }
-    }
-
-    close?.addEventListener('click', dismiss);
-
-    if (toast.dataset.flashSuccess === '1') {
-      show('success', 'Pengaturan berhasil disimpan', 'Perubahan telah diterapkan ke sistem.');
-      toast.dataset.flashSuccess = '0';
     }
 
     form.addEventListener('invalid', (event) => {
@@ -85,7 +69,8 @@
       if (saving || !form.reportValidity()) return;
 
       const payload = new FormData(form);
-      setSaving(true);
+      const thresholdChanged = thresholdInput && thresholdInput.value !== savedThreshold;
+      setSaving(true, Boolean(thresholdChanged));
       clearTimeout(buttonTimeout);
 
       try {
@@ -126,6 +111,7 @@
 
         // Tetap di halaman yang sama: scroll, accordion, dan nilai input tidak di-reset.
         savedSnapshot = snapshot(payload);
+        if (thresholdInput) savedThreshold = thresholdInput.value;
         updateState();
         show('success', 'Pengaturan berhasil disimpan', data.message);
         button.innerHTML = '<span>✓ Tersimpan</span>';

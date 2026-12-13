@@ -4,11 +4,15 @@
 @section('page-styles')
     <link rel='stylesheet' href='{{ asset('css/shared/findback-claims-navigation.css') }}' >
     <link rel="stylesheet" href="{{ asset('css/admin/claims-panel-stay.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/admin/claims-toast.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/header-consistency.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/admin-claims.css') }}?v=20261118-claims-v1">
     <link rel="stylesheet" href="{{ asset('css/admin/claims-premium-responsive.css') }}?v=20261118-claims-v3">
     <link rel="stylesheet" href="{{ asset('css/admin/claims-selective-text.css') }}?v=20261206-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/claims-mobile-responsive-v17.css') }}?v=20261207-3">
+    <link rel="stylesheet" href="{{ asset('css/admin/claims-toolbar-final.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/claims-final-consistency-v2.css') }}?v=20261210-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/claims-mobile-final-v20.css') }}?v=20261210-2">
+    <link rel="stylesheet" href="{{ asset('css/admin/claims-empty-state-v1.css') }}?v=20261210-1">
 @endsection
 
 @section('content')
@@ -36,7 +40,7 @@
     </section>
 
     @if (session('success'))
-        <div class="fb-claim-toast" data-fb-claim-toast data-duration="5000" role="status" aria-live="polite" aria-atomic="true">
+        <div class="fb-claim-toast" data-fb-claim-toast data-duration="8000" role="status" aria-live="polite" aria-atomic="true">
             <span class="fb-claim-toast-icon" aria-hidden="true">✓</span>
             <span class="fb-claim-toast-copy"><strong>Proses berhasil</strong><small>{{ session('success') }}</small></span>
             <button type="button" class="fb-claim-toast-close" aria-label="Tutup notifikasi" data-fb-claim-toast-close>&times;</button>
@@ -61,7 +65,7 @@
                     <option value="{{ $key }}" @selected(request('status') === $key)>{{ $label }}</option>
                 @endforeach
             </select>
-            <button type="submit">Terapkan</button>
+            <button type="submit" class="fb-claim-apply">Terapkan</button>
             <a class="fb-claim-reset" href="{{ route('admin.claims.index') }}"><svg
                     viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
                     <path d="M4 8.5H13.5C17.5 8.5 20 11 20 14.5C20 18 17.5 20 14 20H10"
@@ -116,8 +120,10 @@
                                     <div class="fb-claim-item-copy">
                                         <strong>{{ $claim->item?->title ?? 'Barang tidak tersedia' }}</strong>
                                         <small>K{{ $claim->id }}</small>
+                                        <span class="fb-claim-mobile-applicant">{{ $claim->claimant?->name ?? '—' }}</span>
                                     </div>
                                 </div>
+                                <span class="fb-claim-mobile-status status-{{ $claim->status }}">{{ \App\Support\WorkflowStatus::claims()[$claim->status] ?? $claim->status }}</span>
                             </td>
                             <td>{{ $claim->claimant?->name ?? '—' }}</td>
                             <td>{{ $claim->item?->location ?? '—' }}</td>
@@ -126,7 +132,14 @@
                                     class="fb-claim-status status-{{ $claim->status }}">{{ \App\Support\WorkflowStatus::claims()[$claim->status] ?? $claim->status }}</span>
                             </td>
                             <td><div class="fb-claim-actions">
-                                @include('admin.partials.detail-action', ['detailUrl' => route('admin.claims.show', $claim)])
+                                <a class="fb-admin-detail-action" href="{{ route('admin.claims.show', $claim) }}">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <span>Lihat Detail</span>
+                                </a>
                                 @if ($claim->status === 'approved')
                                     <a class="fb-claim-chat-count" href="{{ route('admin.claims.show', ['claim' => $claim->id, 'chat' => 1]) }}"
                                         data-fb-claim-chat-count="{{ $claim->id }}" hidden></a>
@@ -137,17 +150,34 @@
                     @empty
                         <tr>
                             <td colspan="6">
-                                @if (request()->filled('search') || request()->filled('status'))
-                                    <div class="fb-claim-empty" role="status"><span
-                                            aria-hidden="true">&#9671;</span><strong>Tidak ada klaim yang sesuai filter</strong>
-                                        <p>Coba ubah kata pencarian atau pilihan status untuk melihat pengajuan lainnya.</p>
-                                        <a class="fb-claim-empty-action" href="{{ route('admin.claims.index') }}">Hapus
-                                            Filter</a>
+                                @if (filled(request('search')) || filled(request('status')))
+                                    <div class="fb-claim-empty fb-claim-empty--filtered" role="status" aria-live="polite">
+                                        <span class="fb-claim-empty-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/>
+                                                <path d="m16 16 4.2 4.2M8.5 8.5l4.6 4.6m0-4.6-4.6 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <strong>Tidak ada klaim ditemukan</strong>
+                                        <p>Kami tidak menemukan pengajuan klaim yang sesuai dengan kata kunci atau filter yang dipilih.</p>
+                                        <a class="fb-claim-empty-action" href="{{ route('admin.claims.index') }}" data-fb-reset>
+                                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path d="M4 7.5h9.5A6.5 6.5 0 0 1 14 20H10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                                <path d="M4.2 7.5 10 2.8v9.4L4.2 7.5Z" fill="currentColor"/>
+                                            </svg>
+                                            <span>Hapus Semua Filter</span>
+                                        </a>
                                     </div>
                                 @else
-                                    <div class="fb-claim-empty" role="status"><span
-                                            aria-hidden="true">&#9671;</span><strong>Belum ada pengajuan klaim</strong>
-                                        <p>Pengajuan akan muncul setelah pengguna mengirimkan klaim melalui sistem.</p>
+                                    <div class="fb-claim-empty fb-claim-empty--no-data" role="status" aria-live="polite">
+                                        <span class="fb-claim-empty-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <path d="M3.5 7.5h6l2 2h9v9.8a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                                <path d="M3.8 9.5h16.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                        <strong>Belum ada pengajuan klaim</strong>
+                                        <p>Pengajuan akan muncul di sini setelah pengguna mengirimkan klaim melalui sistem.</p>
                                     </div>
                                 @endif
                             </td>
@@ -156,9 +186,11 @@
                 </tbody>
             </table>
         </div>
-        @if ($claims->hasPages())
-            <div class="fb-claim-pages">{{ $claims->links() }}</div>
-        @endif
+        @include('shared.pagination', [
+            'paginator' => $claims,
+            'wrapperClass' => 'fb-claim-pages',
+            'itemLabel' => 'klaim',
+        ])
     </section>
 @endsection
 

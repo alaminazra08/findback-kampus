@@ -1,0 +1,140 @@
+/*
+ * FindBack V38 — Mobile Search Field Consistency
+ * Scope: Admin > Laporan Barang search input and clear button.
+ * Desktop layout, filter behavior, URL parameters and report data are untouched.
+ */
+
+@media (max-width: 700px) {
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search {
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: center !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    /* Center the text vertically and leave a clear area for the X control. */
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > input[data-fb-search-input],
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > input[data-fb-search-input]:focus,
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > input[data-fb-search-input]:focus-visible {
+        display: block !important;
+        flex: 1 1 auto !important;
+        align-self: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+        margin: 0 !important;
+        padding: 0 58px 0 49px !important;
+        box-sizing: border-box !important;
+        line-height: 56px !important;
+        font-size: 15px !important;
+        vertical-align: middle !important;
+        text-align: left !important;
+        background: transparent !important;
+    }
+
+    /* Search icon stays centered on the input's vertical axis. */
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > svg.fb-items-search-icon {
+        position: absolute !important;
+        top: 50% !important;
+        left: 18px !important;
+        right: auto !important;
+        width: 19px !important;
+        height: 19px !important;
+        margin: 0 !important;
+        transform: translateY(-50%) !important;
+        pointer-events: none !important;
+    }
+
+    /* Refined clear button: subtle pink circle with a crisp burgundy X. */
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > button.fb-items-search-clear[data-fb-search-clear] {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        position: absolute !important;
+        z-index: 8 !important;
+        top: 50% !important;
+        right: 10px !important;
+        left: auto !important;
+        inset: 50% 10px auto auto !important;
+        transform: translateY(-50%) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 1px solid #f0e1e7 !important;
+        border-radius: 50% !important;
+        background: #fbf3f6 !important;
+        color: #86143f !important;
+        box-shadow: 0 1px 3px rgba(75, 20, 43, .06) !important;
+        line-height: 1 !important;
+        opacity: 1 !important;
+        cursor: pointer !important;
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: transparent !important;
+        transition: background-color .16s ease, border-color .16s ease,
+                    color .16s ease, box-shadow .16s ease, transform .16s ease !important;
+    }
+
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > button.fb-items-search-clear[hidden] {
+        display: none !important;
+    }
+
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > button.fb-items-search-clear > svg {
+        display: block !important;
+        width: 15px !important;
+        height: 15px !important;
+        margin: 0 !important;
+        stroke: currentColor !important;
+        stroke-width: 2 !important;
+        pointer-events: none !important;
+    }
+
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > button.fb-items-search-clear:active {
+        transform: translateY(-50%) scale(.94) !important;
+        background: #f1dce5 !important;
+        box-shadow: none !important;
+    }
+
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > button.fb-items-search-clear:focus-visible {
+        outline: 2px solid rgba(134, 20, 63, .28) !important;
+        outline-offset: 2px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search,
+    body.fb-admin-body .fb-main .fb-items-page .fb-items-panel
+    form.fb-items-filter-v1 .fb-items-search-wrap > label.fb-items-search > button.fb-items-search-clear {
+        transition: none !important;
+    }
+}

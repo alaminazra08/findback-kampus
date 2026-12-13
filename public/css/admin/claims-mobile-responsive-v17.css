@@ -1,0 +1,313 @@
+/*
+ * FindBack Kampus — Klaim & Pengembalian
+ * Mobile responsive refinement V17.
+ *
+ * Scope: admin claims index page only, mobile breakpoints only.
+ * Desktop layout, routes, forms, queries, status workflow and data are unchanged.
+ */
+
+@media (max-width: 700px) {
+    .fb-work-claims,
+    .fb-work-claims *,
+    .fb-claim-panel,
+    .fb-claim-panel * {
+        box-sizing: border-box;
+    }
+
+    .fb-work-claims,
+    .fb-claim-panel {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .fb-claim-panel {
+        padding: 18px 14px !important;
+        overflow: hidden;
+    }
+
+    .fb-claim-panel-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .fb-claim-panel-head > div {
+        flex: 1 1 180px;
+        min-width: 0;
+    }
+
+    .fb-claim-panel-head h2,
+    .fb-claim-panel-head p {
+        overflow-wrap: anywhere;
+    }
+
+    .fb-claim-count {
+        flex: 0 0 auto;
+        max-width: 100%;
+    }
+
+    .fb-claim-filters {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 9px;
+    }
+
+    .fb-claim-filters > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .fb-claim-filters input,
+    .fb-claim-filters select {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .fb-claim-table-scroll {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: visible !important;
+    }
+
+    .fb-claim-table {
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0 !important;
+        table-layout: fixed;
+    }
+
+    .fb-claim-table tbody,
+    .fb-claim-table tbody tr {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .fb-claim-table tbody tr {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0 12px;
+        padding: 12px 13px;
+    }
+
+    .fb-claim-table td {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    /* The item remains a full-width lead row. */
+    .fb-claim-table td:nth-child(1) {
+        grid-column: 1 / -1;
+    }
+
+    /* Applicant and location share a row; date stays compact. */
+    .fb-claim-table td:nth-child(2),
+    .fb-claim-table td:nth-child(3),
+    .fb-claim-table td:nth-child(4) {
+        grid-column: auto;
+    }
+
+    /* Long status text receives a full row and never forces horizontal scroll. */
+    .fb-claim-table td:nth-child(5) {
+        grid-column: 1 / -1;
+        align-items: stretch;
+        text-align: left;
+    }
+
+    .fb-claim-table td:nth-child(5) .fb-claim-status {
+        display: flex;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 42px;
+        margin: 0 !important;
+        padding: 9px 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        text-align: center;
+    }
+
+    .fb-claim-table td:nth-child(6) {
+        grid-column: 1 / -1;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .fb-claim-table td:nth-child(6) .fb-claim-detail-link {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .fb-claim-table .fb-claim-item-media {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        grid-template-columns: 72px minmax(0, 1fr);
+        column-gap: 11px;
+    }
+
+    .fb-claim-table .fb-claim-item-copy,
+    .fb-claim-table .fb-claim-item-copy strong,
+    .fb-claim-table .fb-claim-item-copy small {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-claim-pages {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 390px) {
+    .fb-claim-panel {
+        padding: 16px 12px !important;
+    }
+
+    .fb-claim-table tbody tr {
+        gap: 0 9px;
+        padding: 10px 11px;
+    }
+
+    .fb-claim-table td:nth-child(2),
+    .fb-claim-table td:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    .fb-claim-table td:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .fb-claim-table .fb-claim-item-media {
+        grid-template-columns: 66px minmax(0, 1fr);
+        column-gap: 10px;
+    }
+
+    .fb-claim-table .fb-claim-item-thumb,
+    .fb-claim-table .fb-claim-item-placeholder {
+        width: 66px !important;
+        height: 66px !important;
+    }
+}
+
+/*
+ * V18 — Mobile claim card information hierarchy.
+ * Applicant and date share the second row; location receives a full row.
+ * Desktop remains untouched.
+ */
+@media (max-width: 700px) {
+    .fb-claim-table tbody tr {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        align-items: stretch;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(1) {
+        grid-column: 1 / -1 !important;
+        grid-row: 1;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(2) {
+        grid-column: 1 !important;
+        grid-row: 2;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(4) {
+        grid-column: 2 !important;
+        grid-row: 2;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(3) {
+        grid-column: 1 / -1 !important;
+        grid-row: 3;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(5) {
+        grid-column: 1 / -1 !important;
+        grid-row: 4;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(6) {
+        grid-column: 1 / -1 !important;
+        grid-row: 5;
+    }
+
+    .fb-claim-table td:nth-child(2),
+    .fb-claim-table td:nth-child(3),
+    .fb-claim-table td:nth-child(4) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-claim-table td:nth-child(3) {
+        border-bottom: 1px solid #f4ebef !important;
+    }
+}
+
+@media (max-width: 390px) {
+    .fb-claim-table tbody tr {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(2) {
+        grid-column: 1 !important;
+        grid-row: 2;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(4) {
+        grid-column: 2 !important;
+        grid-row: 2;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(3) {
+        grid-column: 1 / -1 !important;
+        grid-row: 3;
+    }
+}
+
+
+/*
+ * V19 — Mobile status/action grouping.
+ * Remove the divider between status and detail action, then make the action
+ * full-width with consistent spacing. Desktop is intentionally unchanged.
+ */
+@media (max-width: 700px) {
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(5) {
+        border-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .fb-claim-table tbody tr > td:not([colspan]):nth-child(6) {
+        border: 0 !important;
+        padding: 12px 0 2px !important;
+        margin: 0 !important;
+    }
+
+    .fb-claim-table tbody tr > td:nth-child(6) .fb-admin-detail-action {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 50px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        white-space: normal;
+        text-align: center;
+    }
+}

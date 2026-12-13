@@ -1,0 +1,74 @@
+/*
+ * FindBack Claims toolbar — mobile 1–1–2 final override (V24)
+ * Loaded after admin-search-consistency.css to prevent its responsive
+ * grid rules from narrowing the status dropdown.
+ * Scoped to /admin/claims only. Desktop remains unchanged.
+ */
+@media (max-width: 700px) {
+    body.fb-admin-body .fb-claim-panel form.fb-claim-filters {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        grid-template-rows: 48px 48px 48px !important;
+        grid-auto-flow: row !important;
+        align-items: stretch !important;
+        align-content: start !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    body.fb-admin-body .fb-claim-panel form.fb-claim-filters > .fb-admin-search-control,
+    body.fb-admin-body .fb-claim-panel form.fb-claim-filters > input[type="search"] {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+        justify-self: stretch !important;
+        align-self: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+        box-sizing: border-box !important;
+    }
+    body.fb-admin-body .fb-claim-panel form.fb-claim-filters > select[name="status"] {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        justify-self: stretch !important;
+        align-self: stretch !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+    body.fb-admin-body .fb-claim-panel form.fb-claim-filters > button[type="submit"] {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        justify-self: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+    body.fb-admin-body .fb-claim-panel form.fb-claim-filters > a.fb-claim-reset {
+        grid-column: 2 !important;
+        grid-row: 3 !important;
+        justify-self: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+}

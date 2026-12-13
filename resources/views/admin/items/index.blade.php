@@ -15,6 +15,18 @@
     <link rel="stylesheet" href="{{ asset('css/admin/hover-consistency.css') }}?v=20261115-6">
     <link rel="stylesheet" href="{{ asset('css/admin/hover-line.css') }}?v=20261115-7">
     <link rel="stylesheet" href="{{ asset('css/admin/items-selective-text.css') }}?v=20261206-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-mobile-polish-v1.css') }}?v=20261207-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-mobile-status-row-v3.css') }}?v=20261208-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-mobile-empty-filter-v5.css') }}?v=20261209-26">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-filter-repair-v21.css') }}?v=20261209-21">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-filter-trigger-lock-v23.css') }}?v=20261209-23">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-filter-final-v28.css') }}?v=20261209-29">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-search-integrated-v34.css') }}?v=20261209-34">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-search-interaction-v35.css') }}?v=20261209-35">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-search-control-alignment-v37.css') }}?v=20261209-37">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-search-alignment-v36.css') }}?v=20261209-36">
+    <link rel="stylesheet" href="{{ asset('css/admin/items-search-mobile-consistency-v38.css') }}?v=20261209-38">
+    <link rel="stylesheet" href="{{ asset('css/admin/report-card-mobile-consistency-v1.css') }}?v=20261209-1">
 @endsection
 
 @section('content')
@@ -30,7 +42,7 @@
 
         <div>
 
-            <p class="fb-eyebrow">ADMINISTRASI · FINDBACK KAMPUS</p>
+            <p class="fb-eyebrow">ADMINISTRASI Â· FINDBACK KAMPUS</p>
 
             <h1>Laporan <span>Barang</span></h1>
 
@@ -124,7 +136,7 @@
                         Nama Barang
                     </span>
                     <input type="text" name="title" minlength="2" maxlength="100" required pattern="(?=.*\p{L})[\p{L}\p{N}\s().-]{2,100}"
-                           title="Nama barang wajib mengandung huruf; angka boleh digunakan untuk tipe atau seri. Gunakan hanya huruf, angka, spasi, titik, tanda hubung, atau kurung (2–100 karakter)."
+                           title="Nama barang wajib mengandung huruf; angka boleh digunakan untuk tipe atau seri. Gunakan hanya huruf, angka, spasi, titik, tanda hubung, atau kurung (2â€“100 karakter)."
                            value="{{ old('title') }}" placeholder="Contoh: iPhone 15 Pro Max atau Dompet hitam">
                 </label>
 
@@ -189,7 +201,7 @@
                             </svg>
                         </span>
                         <strong class="fb-add-upload-title">Pilih foto barang</strong>
-                        <span class="fb-add-upload-hint" id="fb-add-file-rules">Format JPG, PNG, atau WebP · Maksimal 5 MB</span>
+                        <span class="fb-add-upload-hint" id="fb-add-file-rules">Format JPG, PNG, atau WebP Â· Maksimal 5 MB</span>
                         <span class="fb-add-file-name" id="fb-add-file-name" aria-live="polite">Belum ada foto yang dipilih</span>
                         <img id="fb-add-photo-preview" class="fb-add-photo-preview"
                              alt="Pratinjau foto barang" hidden>
@@ -268,80 +280,97 @@
 
         </div>
 
-        <form method="GET" action="{{ route('admin.items.index') }}" class="fb-items-filter fb-v20-filter fb-report-filter" role="search">
+        <form method="GET" action="{{ route('admin.items.index') }}" class="fb-items-filter fb-v20-filter fb-report-filter fb-items-filter-v1" role="search" data-fb-filter-form>
+            <div class="fb-items-search-wrap">
+                <label class="fb-items-search fb-v20-search">
+                    <span class="sr-only">Cari nama barang, lokasi, atau kode barang</span>
+                    <svg class="fb-items-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 5 5" />
+                    </svg>
+                    <input name="search" type="search" maxlength="100" placeholder="Cari barang, lokasi, atau BRG-0001..."
+                        value="{{ request('search') }}" spellcheck="false" autocorrect="off" autocapitalize="off"
+                        data-fb-search-input>
+                    <button type="button" class="fb-items-search-clear" aria-label="Hapus kata pencarian"
+                        title="Hapus kata pencarian" data-fb-search-clear hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </label>
+            </div>
 
-            <label class="fb-items-search fb-v20-search">
-
-                <span class="sr-only">Cari nama barang, lokasi, atau kode barang</span>
-
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-
-                    <circle cx="11" cy="11" r="7" />
-
-                    <path d="m16 16 5 5" />
-
+            <button type="button" class="fb-items-filter-toggle" aria-expanded="false"
+                aria-controls="fb-items-filter-panel" data-fb-filter-toggle>
+                <span class="fb-items-filter-toggle-main">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z" />
+                    </svg>
+                    <span>Filter Laporan</span>
+                </span>
+                <span class="fb-items-filter-toggle-meta">Jenis, tahap, dan status laporan</span>
+                <svg class="fb-items-filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m7 10 5 5 5-5" />
                 </svg>
+            </button>
 
-                <input name="search" type="search" maxlength="100" placeholder="Cari barang, lokasi, atau BRG-0001..."
-
-                    value="{{ request('search') }}" spellcheck="false" autocorrect="off" autocapitalize="off">
-
-            </label>
-
-            <label class="fb-v20-field"><span>Jenis Barang</span><select name="type">
-
+            <div class="fb-items-filter-panel" id="fb-items-filter-panel" data-fb-filter-panel>
+                <div class="fb-items-filter-sheet-head">
+                    <div class="fb-items-filter-sheet-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z" />
+                        </svg>
+                        <h3>Filter Laporan</h3>
+                    </div>
+                    <button type="button" class="fb-items-filter-sheet-close"
+                        aria-label="Tutup filter" data-fb-filter-close>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
+                <label class="fb-v20-field"><span>Jenis Barang</span><select name="type">
                     <option value="">Semua Jenis Barang</option>
-
                     <option value="lost" @selected(request('type') === 'lost')>Barang Hilang</option>
-
                     <option value="found" @selected(request('type') === 'found')>Barang Ditemukan</option>
-
                 </select></label>
 
-            <label class="fb-v20-field"><span>Tahap Laporan</span><select name="group">
-
+                <label class="fb-v20-field"><span>Tahap Laporan</span><select name="group">
                     <option value="semua" @selected($group === 'semua')>Semua Tahap Laporan</option>
-
                     <option value="aktif" @selected($group === 'aktif')>Aktif (Terverifikasi/Klaim)</option>
-
                     <option value="selesai" @selected($group === 'selesai')>Selesai (Dikembalikan)</option>
-
                 </select></label>
 
-            <label class="fb-v20-field"><span>Status Laporan</span><select name="status">
-
+                <label class="fb-v20-field"><span>Status Laporan</span><select name="status">
                     <option value="">Semua Status Laporan</option>
-
                     @foreach (array_intersect_key(\App\Support\WorkflowStatus::reports(), array_flip(['verified', 'claimed', 'returned'])) as $key => $value)
-
                         <option value="{{ $key }}" @selected(request('status') === $key)>{{ $value }}</option>
-
                     @endforeach
-
                 </select></label>
 
-            <button type="submit" class="fb-items-apply fb-v20-action"><svg viewBox="0 0 24 24" fill="none"
-
-                    stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
-
-                    <path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z" />
-
-                </svg><span>Terapkan</span></button>
-
-            <a href="{{ route('admin.items.index') }}" class="fb-items-reset fb-v20-action"><svg
-                    viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-                    <path d="M4 8.5H13.5C17.5 8.5 20 11 20 14.5C20 18 17.5 20 14 20H10"
-                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M4.2 8.5L10 3.5V13.5L4.2 8.5Z" fill="currentColor" />
-                </svg><span>Atur Ulang</span></a>
-
+                <div class="fb-items-filter-actions">
+                    <button type="submit" class="fb-items-apply fb-v20-action">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5L4 5Z" />
+                        </svg><span>Terapkan</span>
+                    </button>
+                    <button type="button" class="fb-items-reset fb-v20-action" data-fb-filter-reset>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                            <path d="M4 8.5H13.5C17.5 8.5 20 11 20 14.5C20 18 17.5 20 14 20H10"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M4.2 8.5L10 3.5V13.5L4.2 8.5Z" fill="currentColor" />
+                        </svg><span>Atur Ulang</span>
+                    </button>
+                </div>
+            </div>
         </form>
 
-        <p class="fb-v24-filter-help">Gunakan <strong>Atur Ulang</strong> jika kombinasi filter tidak menghasilkan data.
-            Laporan yang masih diperiksa atau ditolak ada di
-            Verifikasi Laporan.</p>
+        {{-- Ringkasan chip filter dihilangkan agar tampilan tetap ringkas di desktop dan mobile. --}}
 
-        <div class="fb-items-table-wrap">
+
+<div class="fb-items-table-wrap">
 
             <table class="fb-items-table">
 
@@ -420,6 +449,7 @@
                                     <div class="fb-items-name">
 
                                         <strong>{{ $item->title }}</strong><small>BRG-{{ str_pad((string) $item->id, 4, '0', STR_PAD_LEFT) }}</small>
+                                        <span class="fb-items-badge fb-mobile-item-type {{ $item->type === 'found' ? 'is-found' : 'is-lost' }}">{{ $item->type === 'found' ? 'Ditemukan' : 'Hilang' }}</span>
 
                                     </div>
 
@@ -478,8 +508,15 @@
                                         <p>Kembali ke halaman pertama untuk melihat hasil.</p>
                                         <a class="fb-items-reset" href="{{ $items->url(1) }}">Halaman Pertama</a>
                                     @else
+                                        <span class="fb-items-empty-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="10.8" cy="10.8" r="6.8" />
+                                                <path d="m16 16 4.2 4.2M8.2 10.8h5.2" />
+                                            </svg>
+                                        </span>
                                         <strong>Tidak ada barang yang cocok dengan filter ini</strong>
-                                        <p>Ubah filter atau tampilkan semua laporan.</p>
+                                        <p>Belum ada laporan yang sesuai dengan pilihan pencarian dan filter. Coba ubah filter atau tampilkan semua laporan.</p>
                                         <a class="fb-items-reset" href="{{ route('admin.items.index') }}">Atur Ulang Filter</a>
                                     @endif
                                 </div>
@@ -496,37 +533,11 @@
 
         </div>
 
-        @if ($items->hasPages())
-
-            <div class="fb-items-pagination"><span>Menampilkan {{ $items->firstItem() }}–{{ $items->lastItem() }} dari
-
-                    {{ $items->total() }}</span>
-
-                <div>
-
-                    @if ($items->onFirstPage())
-
-                    <span class="is-disabled">Sebelumnya</span>@else<a
-
-                            href="{{ $items->previousPageUrl() }}">Sebelumnya</a>
-
-                    @endif
-
-                    <span>Halaman {{ $items->currentPage() }} / {{ $items->lastPage() }}</span>
-
-                    @if ($items->hasMorePages())
-
-                    <a href="{{ $items->nextPageUrl() }}">Berikutnya</a>@else<span
-
-                            class="is-disabled">Berikutnya</span>
-
-                    @endif
-
-                </div>
-
-            </div>
-
-        @endif
+        @include('shared.pagination', [
+            'paginator' => $items,
+            'wrapperClass' => 'fb-items-pagination',
+            'itemLabel' => 'laporan',
+        ])
 
     </section>
 
@@ -534,6 +545,10 @@
 
     {{-- FINDBACK_ADMIN_AKSI_V17_END --}}
 
+
+
 @include('shared.description-counter')
     </div>
 @endsection
+
+

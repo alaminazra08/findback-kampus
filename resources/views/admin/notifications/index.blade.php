@@ -5,7 +5,12 @@
 
 @section('page-styles')
     <link rel="stylesheet" href="{{ asset('css/admin/header-consistency.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-center.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-center.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-mobile-v1.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-mobile-v2.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-consistency-v3.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-mobile-final-v2.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-notifications-mobile-final-v3.css') }}?v=3">
 @endsection
 
 @section('content')

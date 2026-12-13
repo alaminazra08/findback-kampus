@@ -1,0 +1,388 @@
+/* FindBack — one responsive pagination system for every Admin and User list. */
+.fb-pagination {
+    --fb-page-accent: #8b123f;
+    --fb-page-accent-dark: #68102f;
+    --fb-page-border: #eadfe4;
+    --fb-page-muted: #81747a;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 16px 20px;
+    border-top: 1px solid #f0e8ec;
+}
+
+.fb-pagination *,
+.fb-pagination *::before,
+.fb-pagination *::after {
+    box-sizing: border-box;
+}
+
+.fb-pagination__summary {
+    flex: 1 1 220px;
+    min-width: 0;
+    margin: 0;
+    color: var(--fb-page-muted);
+    font-size: 12.5px;
+    line-height: 1.55;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.fb-pagination__summary strong {
+    color: #49333d;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.fb-pagination__nav {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    margin-left: auto;
+}
+
+.fb-pagination__control,
+.fb-pagination__number {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--fb-page-border);
+    border-radius: 10px;
+    background: #fff;
+    color: #681633;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.fb-pagination__control {
+    gap: 6px;
+    padding-inline: 12px;
+}
+
+.fb-pagination__control svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fb-pagination__number.is-active {
+    border-color: var(--fb-page-accent);
+    background: var(--fb-page-accent);
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(139, 18, 63, .18);
+}
+
+.fb-pagination__ellipsis {
+    display: inline-flex;
+    flex: 0 0 16px;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    color: #998b91;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fb-pagination__control.is-disabled {
+    border-color: #f0eaed;
+    background: #fbf9fa;
+    color: #b9adb2;
+    cursor: not-allowed;
+}
+
+.fb-pagination__nav a:hover {
+    border-color: #c98aa3;
+    background: #fff7fa;
+    color: var(--fb-page-accent-dark);
+}
+
+.fb-pagination__number.is-active:hover {
+    border-color: var(--fb-page-accent);
+    background: var(--fb-page-accent);
+    color: #fff;
+}
+
+.fb-pagination__nav a:focus-visible {
+    outline: 3px solid rgba(139, 18, 63, .2);
+    outline-offset: 2px;
+}
+
+/* Override older page-specific pagination rules without changing their layouts. */
+.fb-admin-body .fb-pagination,
+.cu-body .fb-pagination {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.fb-admin-body .fb-pagination .fb-pagination__nav,
+.cu-body .fb-pagination .fb-pagination__nav {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 0 0 0 auto;
+}
+
+.fb-admin-body .fb-pagination .fb-pagination__control,
+.fb-admin-body .fb-pagination .fb-pagination__number,
+.cu-body .fb-pagination .fb-pagination__control,
+.cu-body .fb-pagination .fb-pagination__number {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--fb-page-border);
+    border-radius: 10px;
+    background: #fff;
+    color: #681633;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fb-admin-body .fb-pagination .fb-pagination__number.is-active,
+.cu-body .fb-pagination .fb-pagination__number.is-active {
+    border-color: var(--fb-page-accent);
+    background: var(--fb-page-accent);
+    color: #fff;
+}
+
+.fb-admin-body .fb-pagination .fb-pagination__control.is-disabled,
+.cu-body .fb-pagination .fb-pagination__control.is-disabled {
+    border-color: #f0eaed;
+    background: #fbf9fa;
+    color: #b9adb2;
+}
+
+/* Legacy wrappers remain available for spacing and page-specific scripts only. */
+.fb-admin-body .fb-inbox-pagination,
+.fb-admin-body .fb-workflow-pages {
+    max-width: 100%;
+    overflow: visible;
+}
+
+@media (min-width: 761px) {
+    .fb-admin-body .match-wrap .fb-pagination.match-pagination {
+        padding: 16px 22px;
+    }
+}
+
+.fb-admin-body .fb-pagination.fb-claim-pages,
+.fb-admin-body .fb-pagination.fb-items-pagination,
+.fb-admin-body .fb-pagination.match-pagination,
+.fb-admin-body .fb-pagination.fb-v-pagination,
+.fb-admin-body .fb-pagination.fb-inbox-pagination,
+.fb-admin-body .fb-pagination.fb-workflow-pages,
+.fb-admin-body .fb-pagination.fb-users-pagination,
+.fb-admin-body .fb-pagination.fb-report-pagination,
+.fb-admin-body .fb-pagination.fb-recent-pagination {
+    border-top: 1px solid #f0e8ec;
+}
+
+/* User notification page keeps its AJAX hooks while using the shared visuals. */
+.nf #nf-panel .fb-pagination.nf-pager {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    width: 100%;
+    min-height: 0;
+    padding: 15px 22px;
+    margin: 0;
+    border-top: 1px solid var(--ln, #f0e8ec);
+}
+
+.nf #nf-panel .fb-pagination.nf-pager .fb-pagination__summary {
+    flex: 1 1 220px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    color: var(--mut, #81747a);
+    text-align: left;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.nf #nf-panel .fb-pagination.nf-pager .fb-pagination__nav.nf-pager-nav {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: auto;
+    margin: 0 0 0 auto;
+}
+
+@media (max-width: 760px) {
+    .fb-pagination,
+    .fb-admin-body .fb-pagination,
+    .cu-body .fb-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+    }
+
+    .fb-pagination__summary,
+    .fb-admin-body .fb-pagination .fb-pagination__summary,
+    .cu-body .fb-pagination .fb-pagination__summary {
+        flex: 0 0 auto;
+        width: 100%;
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .fb-pagination__nav,
+    .fb-admin-body .fb-pagination .fb-pagination__nav,
+    .cu-body .fb-pagination .fb-pagination__nav {
+        justify-content: center;
+        width: 100%;
+        margin: 0;
+        gap: 5px;
+    }
+
+    .nf #nf-panel .fb-pagination.nf-pager {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 13px 14px;
+    }
+
+    .nf #nf-panel .fb-pagination.nf-pager .fb-pagination__summary {
+        flex: 0 0 auto;
+        width: 100%;
+        text-align: left;
+    }
+
+    .nf #nf-panel .fb-pagination.nf-pager .fb-pagination__nav.nf-pager-nav {
+        justify-content: center;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .fb-pagination,
+    .fb-admin-body .fb-pagination,
+    .cu-body .fb-pagination {
+        padding: 12px 10px;
+    }
+
+    .fb-pagination__nav,
+    .fb-admin-body .fb-pagination .fb-pagination__nav,
+    .cu-body .fb-pagination .fb-pagination__nav {
+        gap: 4px;
+    }
+
+    .fb-pagination__control,
+    .fb-pagination__number,
+    .fb-admin-body .fb-pagination .fb-pagination__control,
+    .fb-admin-body .fb-pagination .fb-pagination__number,
+    .cu-body .fb-pagination .fb-pagination__control,
+    .cu-body .fb-pagination .fb-pagination__number {
+        min-width: 34px;
+        min-height: 35px;
+        padding-inline: 7px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .fb-pagination__control,
+    .fb-admin-body .fb-pagination .fb-pagination__control,
+    .cu-body .fb-pagination .fb-pagination__control {
+        width: 35px;
+        min-width: 35px;
+        padding: 0;
+    }
+
+    .fb-pagination__control-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .fb-pagination__control svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .fb-pagination__ellipsis {
+        flex-basis: 12px;
+        min-width: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .fb-pagination,
+    .fb-admin-body .fb-pagination,
+    .cu-body .fb-pagination {
+        padding-inline: 8px;
+    }
+
+    .fb-pagination__control,
+    .fb-pagination__number,
+    .fb-admin-body .fb-pagination .fb-pagination__control,
+    .fb-admin-body .fb-pagination .fb-pagination__number,
+    .cu-body .fb-pagination .fb-pagination__control,
+    .cu-body .fb-pagination .fb-pagination__number {
+        min-width: 32px;
+        min-height: 33px;
+        padding-inline: 6px;
+        font-size: 11.5px;
+    }
+
+    .fb-pagination__control,
+    .fb-admin-body .fb-pagination .fb-pagination__control,
+    .cu-body .fb-pagination .fb-pagination__control {
+        width: 33px;
+        min-width: 33px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-pagination__control,
+    .fb-pagination__number {
+        transition: none;
+    }
+}

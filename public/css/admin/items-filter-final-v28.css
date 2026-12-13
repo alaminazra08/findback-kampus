@@ -1,0 +1,68 @@
+/* FindBack V28 — clean active-filter area and smooth filter sheet motion. */
+.fb-items-page .fb-items-active-filters {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    /* The launcher/card remains fixed; only the bottom sheet moves. */
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open,
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+        will-change: translate, opacity;
+        backface-visibility: hidden;
+        transform: none !important;
+    }
+
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open {
+        animation: fbItemsSheetRiseV28 340ms cubic-bezier(.22, .85, .25, 1) both !important;
+        pointer-events: auto !important;
+    }
+
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+        animation: fbItemsSheetFallV28 320ms cubic-bezier(.4, 0, .2, 1) both !important;
+        pointer-events: none !important;
+    }
+
+    #fb-items-filter-backdrop,
+    .fb-items-filter-backdrop {
+        opacity: 1 !important;
+        transition: opacity 320ms ease !important;
+    }
+
+    #fb-items-filter-backdrop.is-closing,
+    .fb-items-filter-backdrop.is-closing {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+@keyframes fbItemsSheetRiseV28 {
+    from { translate: 0 100%; opacity: .96; }
+    to   { translate: 0 0; opacity: 1; }
+}
+
+@keyframes fbItemsSheetFallV28 {
+    from { translate: 0 0; opacity: 1; }
+    to   { translate: 0 100%; opacity: .96; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open,
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-closing,
+    #fb-items-filter-backdrop,
+    .fb-items-filter-backdrop {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+}
+
+
+/* V29: keep the mobile filter sheet in place after Reset; normal open/close
+   interactions continue to use the smooth V28 motion. */
+@media (max-width: 700px) {
+    .fb-items-filter-portal-root .fb-items-filter-panel.is-open.is-instant {
+        animation: none !important;
+        transition: none !important;
+        translate: 0 0 !important;
+        opacity: 1 !important;
+    }
+}

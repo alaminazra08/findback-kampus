@@ -5065,3 +5065,62 @@ form.cu-filter + .cu-result + .cu-cards .cu-empty {
         display: none !important;
     }
 }
+
+
+/* FindBack user toast: readable, responsive, and safe from icon mojibake wrapping. */
+.cu-toast-stack {
+    width: min(560px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+}
+
+.cu-toast-stack .cu-alert {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.cu-toast-stack .cu-toast-icon {
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-height: 1;
+}
+
+.cu-toast-stack .cu-toast-message {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .cu-toast-stack {
+        top: 125px;
+        width: calc(100vw - 28px);
+        max-width: 420px;
+    }
+
+    .cu-toast-stack .cu-alert {
+        width: 100%;
+        min-height: 60px;
+        padding: 12px 14px;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .cu-toast-stack .cu-toast-icon {
+        flex-basis: 36px;
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        font-size: 21px;
+    }
+}

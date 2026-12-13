@@ -31,7 +31,11 @@
                 @empty<div class="fb-inbox-empty fb-refactor fb-inbox-empty-height"><strong>Belum Ada
                             Percakapan</strong><span>Pesan pengguna akan muncul setelah proses klaim.</span></div>
                 @endforelse
-                <div class="fb-inbox-pagination">{{ $users->links() }}</div>
+                @include('shared.pagination', [
+                    'paginator' => $users,
+                    'wrapperClass' => 'fb-inbox-pagination',
+                    'itemLabel' => 'percakapan',
+                ])
             </aside>
             <section class="fb-inbox-main">
                 @if ($selectedUser)
@@ -95,7 +99,11 @@
                         <div class="fb-inbox-note">{{ $errors->first() }}</div>
                     @endif
                     @if (session('success'))
-                        <div class="fb-inbox-note">{{ session('success') }}</div>
+                        <div class="fb-claim-toast" data-fb-claim-toast data-duration="8000" role="status" aria-live="polite" aria-atomic="true">
+                            <span class="fb-claim-toast-icon" aria-hidden="true">✓</span>
+                            <span class="fb-claim-toast-copy"><strong>Pesan berhasil dikirim</strong><small>{{ session('success') }}</small></span>
+                            <button type="button" class="fb-claim-toast-close" aria-label="Tutup notifikasi" data-fb-claim-toast-close>&times;</button>
+                        </div>
                     @endif
                 @else<div class="fb-inbox-empty"><strong>Pilih Percakapan</strong><span>Klik nama pengguna di sebelah
                             kiri untuk melihat seluruh pesannya.</span></div>

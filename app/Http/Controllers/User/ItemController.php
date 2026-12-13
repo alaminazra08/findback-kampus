@@ -31,8 +31,11 @@ class ItemController extends Controller
         $sort = $request->validate(['sort' => ['nullable', 'in:new,old']])['sort'] ?? 'new';
         $direction = $sort === 'old' ? 'asc' : 'desc';
         $query->orderBy('created_at', $direction)->orderBy('id', $direction);
-        $perPage = (int) ($request->validate(['per_page' => ['nullable', 'in:8,9,12']])['per_page'] ?? 12);
-        $items = $query->paginate($perPage)->withQueryString()->fragment('daftar-barang');
+        // Keep public catalog pagination aligned with the 10-item FindBack standard.
+        $items = $query
+            ->paginate(10)
+            ->appends($request->except(['per_page', 'page']))
+            ->fragment('daftar-barang');
         return view('user.items.index', compact('items', 'filters', 'sort'));
     }
 

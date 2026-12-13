@@ -1,0 +1,88 @@
+/* FindBack - Status Klaim responsive proportional indicators */
+.fs-page .fs-claim-status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+.fs-page .fs-claim-status-item {
+    min-width: 0;
+    width: 100%;
+}
+.fs-page .fs-claim-status-item .fs-status-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    padding: 13px 0 8px;
+    border-bottom: 0;
+    line-height: 1.5;
+}
+.fs-page .fs-claim-status-item .fs-status-row span {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #493640;
+}
+.fs-page .fs-claim-status-item .fs-status-row strong {
+    flex: 0 0 auto;
+    min-width: 2ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.fs-page .fs-claim-status-item .fs-meter {
+    width: 100%;
+    height: 7px;
+    margin: 0 0 11px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f5e8ee;
+}
+.fs-page .fs-claim-status-item .fs-meter i {
+    display: block;
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b52b60 0%, #850c2d 100%);
+    transition: width .25s ease;
+}
+.fs-page .fs-claim-status-item:last-child .fs-meter {
+    margin-bottom: 0;
+}
+@media (max-width: 850px) {
+    .fs-page .fs-claim-status-list,
+    .fs-page .fs-claim-status-item {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .fs-page .fs-claim-status-item .fs-status-row {
+        gap: 10px;
+        padding-top: 12px;
+    }
+}
+@media (max-width: 600px) {
+    .fs-page .fs-panel {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .fs-page .fs-claim-status-item .fs-status-row {
+        font-size: 12.5px;
+        padding: 12px 0 8px;
+    }
+    .fs-page .fs-claim-status-item .fs-status-row strong {
+        font-size: 13px;
+    }
+    .fs-page .fs-claim-status-item .fs-meter {
+        height: 7px;
+        margin-bottom: 9px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fs-page .fs-claim-status-item .fs-meter i {
+        transition: none;
+    }
+}

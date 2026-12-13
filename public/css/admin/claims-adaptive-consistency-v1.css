@@ -1,0 +1,144 @@
+/*
+ * FindBack Kampus — Klaim & Pengembalian
+ * Adaptive panel height + stable desktop table + responsive safeguards.
+ * Scoped to the admin claims index page. No routes, queries, data or workflow changes.
+ */
+
+/* Main panel follows its content; it must not reserve a tall empty area. */
+.fb-work-claims ~ .fb-claim-panel,
+.fb-claim-panel {
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch;
+}
+
+/* The result area grows only as rows or pagination are added. */
+.fb-claim-panel .fb-claim-table-scroll {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+.fb-claim-panel .fb-claim-table {
+    height: auto !important;
+    min-height: 0 !important;
+    border-collapse: collapse;
+}
+
+/* Empty state: compact but still visually centered and easy to notice. */
+.fb-claim-panel .fb-claim-table td[colspan="6"] {
+    padding: 0 !important;
+    vertical-align: middle;
+}
+
+.fb-claim-panel .fb-claim-empty {
+    box-sizing: border-box;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 34px 18px 36px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.fb-claim-panel .fb-claim-empty > span {
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.fb-claim-panel .fb-claim-empty > strong {
+    margin: 8px 0 !important;
+}
+
+.fb-claim-panel .fb-claim-empty > p {
+    max-width: 560px;
+    line-height: 1.65;
+}
+
+/* Desktop: stable column geometry regardless of result count. */
+@media (min-width: 701px) {
+    .fb-claim-panel .fb-claim-table {
+        width: 100% !important;
+        min-width: 1060px;
+        table-layout: fixed;
+    }
+
+    .fb-claim-panel .fb-claim-table th,
+    .fb-claim-panel .fb-claim-table td {
+        box-sizing: border-box;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-claim-panel .fb-claim-table th:nth-child(1),
+    .fb-claim-panel .fb-claim-table td:nth-child(1) { width: 27%; }
+
+    .fb-claim-panel .fb-claim-table th:nth-child(2),
+    .fb-claim-panel .fb-claim-table td:nth-child(2) { width: 12%; }
+
+    .fb-claim-panel .fb-claim-table th:nth-child(3),
+    .fb-claim-panel .fb-claim-table td:nth-child(3) { width: 12%; }
+
+    .fb-claim-panel .fb-claim-table th:nth-child(4),
+    .fb-claim-panel .fb-claim-table td:nth-child(4) { width: 15%; }
+
+    .fb-claim-panel .fb-claim-table th:nth-child(5),
+    .fb-claim-panel .fb-claim-table td:nth-child(5) { width: 20%; }
+
+    .fb-claim-panel .fb-claim-table th:nth-child(6),
+    .fb-claim-panel .fb-claim-table td:nth-child(6) { width: 14%; }
+}
+
+/* Mobile: retain the existing card-style row layout and prevent overflow. */
+@media (max-width: 700px) {
+    .fb-claim-panel {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px !important;
+    }
+
+    .fb-claim-panel .fb-claim-table-scroll {
+        overflow: visible !important;
+    }
+
+    .fb-claim-panel .fb-claim-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed;
+    }
+
+    .fb-claim-panel .fb-claim-table td[colspan="6"] {
+        display: block;
+        width: 100%;
+    }
+
+    .fb-claim-panel .fb-claim-empty {
+        padding: 30px 12px 32px !important;
+        text-align: center;
+    }
+
+    .fb-claim-panel .fb-claim-empty > p {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 390px) {
+    .fb-claim-panel .fb-claim-empty {
+        padding: 26px 8px 28px !important;
+    }
+}
+
+/* Keep the panel itself still; only normal control focus/hover feedback remains. */
+@media (prefers-reduced-motion: reduce) {
+    .fb-claim-panel,
+    .fb-claim-panel * {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

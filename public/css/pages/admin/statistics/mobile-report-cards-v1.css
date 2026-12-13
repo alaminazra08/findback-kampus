@@ -1,0 +1,268 @@
+/*
+ * FindBack Kampus — Statistics mobile report cards V1
+ * Scoped to Admin > Laporan & Statistik. Desktop table remains unchanged.
+ */
+@media (max-width: 700px) {
+    .fs-page .fb-recent-reports {
+        padding: 18px 16px !important;
+        border-radius: 20px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-panel-head {
+        align-items: flex-start !important;
+        gap: 8px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-panel-head h2 {
+        font-size: 17px !important;
+        line-height: 1.35 !important;
+        letter-spacing: -.3px;
+    }
+
+    .fs-page .fb-recent-reports .fb-panel-head p {
+        font-size: 11.5px !important;
+        line-height: 1.55 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-reports {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 13px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-card {
+        position: relative !important;
+        display: block !important;
+        min-width: 0 !important;
+        padding: 15px !important;
+        border: 1px solid #eee1e7 !important;
+        border-radius: 18px !important;
+        background: #fff !important;
+        box-shadow: 0 5px 18px rgba(73, 20, 43, .045) !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-top {
+        display: flex !important;
+        align-items: center !important;
+        gap: 11px !important;
+        min-width: 0 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-photo {
+        flex: 0 0 62px !important;
+        width: 62px !important;
+        height: 62px !important;
+        min-width: 62px !important;
+        border: 1px solid #eee1e7 !important;
+        border-radius: 13px !important;
+        background: #fcf5f8 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-title {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-items: start !important;
+        gap: 7px !important;
+        min-width: 0 !important;
+        max-width: calc(100% - 92px) !important;
+        padding-right: 0 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-title strong {
+        color: #321927 !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-title .fb-report-type {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 27px !important;
+        padding: 5px 11px !important;
+        border: 1px solid transparent !important;
+        border-radius: 999px !important;
+        font-size: 11px !important;
+        font-weight: 750 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-title .fb-report-type.is-found {
+        color: #247653 !important;
+        background: #eaf6ef !important;
+        border-color: #d5ecdf !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-title .fb-report-type.is-lost {
+        color: #a52b50 !important;
+        background: #fff0f4 !important;
+        border-color: #f4d9e2 !important;
+    }
+
+    /* Status is a label, not an action button. Place it at the top-right. */
+    .fs-page .fb-recent-reports .fb-mobile-status {
+        position: absolute !important;
+        top: 15px !important;
+        right: 14px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        max-width: 94px !important;
+        min-width: 0 !important;
+        min-height: 27px !important;
+        padding: 5px 9px !important;
+        border: 1px solid #d8eee1 !important;
+        border-radius: 999px !important;
+        background: #eaf7ef !important;
+        color: #24734e !important;
+        font-size: 10.5px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        white-space: normal !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-mobile-status.status-rejected,
+    .fs-page .fb-recent-reports .fb-mobile-status.status-revision_requested,
+    .fs-page .fb-recent-reports .fb-mobile-status.status-needs_revision {
+        border-color: #f2d5de !important;
+        background: #fff0f3 !important;
+        color: #a52b50 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-mobile-status.status-pending {
+        border-color: #f0e1bd !important;
+        background: #fff8e8 !important;
+        color: #94671c !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        align-items: start !important;
+        gap: 10px 14px !important;
+        margin-top: 13px !important;
+        padding-top: 12px !important;
+        border-top: 1px solid #f0e7ec !important;
+        color: #75636d !important;
+        font-size: 11.5px !important;
+        line-height: 1.45 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details .fb-mobile-location,
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details .fb-mobile-date {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 3px !important;
+        min-width: 0 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details small {
+        color: #9a8791 !important;
+        font-size: 9.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: .55px !important;
+        text-transform: uppercase !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details strong {
+        color: #503445 !important;
+        font-size: 11.5px !important;
+        font-weight: 650 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-footer {
+        display: block !important;
+        margin-top: 13px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-footer .fb-recent-detail {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        padding: 10px 14px !important;
+        border: 1px solid #efcbd9 !important;
+        border-radius: 13px !important;
+        background: #fff7fa !important;
+        color: #86143f !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        transition: background-color .18s ease, border-color .18s ease, transform .18s ease !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-footer .fb-recent-detail svg {
+        width: 17px !important;
+        height: 17px !important;
+        flex: 0 0 17px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-footer .fb-recent-detail:active {
+        background: #fbedf3 !important;
+        transform: scale(.99);
+    }
+
+    .fs-page .fb-recent-reports .fb-recent-table-wrap {
+        display: none !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-recent-pagination {
+        margin-top: 14px !important;
+        padding-top: 13px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .fs-page .fb-recent-reports {
+        padding: 15px 12px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-card {
+        padding: 13px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-photo {
+        flex-basis: 56px !important;
+        width: 56px !important;
+        height: 56px !important;
+        min-width: 56px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-title {
+        max-width: calc(100% - 86px) !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-mobile-status {
+        top: 13px !important;
+        right: 12px !important;
+        max-width: 88px !important;
+        font-size: 9.5px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-footer .fb-recent-detail {
+        transition: none !important;
+    }
+}

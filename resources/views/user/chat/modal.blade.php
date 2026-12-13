@@ -19,12 +19,7 @@
             </div>
         </header>
 
-        {{-- Pemberitahuan --}}
-        @if (session('success'))
-            <p class="fb-chat-flash" role="status">
-                {{ session('success') }}
-            </p>
-        @endif
+        {{-- Pesan sukses ditampilkan satu kali melalui toast global pada layout Pengguna. --}}
 
         @if ($errors->any())
             <p class="fb-chat-flash is-error" role="alert">
@@ -139,9 +134,12 @@ data-recall-url="{{ route(
         {{-- Bagian pengiriman pesan --}}
         <div class="fb-chat-bottom">
 
-            @include('user.components.pages', [
-                'paginator' => $messages
-            ])
+            @if ($messages->hasPages())
+                @include('user.components.pages', [
+                    'paginator' => $messages,
+                    'itemLabel' => 'pesan',
+                ])
+            @endif
 
             @if ($canChat)
 
@@ -215,4 +213,4 @@ data-recall-url="{{ route(
 </div>
 
 <script src="{{ asset('js/shared/chat-tools.js') }}?v=17" defer></script>
-<script src="{{ asset('js/user/chat-modal.js') }}?v=30" defer></script>
+<script src="{{ asset('js/user/chat-modal.js') }}?v=20261213-lifecycle-v3" defer></script>

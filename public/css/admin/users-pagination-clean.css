@@ -1,0 +1,128 @@
+/* FindBack — Clean Minimal Pagination
+   One result summary, compact page numbers, and restrained burgundy accents. */
+.fb-users-page .fb-users-pagination--clean {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 72px;
+    padding: 14px 24px;
+    border-top: 1px solid #f0e7eb;
+    background: #fff;
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-pagination-summary {
+    margin: 0;
+    color: #766c74;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-pagination-controls {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    flex: 0 0 auto;
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-page-arrow,
+.fb-users-page .fb-users-pagination--clean .fb-users-page-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    box-sizing: border-box;
+    border: 1px solid #eadde4;
+    border-radius: 11px;
+    background: #fff;
+    color: #861440;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-page-arrow svg {
+    width: 17px;
+    height: 17px;
+}
+
+.fb-users-page .fb-users-pagination--clean a.fb-users-page-arrow:hover,
+.fb-users-page .fb-users-pagination--clean a.fb-users-page-number:hover {
+    color: #fff;
+    background: #941747;
+    border-color: #941747;
+    transform: translateY(-1px);
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-page-number.is-active {
+    color: #fff;
+    background: #861440;
+    border-color: #861440;
+    box-shadow: 0 3px 9px rgba(134, 20, 64, .15);
+    cursor: default;
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-page-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: #a99ca4;
+    font-size: 14px;
+}
+
+.fb-users-page .fb-users-pagination--clean .fb-users-page-arrow.is-disabled {
+    color: #c9bec4;
+    border-color: #f0e9ed;
+    background: #faf8f9;
+    cursor: not-allowed;
+}
+
+.fb-users-page .fb-users-pagination--clean a:focus-visible {
+    outline: 3px solid rgba(148, 23, 71, .2);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+    .fb-users-page .fb-users-pagination--clean {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 0;
+        padding: 17px 14px 19px;
+    }
+
+    .fb-users-page .fb-users-pagination--clean .fb-users-pagination-summary {
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .fb-users-page .fb-users-pagination--clean .fb-users-pagination-controls {
+        justify-content: center;
+        gap: 9px;
+    }
+
+    .fb-users-page .fb-users-pagination--clean .fb-users-page-arrow,
+    .fb-users-page .fb-users-pagination--clean .fb-users-page-number {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-users-page .fb-users-pagination--clean .fb-users-page-arrow,
+    .fb-users-page .fb-users-pagination--clean .fb-users-page-number {
+        transition: none;
+    }
+}

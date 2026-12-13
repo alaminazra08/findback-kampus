@@ -114,7 +114,11 @@
 
                 </div>
 
-                <div class="fb-workflow-pages">{{ $messages->links() }}</div>
+                @include('shared.pagination', [
+                    'paginator' => $messages,
+                    'wrapperClass' => 'fb-workflow-pages',
+                    'itemLabel' => 'pesan',
+                ])
                 @if ($canChat)
                     <div class="fb-chat-action-slot">
                     <form action="{{ route('admin.chat.store', $user->id) }}" method="POST" enctype="multipart/form-data"
@@ -131,8 +135,10 @@
                         @endif
 
                         @if (session('success'))
-                            <div class="chat-success">
-                                {{ session('success') }}
+                            <div class="fb-claim-toast" data-fb-claim-toast data-duration="8000" role="status" aria-live="polite" aria-atomic="true">
+                                <span class="fb-claim-toast-icon" aria-hidden="true">✓</span>
+                                <span class="fb-claim-toast-copy"><strong>Pesan berhasil dikirim</strong><small>{{ session('success') }}</small></span>
+                                <button type="button" class="fb-claim-toast-close" aria-label="Tutup notifikasi" data-fb-claim-toast-close>&times;</button>
                             </div>
                         @endif
 

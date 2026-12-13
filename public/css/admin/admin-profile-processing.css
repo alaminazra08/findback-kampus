@@ -137,3 +137,144 @@ body:has(.fb-admin-profile) :is(input:not([type="file"]), textarea, [contentedit
     margin: 0;
     overflow-wrap: anywhere;
 }
+
+
+/* =========================================================
+   FindBack Admin Profile — mobile responsive refinement V1
+   Desktop layout remains unchanged.
+   ========================================================= */
+@media (max-width: 620px) {
+    .fb-main .fb-admin-profile .fb-admin-profile-body {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 18px !important;
+        padding: 16px !important;
+    }
+
+    /* Identity: avatar and account details stay on one row. */
+    .fb-main .fb-admin-profile .fb-admin-profile-identity {
+        display: grid !important;
+        grid-template-columns: 76px minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        align-items: center !important;
+        justify-items: start !important;
+        column-gap: 14px !important;
+        row-gap: 4px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        text-align: left !important;
+        overflow-wrap: normal !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-avatar {
+        grid-column: 1 !important;
+        grid-row: 1 / span 2 !important;
+        width: 76px !important;
+        height: 76px !important;
+        min-width: 76px !important;
+        aspect-ratio: 1 / 1 !important;
+        border-radius: 18px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-identity strong {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        align-self: end !important;
+        min-width: 0 !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-identity > span:not(.fb-admin-profile-avatar) {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        align-self: start !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+
+    /* Upload form takes the full card width. */
+    .fb-main .fb-admin-profile .fb-admin-profile-body > div:last-child,
+    .fb-main .fb-admin-profile .fb-admin-profile-body form {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-body form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-body input[type="file"] {
+        box-sizing: border-box !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 46px !important;
+        padding: 7px !important;
+        font-size: 13px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-body input[type="file"]::file-selector-button {
+        min-height: 32px !important;
+        margin-inline-end: 7px !important;
+        padding: 5px 9px !important;
+    }
+
+    /* Save/remove actions stack and use comfortable touch targets. */
+    .fb-main .fb-admin-profile .fb-admin-profile-actions {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 9px !important;
+        width: 100% !important;
+        margin-top: 12px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-actions button,
+    .fb-main .fb-admin-profile .fb-admin-profile-actions button:only-child {
+        box-sizing: border-box !important;
+        display: inline-flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 46px !important;
+        grid-column: 1 !important;
+        justify-content: center !important;
+        padding: 10px 14px !important;
+        gap: 8px !important;
+        font-size: 13px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-actions button svg {
+        display: block !important;
+        flex: 0 0 17px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-profile-photo-status {
+        margin-top: 9px !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-main .fb-admin-profile .fb-admin-profile-body {
+        padding: 13px !important;
+        gap: 15px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-identity {
+        grid-template-columns: 68px minmax(0, 1fr) !important;
+        column-gap: 11px !important;
+    }
+
+    .fb-main .fb-admin-profile .fb-admin-profile-avatar {
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+    }
+}

@@ -45,27 +45,31 @@ class CampusExperienceTest extends TestCase
         foreach (
             [
                 '/dashboard',
-                '/cari-barang',
-                '/cari-barang/' . $item->id,
+                '/barang',
+                '/barang/' . $item->id,
                 '/cari-barang/' . $item->id . '/klaim',
                 '/laporkan-barang-hilang',
                 '/laporkan-barang-ditemukan',
                 '/laporan-saya',
                 '/klaim-saya',
                 '/notifikasi',
-                '/profil',
-                '/chat',
+                '/akun',
+                '/kelola-profil',
+                '/kelola-akun',
             ] as $url
         ) {
             $this->get($url)->assertOk()->assertSee('campus.css');
         }
+        $this->get('/profil')->assertRedirect('/akun');
+        $this->get('/cari-barang')->assertRedirect(route('user.items.index'));
+        $this->get('/chat')->assertRedirect(route('user.claims.index'));
         $this->get('/laporan-saya/' . $item->id)->assertNotFound();
         $this->actingAs($owner)
             ->get('/laporan-saya/' . $item->id)
             ->assertOk()
             ->assertSee('Dompet cokelat');
         $item->update(['status' => 'pending']);
-        $this->get('/cari-barang/' . $item->id)->assertNotFound();
+        $this->get('/barang/' . $item->id)->assertNotFound();
     }
 
     public function test_published_search_filters(): void
@@ -73,14 +77,14 @@ class CampusExperienceTest extends TestCase
         $u = $this->user();
         $item = $this->item($u);
         $this->actingAs($u);
-        $this->get('/cari-barang?location=Perpustakaan&date=2026-10-20&type=found')
+        $this->get('/barang?location=Perpustakaan&date=2026-10-20&type=found')
             ->assertOk()
             ->assertSee('Dompet cokelat');
-        $this->get('/cari-barang?location=Lapangan')->assertOk()->assertDontSee('Dompet cokelat');
-        $this->get('/cari-barang?date=2026-10-21')->assertOk()->assertDontSee('Dompet cokelat');
+        $this->get('/barang?location=Lapangan')->assertOk()->assertDontSee('Dompet cokelat');
+        $this->get('/barang?date=2026-10-21')->assertOk()->assertDontSee('Dompet cokelat');
         $item->update(['status' => 'pending']);
-        $this->get('/cari-barang')->assertDontSee('Dompet cokelat');
-        $this->get('/cari-barang?date=invalid')->assertSessionHasErrors('date');
+        $this->get('/barang')->assertDontSee('Dompet cokelat');
+        $this->get('/barang?date=invalid')->assertSessionHasErrors('date');
     }
 
     public function test_claim_submission_duplicate_and_chat_gating(): void
@@ -89,7 +93,7 @@ class CampusExperienceTest extends TestCase
         $owner = $this->user();
         $item = $this->item($owner);
         $this->actingAs($u);
-        $this->get('/chat')->assertSee('Chat tersedia setelah klaim disetujui');
+        $this->get('/chat')->assertRedirect(route('user.claims.index'));
         $this->postJson('/chat/send', ['message' => 'Hello'])->assertUnprocessable();
         $this->getJson('/chat/messages')->assertForbidden();
         $this->post('/cari-barang/' . $item->id . '/klaim', [
@@ -102,7 +106,7 @@ class CampusExperienceTest extends TestCase
             'proof_description' => 'Duplikat kepemilikan barang',
         ])->assertSessionHasErrors('proof_description');
         $this->assertDatabaseCount('item_claims', 1);
-        $this->get('/chat')->assertSee('Chat tersedia setelah klaim disetujui');
+        $this->get('/chat')->assertRedirect(route('user.claims.index'));
         $this->post('/chat/send', ['claim_id' => $claim->id, 'message' => 'Pending'])->assertForbidden();
         $claim->update(['status' => 'approved']);
         $this->post('/chat/send', ['claim_id' => $claim->id, 'message' => 'Tentang klaim saya'])->assertRedirect();
@@ -143,7 +147,7 @@ class CampusExperienceTest extends TestCase
         $this->get('/cari-barang/' . $own->id . '/klaim')->assertNotFound();
     }
 
-    public function test_reports_require_photo_and_remain_pending(): void
+    public function test_found_requires_photo_lost_allows_no_photo_and_both_remain_pending(): void
     {
         Storage::fake('public');
         $this->actingAs($this->user());
@@ -154,16 +158,22 @@ class CampusExperienceTest extends TestCase
             'event_date' => '2026-10-20',
             'confirmation' => '1',
         ];
-        $this->post('/laporkan-barang-hilang', $data)->assertSessionHasErrors('photo');
+        $this->post('/laporkan-barang-ditemukan', $data)->assertSessionHasErrors('photo');
+        $this->assertDatabaseCount('lost_found_items', 0);
+        $this->post('/laporkan-barang-hilang', $data)
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('user.reports.index'));
+        $this->assertDatabaseHas('lost_found_items', ['type' => 'lost', 'photo_path' => null, 'status' => 'pending']);
         $png = base64_decode(
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
         );
-        foreach (['/laporkan-barang-hilang', '/laporkan-barang-ditemukan'] as $url) {
-            $data['photo'] = UploadedFile::fake()->createWithContent('barang.png', $png);
-            $this->post($url, $data)
-                ->assertSessionHasNoErrors()
-                ->assertRedirect(route('user.reports.index'));
-        }
+        $data['photo'] = UploadedFile::fake()->createWithContent('barang.png', $png);
+        $this->post('/laporkan-barang-ditemukan', $data)
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('user.reports.index'));
+        $found = LostFoundItem::where('type', 'found')->firstOrFail();
+        $this->assertNotEmpty($found->photo_path);
+        Storage::disk('public')->assertExists($found->photo_path);
         $this->assertDatabaseCount('lost_found_items', 2);
         $this->assertEquals(2, LostFoundItem::where('status', 'pending')->count());
     }
@@ -183,14 +193,15 @@ class CampusExperienceTest extends TestCase
         $this->post('/notifikasi/' . $foreign->id . '/read')->assertNotFound();
         $this->post('/notifikasi/read-all')->assertRedirect();
         $this->assertEquals(0, $u->unreadNotifications()->count());
-        $this->post('/profil', ['name' => 'Nama Baru', 'role' => 'admin'])->assertRedirect();
+        $this->post(route('user.profile.update'), ['name' => 'Nama Baru', 'role' => 'admin'])->assertRedirect();
         $this->assertSame('user', $u->fresh()->role);
-        $this->post('/profil/password', [
+        $this->assertSame('Nama Baru', $u->fresh()->name);
+        $this->post(route('user.profile.password'), [
             'current_password' => 'wrong',
             'password' => 'new-password',
             'password_confirmation' => 'new-password',
         ])->assertSessionHasErrors('current_password');
-        $this->post('/profil/password', [
+        $this->post(route('user.profile.password'), [
             'current_password' => 'password',
             'password' => 'new-password',
             'password_confirmation' => 'new-password',

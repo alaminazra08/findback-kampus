@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/settings-smart-save.css') }}?v=5-settings-r1">
     <link rel="stylesheet" href="{{ asset('css/admin/settings-text-selection.css') }}?v=3-selective-policy">
     <link rel="stylesheet" href="{{ asset('css/admin/settings-deadline-layout.css') }}?v=4-deadline-day-icon">
+    <link rel="stylesheet" href="{{ asset('css/admin/settings-matching-auto-sync-v2.css') }}?v=20261212-2">
 @endsection
 
 @section('content')
@@ -130,11 +131,15 @@
         </div>
     </div>
 
-    <div id="fb-settings-toast" class="fb-settings-toast" data-flash-success="{{ session('success') ? '1' : '0' }}" role="status" aria-live="polite" aria-atomic="true" hidden>
-        <span class="fb-settings-toast-icon" aria-hidden="true">✓</span>
-        <span class="fb-settings-toast-copy"><strong id="fb-settings-toast-title"></strong><small id="fb-settings-toast-message"></small></span>
-        <button type="button" id="fb-settings-toast-close" aria-label="Tutup notifikasi">×</button>
-    </div>
+    @if (session('success'))
+        <div class="fb-settings-toast is-visible" role="status" aria-live="polite" aria-atomic="true">
+            <span class="fb-settings-toast-icon" aria-hidden="true">✓</span>
+            <span class="fb-settings-toast-copy">
+                <strong>Pengaturan berhasil disimpan</strong>
+                <small>{{ session('success') }}</small>
+            </span>
+        </div>
+    @endif
 
     {{-- PESAN ERROR --}}
     @if ($errors->any())
@@ -236,8 +241,7 @@
             <summary><h2 id="matching-title">Preferensi Pencocokan</h2></summary>
             <div class="fb-settings-section-content">
                 <div class="fb-settings-section-help"><p>
-                        Atur batas skor kandidat pencocokan
-                        barang hilang dan ditemukan.
+                        Atur batas skor kandidat pencocokan barang hilang dan ditemukan. Perubahan akan diterapkan otomatis setelah pengaturan disimpan.
                     </p></div>
 
             
@@ -253,6 +257,7 @@
                     <div class="fb-settings-score">
                         <input type="number"
                                name="matching_min_score"
+                               data-fb-auto-sync-threshold
                                min="0"
                                max="100"
                                step="1"
@@ -286,12 +291,12 @@
 
             </div>
 
-            <div class="fb-settings-note fb-settings-matching-note" role="note" aria-label="Informasi Pencocokan">
+            <div class="fb-settings-note fb-settings-matching-note fb-settings-auto-sync-note" role="note" aria-label="Informasi Pencocokan">
                 <strong class="fb-settings-matching-note-title">
                     <svg class="fb-settings-svg" aria-hidden="true"><use href="#fb-i-info"/></svg>
                     Informasi Pencocokan
                 </strong>
-                <p>Nilai ini digunakan oleh modul pencocokan pada proses berikutnya. Hasil pencocokan lama tidak dihitung ulang otomatis.</p>
+                <p>Setelah menekan Simpan Pengaturan, sistem otomatis menghitung ulang kandidat lama. Kandidat yang memenuhi ambang akan diaktifkan, kandidat di bawah ambang akan diarsipkan, dan keputusan Admin yang sudah dibuat tetap dipertahankan.</p>
             </div>
             </div>
         </details>

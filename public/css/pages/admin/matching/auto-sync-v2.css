@@ -1,0 +1,104 @@
+/* FindBack matching page: one primary action, responsive desktop/mobile layout. */
+.match-wrap .fb-admin-header-actions {
+    flex: 0 1 270px;
+    width: 100%;
+    max-width: 270px;
+    min-width: 0;
+    justify-content: flex-end;
+}
+
+.match-wrap .fb-admin-header-actions > form {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+}
+
+.match-wrap .fb-admin-header-actions .fb-admin-header-action {
+    width: 100%;
+    min-height: 52px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.match-wrap .match-index-heading > div:first-child {
+    min-width: 0;
+    flex: 1 1 520px;
+}
+
+.match-wrap .match-index-heading > div:first-child > p:last-child {
+    max-width: 790px;
+    line-height: 1.7;
+}
+
+.match-wrap .fb-admin-header-action-hint {
+    max-width: 270px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .match-wrap .match-index-heading {
+        align-items: flex-start;
+    }
+
+    .match-wrap .fb-admin-header-actions {
+        flex-basis: 245px;
+        max-width: 245px;
+    }
+}
+
+@media (max-width: 700px) {
+    .match-wrap .match-index-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .match-wrap .fb-admin-header-actions {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+        align-items: stretch;
+    }
+
+    .match-wrap .fb-admin-header-actions > form {
+        width: 100%;
+        max-width: none;
+    }
+
+    .match-wrap .fb-admin-header-actions .fb-admin-header-action {
+        min-height: 48px;
+        padding-inline: 14px;
+    }
+
+    .match-wrap .fb-admin-header-action-hint {
+        max-width: none;
+        text-align: left;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .match-wrap .match-index-heading > div:first-child > p:last-child {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 390px) {
+    .match-wrap .match-index-heading h1 {
+        overflow-wrap: anywhere;
+    }
+
+    .match-wrap .fb-admin-header-actions .fb-admin-header-action {
+        min-height: 46px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-wrap .fb-admin-header-actions .fb-admin-header-action {
+        transition: none !important;
+    }
+}

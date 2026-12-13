@@ -105,21 +105,10 @@
             </table>
         </div>
 
-        @if ($items->hasPages())
-            <div class="fb-items-pagination"><span>Menampilkan {{ $items->firstItem() }}–{{ $items->lastItem() }} dari
-                    {{ $items->total() }}</span>
-                <div>
-                    @if ($items->onFirstPage())
-                    <span class="is-disabled">Sebelumnya</span>@else<a
-                            href="{{ $items->previousPageUrl() }}">Sebelumnya</a>
-                    @endif
-                    <span>Halaman {{ $items->currentPage() }} / {{ $items->lastPage() }}</span>
-                    @if ($items->hasMorePages())
-                    <a href="{{ $items->nextPageUrl() }}">Berikutnya</a>@else<span
-                            class="is-disabled">Berikutnya</span>
-                    @endif
-                </div>
-            </div>
-        @endif
+        @include('shared.pagination', [
+            'paginator' => $items,
+            'wrapperClass' => 'fb-report-pagination',
+            'itemLabel' => 'laporan',
+        ])
     </section>
 @endsection

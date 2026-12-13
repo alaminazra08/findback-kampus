@@ -42,7 +42,7 @@
     {{-- JAVASCRIPT --}}
 
     <script src="{{ asset('js/user/campus.js') }}?v=20261203-wizard-spa-v1" defer></script>
-    <script src="{{ asset('js/user/mobile-navigation-behavior.js') }}?v=20261127-center-locked-v7" defer></script>
+    <script src="{{ asset('js/user/mobile-navigation-behavior.js') }}?v=20261213-scroll-direction-v1" defer></script>
     <script src="{{ asset('js/shared/view-interactions.js') }}"></script>
 
     <!-- FINDBACK_UI_TEXT_KONSISTEN_V1 -->
@@ -88,6 +88,9 @@
         <link rel="stylesheet" data-fb-route-style href="{{ asset('css/chat/findback-chat-compact.css') }}?v=7">
         <link rel="stylesheet" href="{{ asset('css/shared/responsive-all-devices.css') }}?v=20261111">
         @include('shared.chat-tools-style')
+        @if (request()->routeIs('user.claims.show') && request()->boolean('chat'))
+            <link rel="stylesheet" data-fb-route-style href="{{ asset('css/chat/chat-consistency-responsive.css') }}?v=20261213-chat-modal-lifecycle-v3">
+        @endif
     @endif
    
 {{-- CSS konsisten untuk empat halaman utama --}}
@@ -133,6 +136,7 @@
 
 
     <link rel="stylesheet" href="{{ asset('css/shared/notification-preview.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/shared/live-activity-toast.css') }}?v=20261213-compact-global-toast">
     <script src="{{ asset('js/shared/notification-bell-motion.js') }}?v=3" defer></script>
 
     @if (request()->routeIs('user.profile.index', 'user.profile.edit', 'user.account.security'))
@@ -160,7 +164,7 @@
     {{-- Acuan final navbar mobile: harus dimuat paling akhir agar posisi,
          ukuran, safe-area, dan perilaku scroll seragam di seluruh halaman. --}}
 
-    <link rel="stylesheet" href="{{ asset('css/user/mobile-nav-stable.css') }}?v=20261127-center-locked-v7">
+    <link rel="stylesheet" href="{{ asset('css/user/mobile-nav-stable.css') }}?v=20261213-scroll-direction-v1">
 
 @if (request()->routeIs('user.reports.lost.*', 'user.reports.found.*', 'user.items.show'))
 <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/catalog-premium.css') }}?v=compact-detail-1">
@@ -190,6 +194,7 @@
     @if (request()->routeIs('user.profile.index', 'user.profile.edit', 'user.account.security'))
         <link rel="stylesheet" data-fb-route-style href="{{ asset('css/user/account-mobile-consistency-v1.css') }}?v=20261203-account-mobile-v1">
     @endif
+
 </head>
 
 
@@ -397,71 +402,54 @@ href="{{ route('user.reports.index') }}"
 
         {{-- FLOATING NOTIFICATION USER --}}
 
-        <div class="cu-toast-stack" aria-live="polite">
-
             @if (session('success'))
-                <div class="cu-alert success" role="status" data-auto-dismiss>
-                    <span class="cu-toast-icon">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span>
-                    <div class="cu-toast-message">
-                        {{ session('success') }}
+                <section class="fb-activity-toast fb-user-flash-toast is-success" role="status" data-duration="8000">
+                    <div class="fb-activity-toast-copy">
+                        <div class="fb-activity-toast-header"><strong class="fb-activity-toast-title">Berhasil</strong></div>
+                        <div class="fb-activity-toast-body"><p class="fb-activity-toast-message">{{ session('success') }}</p></div>
                     </div>
-
-                </div>
-
+                    <button type="button" class="fb-activity-toast-close" aria-label="Tutup notifikasi">×</button>
+                </section>
             @endif
-
             @if (session('error'))
-                <div class="cu-alert error" role="alert" data-auto-dismiss>
-                    <span class="cu-toast-icon">!</span>
-                    <div class="cu-toast-message">
-                        {{ session('error') }}
+                <section class="fb-activity-toast fb-user-flash-toast is-error" role="alert" data-sticky="true">
+                    <div class="fb-activity-toast-copy">
+                        <div class="fb-activity-toast-header"><strong class="fb-activity-toast-title">Terjadi kesalahan</strong></div>
+                        <div class="fb-activity-toast-body"><p class="fb-activity-toast-message">{{ session('error') }}</p></div>
                     </div>
-
-                </div>
-
+                    <button type="button" class="fb-activity-toast-close" aria-label="Tutup notifikasi">×</button>
+                </section>
             @endif
-
             @if (session('warning'))
-                <div class="cu-alert warning" role="alert" data-auto-dismiss>
-                    <span class="cu-toast-icon">!</span>
-                    <div class="cu-toast-message">
-                        {{ session('warning') }}
+                <section class="fb-activity-toast fb-user-flash-toast is-warning" role="alert" data-duration="8000">
+                    <div class="fb-activity-toast-copy">
+                        <div class="fb-activity-toast-header"><strong class="fb-activity-toast-title">Perlu perhatian</strong></div>
+                        <div class="fb-activity-toast-body"><p class="fb-activity-toast-message">{{ session('warning') }}</p></div>
                     </div>
-
-                </div>
-
+                    <button type="button" class="fb-activity-toast-close" aria-label="Tutup notifikasi">×</button>
+                </section>
             @endif
-
             @if (session('info'))
-                <div class="cu-alert info" role="status" data-auto-dismiss>
-                    <span class="cu-toast-icon">i</span>
-                    <div class="cu-toast-message">
-                        {{ session('info') }}
+                <section class="fb-activity-toast fb-user-flash-toast is-info" role="status" data-duration="8000">
+                    <div class="fb-activity-toast-copy">
+                        <div class="fb-activity-toast-header"><strong class="fb-activity-toast-title">Informasi</strong></div>
+                        <div class="fb-activity-toast-body"><p class="fb-activity-toast-message">{{ session('info') }}</p></div>
                     </div>
-
-                </div>
-
+                    <button type="button" class="fb-activity-toast-close" aria-label="Tutup notifikasi">×</button>
+                </section>
             @endif
-
             @if ($errors->any())
-                <div class="cu-alert error" role="alert" data-auto-dismiss>
-                    <span class="cu-toast-icon">!</span>
-                    <div class="cu-toast-message">
-                        <strong>Periksa kembali isian berikut:</strong>
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
+                <section class="fb-activity-toast fb-user-flash-toast is-error" role="alert" data-sticky="true">
+                    <div class="fb-activity-toast-copy">
+                        <div class="fb-activity-toast-header"><strong class="fb-activity-toast-title">Periksa kembali isian berikut</strong></div>
+                        <div class="fb-activity-toast-body"><p class="fb-activity-toast-message">{{ $errors->first() }}</p></div>
                     </div>
-
-                </div>
-
+                    <button type="button" class="fb-activity-toast-close" aria-label="Tutup notifikasi">×</button>
+                </section>
             @endif
 
-        </div>
-
-        @yield('content')    </main>
+        @yield('content')
+    </main>
 
     {{-- FOOTER DINAMIS --}}
 
@@ -470,7 +458,7 @@ href="{{ route('user.reports.index') }}"
             {{ $siteName }}
         </a>
         <span>{{ $institutionName }}</span>
-        <small>Ãƒâ€šÃ‚Â© {{ date('Y') }}</small>
+        <small>© {{ date('Y') }}</small>
     </footer>
    
     <script src="{{ asset('js/shared/responsive-viewport.js') }}?v=20261111" defer></script>
@@ -481,43 +469,156 @@ href="{{ route('user.reports.index') }}"
 
 <script>
 (() => {
+    document.querySelectorAll('.fb-user-flash-toast').forEach((toast) => {
+        const header = document.querySelector('.cu-header');
+        const top = Math.max(16, (header?.getBoundingClientRect().bottom ?? 72) + 10);
+        toast.style.setProperty('--fb-activity-toast-top', `${top}px`);
+        const close = toast.querySelector('.fb-activity-toast-close');
+        close?.addEventListener('click', () => toast.remove(), { once: true });
+        if (toast.dataset.sticky !== 'true') {
+            const duration = Math.max(1000, Number(toast.dataset.duration || 8000));
+            window.setTimeout(() => toast.remove(), duration);
+        }
+    });
+
     const panel = document.querySelector('.cu-notice-preview');
     if (!panel) return;
+
     const bell = panel.querySelector('.cu-bell');
     const list = panel.querySelector('.fb-notice-preview-list');
+    const userId = @json((string) auth()->id());
     let busy = false;
-    const seenApprovals = new Set();
+    let initialFeedLoaded = false;
+    const memorySeen = new Set();
+
+    function wasSeen(id) {
+        const key = `fb:live-notification:${userId}:${id}`;
+        try {
+            if (localStorage.getItem(key)) return true;
+            localStorage.setItem(key, '1');
+            return false;
+        } catch (_) {
+            if (memorySeen.has(id)) return true;
+            memorySeen.add(id);
+            return false;
+        }
+    }
+
+    function showToast(notification) {
+        if (!notification?.url || !notification?.title) return;
+
+        document.querySelectorAll('.fb-user-live-toast').forEach(node => node.remove());
+
+        const toast = document.createElement('section');
+        const haystack = `${notification.title} ${notification.message || ''} ${notification.status || ''}`.toLowerCase();
+        const tone = /ditolak|rejected/.test(haystack)
+            ? 'error'
+            : /revisi|perlu tindakan|requested/.test(haystack)
+                ? 'warning'
+                : /dikonfirmasi|disetujui|confirmed|approved|selesai/.test(haystack)
+                    ? 'success'
+                    : 'info';
+
+        toast.className = `fb-activity-toast fb-user-live-toast is-${tone}`;
+        toast.setAttribute('role', tone === 'error' || tone === 'warning' ? 'alert' : 'status');
+        toast.setAttribute('aria-live', tone === 'error' || tone === 'warning' ? 'assertive' : 'polite');
+
+        const copy = document.createElement('div');
+        copy.className = 'fb-activity-toast-copy';
+
+        const header = document.createElement('div');
+        header.className = 'fb-activity-toast-header';
+
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'fb-activity-toast-eyebrow';
+        eyebrow.textContent = notification.category === 'matching' ? 'PENCOCOKAN BARANG' : 'PEMBARUAN FINDBACK';
+
+        const title = document.createElement('strong');
+        title.className = 'fb-activity-toast-title';
+        title.textContent = notification.title;
+
+        const message = document.createElement('p');
+        message.className = 'fb-activity-toast-message';
+        message.textContent = notification.message || 'Ada pembaruan baru pada aktivitasmu.';
+
+        const link = document.createElement('a');
+        link.className = 'fb-activity-toast-link';
+        link.href = notification.url;
+        link.textContent = 'Lihat detail';
+
+        header.append(eyebrow, title);
+        const body = document.createElement('div');
+        body.className = 'fb-activity-toast-body';
+        body.append(message, link);
+        copy.append(header, body);
+
+        const close = document.createElement('button');
+        close.className = 'fb-activity-toast-close';
+        close.type = 'button';
+        close.setAttribute('aria-label', 'Tutup notifikasi');
+        close.textContent = '×';
+        close.addEventListener('click', () => toast.remove(), { once: true });
+
+        toast.append(copy, close);
+        const headerBottom = document.querySelector('.cu-header')?.getBoundingClientRect().bottom ?? 72;
+        toast.style.setProperty('--fb-activity-toast-top', `${Math.max(16, headerBottom + 10)}px`);
+        document.body.append(toast);
+        if (tone !== 'error') window.setTimeout(() => toast.remove(), 8000);
+    }
+
     async function refresh() {
         if (busy || document.hidden) return;
         busy = true;
         try {
-            const response = await fetch(@json(route('user.notifications.feed')), {headers: {'Accept': 'application/json'}, cache: 'no-store'});
-            if (!response.ok) return;
+            const response = await fetch(@json(route('user.notifications.feed')), {
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin',
+                cache: 'no-store'
+            });
+            if (!response.ok || response.redirected) return;
+
             const data = await response.json();
-            for (const approval of (data.approvals || []).slice(0, 1)) {
-                const key = 'fb:approval:{{ auth()->id() }}:' + approval.id;
-                try { if (localStorage.getItem(key)) continue; localStorage.setItem(key, '1'); } catch (_) { if (seenApprovals.has(key)) continue; }
-                seenApprovals.add(key);
-                const toast = document.createElement('div');
-                toast.className = 'cu-alert success'; toast.setAttribute('role', 'status');
-                const link = document.createElement('a'); link.href = approval.url; link.textContent = 'Klaim telah disetujui Ãƒâ€šÃ‚Â· Lihat detail';
-                toast.append(link); document.querySelector('.cu-toast-stack')?.append(toast);
-                setTimeout(() => toast.remove(), 5000);
+            const incoming = Array.isArray(data.notifications) ? data.notifications : [];
+
+            // The first response is a baseline: existing unread notices update
+            // the bell and preview without replaying old toasts after navigation.
+            if (initialFeedLoaded) {
+                incoming.slice(0, 8).forEach(notification => {
+                    if (!wasSeen(notification.id)) showToast(notification);
+                });
+            } else {
+                incoming.forEach(notification => wasSeen(notification.id));
+                initialFeedLoaded = true;
             }
+
             let badge = bell.querySelector('b');
             if (data.count) {
-                if (!badge) { badge = document.createElement('b'); badge.setAttribute('aria-hidden', 'true'); bell.append(badge); }
+                if (!badge) {
+                    badge = document.createElement('b');
+                    badge.setAttribute('aria-hidden', 'true');
+                    bell.append(badge);
+                }
                 badge.textContent = Math.min(data.count, 99);
-            } else if (badge) badge.remove();
+            } else if (badge) {
+                badge.remove();
+            }
+
             bell.setAttribute('aria-label', `Notifikasi, ${data.count} belum dibaca`);
-            if (!list.contains(document.activeElement)) list.innerHTML = data.html;
-        } catch (_) { /* Keep the existing preview if the connection is interrupted. */ }
-        finally { busy = false; }
+            if (!list.contains(document.activeElement) && typeof data.html === 'string') {
+                list.innerHTML = data.html;
+            }
+        } catch (_) {
+            // Keep the last rendered preview if the network is temporarily unavailable.
+        } finally {
+            busy = false;
+        }
     }
+
     refresh();
-    setInterval(refresh, 5000);
+    const timer = window.setInterval(refresh, 5000);
     panel.addEventListener('toggle', () => { if (panel.open) refresh(); });
     document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pagehide', () => window.clearInterval(timer), { once: true });
 })();
 </script>
 
@@ -529,7 +630,10 @@ href="{{ route('user.reports.index') }}"
     data-claims="{{ route('user.claims.index') }}"
     data-account="{{ route('user.account.index') }}"
 ></script>
-<script src="{{ asset('js/user/fb-fast-navigation.js') }}?v=20261203-user-fast-nav-fix3" defer></script>
+<script src="{{ asset('js/user/fb-fast-navigation.js') }}?v=20261213-chat-cleanup-v2" defer></script>
+
+    {{-- Global pagination styles are loaded last to override legacy page-specific rules. --}}
+    <link rel="stylesheet" href="{{ asset('css/shared/pagination.css') }}?v=20261212-global-pagination-v2">
 
 </body>
 </html>

@@ -1,0 +1,60 @@
+.fb-live-sync-toast {
+    position: fixed;
+    z-index: 12000;
+    top: calc(var(--fb-topbar-height, 76px) + 14px);
+    right: clamp(12px, 2vw, 28px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(390px, calc(100vw - 24px));
+    padding: 13px 15px;
+    border: 1px solid rgba(125, 18, 61, .16);
+    border-radius: 14px;
+    background: #fff;
+    color: #54102f;
+    box-shadow: 0 12px 34px rgba(42, 13, 27, .14);
+    font: 600 13px/1.45 inherit;
+    animation: fb-live-sync-in .22s ease-out both;
+}
+.fb-live-sync-toast-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: #f8eaf0;
+    color: #861044;
+    font-size: 18px;
+}
+.fb-live-sync-toast button {
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: #80566a;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.fb-live-sync-toast.is-leaving {
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+@keyframes fb-live-sync-in {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+    .fb-live-sync-toast {
+        top: calc(var(--fb-mobile-topbar-height, 72px) + 10px);
+        right: 12px;
+        left: 12px;
+        width: auto;
+        padding: 12px 13px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fb-live-sync-toast { animation: none; }
+    .fb-live-sync-toast.is-leaving { transition: none; }
+}

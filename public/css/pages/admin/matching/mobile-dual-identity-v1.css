@@ -1,0 +1,55 @@
+/*
+ * FindBack Kampus — Mobile Matching Dual Identity
+ * Mobile-only visual patch. Desktop/tablet (>=701px), matching logic,
+ * database, routes and actions are intentionally untouched.
+ */
+@media (max-width: 700px) {
+    /* Lost item: rose identity */
+    .match-wrap .match-table tbody td:nth-child(2)::before {
+        color: #A3134B !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(2) .match-item-cell {
+        padding: 9px 10px !important;
+        border: 1px solid #F5D7E3;
+        border-radius: 14px;
+        background: #FFF7FA;
+    }
+    .match-wrap .match-table tbody td:nth-child(2) .match-item-cell::before {
+        background-color: #FCE7EF !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A3134B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z'/%3E%3Cpath d='m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21'/%3E%3Ccircle cx='17.5' cy='16.5' r='3.2' fill='%23FCE7EF'/%3E%3Cpath d='m19.8 18.8 1.8 1.8'/%3E%3C/svg%3E") !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(2) .match-item-cell strong {
+        color: #761039 !important;
+    }
+
+    /* Found item: mint identity */
+    .match-wrap .match-table tbody td:nth-child(3)::before {
+        color: #168052 !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(3) .match-item-cell {
+        padding: 9px 10px !important;
+        border: 1px solid #D2ECDD;
+        border-radius: 14px;
+        background: #F5FBF7;
+    }
+    .match-wrap .match-table tbody td:nth-child(3) .match-item-cell::before {
+        background-color: #E5F5EC !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23168052' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z'/%3E%3Cpath d='m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21'/%3E%3Cpath d='m8.8 12.7 2.1 2.1 4.5-4.7'/%3E%3C/svg%3E") !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(3) .match-item-cell strong {
+        color: #155B3D !important;
+    }
+
+    /* Keep location neutral and readable on both identities. */
+    .match-wrap .match-table .match-item-cell small {
+        color: #81727A !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .match-wrap .match-table tbody td:nth-child(2) .match-item-cell,
+    .match-wrap .match-table tbody td:nth-child(3) .match-item-cell {
+        padding: 8px !important;
+        gap: 10px !important;
+    }
+}

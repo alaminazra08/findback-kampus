@@ -1,0 +1,13 @@
+/* V19: the backdrop intercepts background gestures without changing document width. */
+@media (max-width: 700px) {
+  #fb-items-filter-backdrop,
+  .fb-items-filter-backdrop {
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+    pointer-events: auto !important;
+  }
+  .fb-items-filter-portal-root .fb-items-filter-panel.is-open,
+  .fb-items-filter-portal-root .fb-items-filter-panel.is-closing {
+    touch-action: pan-y !important;
+  }
+}

@@ -10,8 +10,11 @@
         let relativeTimer;
         dispose = () => {
             controller.abort();
+            activeListController?.abort();
+            activeListController = null;
             stopPolling();
             clearInterval(relativeTimer);
+            clearTimeout(searchDebounce);
             cancelAnimationFrame(scrollSaveFrame);
         };
 
@@ -28,8 +31,12 @@
         const tabs = root.querySelector('[data-fb-notif-tabs]');
         let busy = false;
         let queuedPage;
+        let queuedRequest;
+        let activeListController = null;
+        let searchDebounce;
         let readVersion = 0;
         let pollTimer = null;
+        let lastSuccessfulRequestAt = Date.now();
         let scrollSaveFrame = 0;
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -63,7 +70,7 @@
 
         function startPolling() {
             if (pollTimer) return;
-            pollTimer = window.setInterval(poll, 2000);
+            pollTimer = window.setInterval(() => poll(false), 15000);
         }
 
         function stopPolling() {
@@ -163,10 +170,26 @@
         async function requestList(url, { historyMode = 'none', preserveScroll = true, restoreScroll = null, syncForm = true, keepPagination = false } = {}) {
             if (signal.aborted) return false;
             if (busy) {
-                if (keepPagination) queuedPage = url;
+                if (keepPagination) {
+                    // Latest pagination intent wins. Abort the request that is
+                    // now obsolete and run only the most recently selected page.
+                    queuedRequest = undefined;
+                    queuedPage = url;
+                } else {
+                    // A newer filter/search action supersedes a queued page click.
+                    queuedPage = undefined;
+                    queuedRequest = { url, options: { historyMode, preserveScroll, restoreScroll, syncForm, keepPagination } };
+                }
+                activeListController?.abort();
                 return false;
             }
+
             busy = true;
+            const localController = new AbortController();
+            activeListController = localController;
+            const abortWithPage = () => localController.abort();
+            signal.addEventListener('abort', abortWithPage, { once: true });
+
             const version = readVersion;
             const scrollAtRequest = window.scrollY;
             const target = new URL(url, window.location.origin);
@@ -183,10 +206,12 @@
                     cache: 'no-store',
                     signal,
                     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    signal: localController.signal,
                 });
                 if (!response.ok || response.redirected) return false;
                 const data = await response.json();
-                if (signal.aborted || version !== readVersion) return false;
+                if (signal.aborted || localController.signal.aborted || version !== readVersion) return false;
+                lastSuccessfulRequestAt = Date.now();
                 const currentScroll = window.scrollY;
                 const paginationSelector = '.fb-notif-center-pagination';
                 const paginationTop = keepPagination
@@ -214,31 +239,93 @@
             } catch (_) {
                 return false;
             } finally {
-                busy = false;
-                if (queuedPage) {
-                    const page = queuedPage;
-                    queuedPage = undefined;
-                    requestList(page, { historyMode: 'push', keepPagination: true });
-                } else if (version !== readVersion) {
-                    requestList(target, { historyMode, preserveScroll, restoreScroll, syncForm, keepPagination });
+                signal.removeEventListener('abort', abortWithPage);
+                if (activeListController === localController) {
+                    activeListController = null;
+                    busy = false;
+
+                    if (!signal.aborted && queuedRequest) {
+                        const queued = queuedRequest;
+                        queuedRequest = undefined;
+                        queuedPage = undefined;
+                        requestList(queued.url, queued.options);
+                    } else if (!signal.aborted && queuedPage) {
+                        const page = queuedPage;
+                        queuedPage = undefined;
+                        requestList(page, { historyMode: 'push', keepPagination: true });
+                    } else if (!signal.aborted && version !== readVersion) {
+                        requestList(target, { historyMode, preserveScroll, restoreScroll, syncForm, keepPagination });
+                    } else if (signal.aborted) {
+                        queuedRequest = undefined;
+                        queuedPage = undefined;
+                    }
                 }
             }
         }
 
-        form?.addEventListener('submit', event => {
-            event.preventDefault();
+        // Live search uses the existing /admin/notifications/stats endpoint.
+        // Debouncing avoids one request per keystroke; replaceState keeps history tidy.
+        form?.querySelector('[name="q"]')?.addEventListener('input', () => {
+            clearTimeout(searchDebounce);
+            searchDebounce = window.setTimeout(() => {
+                if (!form || !form.isConnected) return;
+                const values = new FormData(form);
+                const target = new URL(indexUrl, window.location.origin);
+                const category = String(values.get('category') || 'all');
+                const q = String(values.get('q') || '').trim();
+                const sort = String(values.get('sort') || 'newest');
+                if (category !== 'all') target.searchParams.set('category', category);
+                if (q) target.searchParams.set('q', q);
+                if (sort !== 'newest') target.searchParams.set('sort', sort);
+                target.searchParams.delete('page');
+                requestList(target, { historyMode: 'replace', preserveScroll: true });
+            }, 320);
+        }, { signal });
+
+        function appliedFilterUrl() {
             const values = new FormData(form);
             const target = new URL(indexUrl, window.location.origin);
             const category = String(values.get('category') || 'all');
             const q = String(values.get('q') || '').trim();
             const sort = String(values.get('sort') || 'newest');
+
             if (category !== 'all') target.searchParams.set('category', category);
             if (q) target.searchParams.set('q', q);
             if (sort !== 'newest') target.searchParams.set('sort', sort);
-            requestList(target, { historyMode: 'push', preserveScroll: true });
-        });
+            // A new filter combination always starts from its first page.
+            target.searchParams.delete('page');
+            return target;
+        }
+
+        form?.querySelector('[name="sort"]')?.addEventListener('change', () => {
+            clearTimeout(searchDebounce);
+            requestList(appliedFilterUrl(), { historyMode: 'push', preserveScroll: true });
+        }, { signal });
+
+        form?.addEventListener('submit', event => {
+            event.preventDefault();
+            clearTimeout(searchDebounce);
+            requestList(appliedFilterUrl(), { historyMode: 'push', preserveScroll: true });
+        }, { signal });
 
         root.addEventListener('click', event => {
+            const reset = event.target.closest('[data-fb-reset]');
+            if (reset && root.contains(reset)) {
+                event.preventDefault();
+                clearTimeout(searchDebounce);
+                const target = new URL(indexUrl, window.location.origin);
+                if (form) {
+                    const search = form.querySelector('[name="q"]');
+                    const sort = form.querySelector('[name="sort"]');
+                    const category = form.querySelector('[name="category"]');
+                    if (search) search.value = '';
+                    if (sort) sort.value = 'newest';
+                    if (category) category.value = 'all';
+                }
+                requestList(target, { historyMode: 'push', preserveScroll: true });
+                return;
+            }
+
             const tab = event.target.closest('[data-fb-notif-tabs] a');
             if (tab && new URL(tab.href, window.location.href).origin === window.location.origin) {
                 event.preventDefault();
@@ -263,19 +350,6 @@
             }
         });
 
-        root.querySelector('[data-fb-reset]')?.addEventListener('click', event => {
-            event.preventDefault();
-            const target = new URL(indexUrl, window.location.origin);
-            if (form) {
-                const search = form.querySelector('[name="q"]');
-                const sort = form.querySelector('[name="sort"]');
-                const category = form.querySelector('[name="category"]');
-                if (search) search.value = '';
-                if (sort) sort.value = 'newest';
-                if (category) category.value = 'all';
-            }
-            requestList(target, { historyMode: 'push', preserveScroll: true });
-        });
 
 
         // Keep the current filter and viewport when the admin visits another menu
@@ -291,11 +365,13 @@
         document.addEventListener('fb:notifications-read-all', () => {
             readVersion++;
             updateCounters({ unread: 0 });
-            poll();
+            lastSuccessfulRequestAt = 0;
+            poll(true);
         }, { signal });
 
-        async function poll() {
+        async function poll(force = false) {
             if (busy || document.hidden) return;
+            if (!force && Date.now() - lastSuccessfulRequestAt < 15000) return;
             await requestList(currentUrl(), { historyMode: 'none', preserveScroll: true, syncForm: false });
         }
 
@@ -342,11 +418,13 @@
             updateRelativeTimes();
             relativeTimer = window.setInterval(updateRelativeTimes, 30000);
             startPolling();
-            poll();
+            // The server-rendered page is already current; the next background refresh
+            // happens after the polling interval unless a state-changing action forces it.
+            lastSuccessfulRequestAt = Date.now();
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) poll();
+            if (!document.hidden) poll(false);
         }, { signal });
 
         // Save the exact applied state before navigating to Dashboard or another
@@ -358,7 +436,7 @@
         window.addEventListener('pageshow', event => {
             if (event.persisted) {
                 startPolling();
-                poll();
+                poll(false);
                 restoreViewport(safeReadState()?.scrollY || 0);
             }
         }, { signal });
@@ -366,6 +444,10 @@
         initialize();
     }
 
+    document.addEventListener('fb:admin-navigation-start', () => {
+        dispose?.();
+        dispose = undefined;
+    });
     document.addEventListener('fb:admin-before-swap', () => {
         dispose?.();
         dispose = undefined;

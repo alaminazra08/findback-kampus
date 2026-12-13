@@ -202,8 +202,18 @@
                         @endif
                     </td>
                     <td data-label="Aksi" class="fb-activity-action-cell">
-                        
-@include('user.components.activity-detail-link', ['url' => route('user.reports.show', $report)])
+                        @if ($report->status === 'pending' && $report->awaiting_revision)
+                            <a class="fb-report-view" href="{{ route('user.reports.show', $report) }}" aria-label="Perbaiki laporan {{ $report->title }}">
+                                <span>Perbaiki laporan</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true" focusable="false">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                        @else
+                            @include('user.components.activity-detail-link', ['url' => route('user.reports.show', $report)])
+                        @endif
                     </td>
                 </tr>
             @empty
@@ -256,13 +266,25 @@
                     @include('user.components.status', ['status' => $report->status, 'reportType' => $report->type])
                 @endif
             </div>
+            @if ($report->status === 'pending' && $report->awaiting_revision)
+                <div class="fb-activity-mobile-action">
+                    <a class="fb-report-view" href="{{ route('user.reports.show', $report) }}" aria-label="Perbaiki laporan {{ $report->title }}">
+                        <span>Perbaiki laporan</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true" focusable="false">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+                    </a>
+                </div>
+            @endif
         </article>
     @empty
         <div class="fb-activity-mobile-empty">Belum ada laporan yang sesuai.</div>
     @endforelse
 </div>
 
-@include('user.components.pages', ['paginator' => $reports])
+@include('user.components.pages', ['paginator' => $reports, 'itemLabel' => 'laporan'])
     </section>
 
 

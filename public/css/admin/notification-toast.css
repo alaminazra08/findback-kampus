@@ -175,3 +175,83 @@
         font-size: .62rem;
     }
 }
+
+
+/* FindBack Admin Activity Toast V2: informative copy, clear action, shared desktop/mobile layout. */
+.fb-notif-toast {
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    width: min(410px, calc(100vw - 32px));
+}
+.fb-notif-toast .fb-notif-toast-action {
+    min-width: 0;
+    min-height: 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 14px 12px 13px 15px;
+    text-align: left;
+    white-space: normal;
+}
+.fb-notif-toast .fb-notif-toast-icon {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    color: #861044;
+}
+.fb-notif-toast-copy {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+.fb-notif-toast-title {
+    display: block;
+    color: #54102f;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.fb-notif-toast-message {
+    display: block;
+    color: #68515c;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.fb-notif-toast-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    color: #861044;
+    font-size: 11px;
+    font-weight: 800;
+}
+.fb-notif-toast-cta::after {
+    content: "→";
+    font-size: 13px;
+}
+.fb-notif-toast .fb-notif-toast-close {
+    flex: 0 0 40px;
+    align-self: flex-start;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 0;
+    color: #80566a;
+}
+@media (max-width: 767px) {
+    .fb-notif-toast {
+        top: calc(env(safe-area-inset-top, 0px) + 88px) !important;
+        right: 12px !important;
+        left: 12px !important;
+        width: auto;
+        max-width: none;
+    }
+    .fb-notif-toast .fb-notif-toast-action {
+        padding: 13px 10px 13px 13px;
+    }
+}

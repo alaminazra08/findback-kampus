@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AppSetting;
 use App\Models\LostFoundItem;
+use App\Services\MatchingSynchronizationService;
+use App\Support\AdminAlerts;
 use App\Support\AdminSettings;
 use App\Support\RevisionDeadline;
 use Illuminate\Http\Request;
@@ -32,7 +34,7 @@ class SettingsController extends Controller
         return view('admin.settings.index', compact('settings', 'system'));
     }
 
-    public function update(Request $request)
+    public function update(Request $request, MatchingSynchronizationService $matchingSynchronizer)
     {
         abort_unless(Schema::hasTable('app_settings'), 503, 'Tabel app_settings belum tersedia.');
 
@@ -66,10 +68,17 @@ class SettingsController extends Controller
 
         $oldLogo = null;
         $updatedActiveReports = 0;
+        $matchingSyncResult = null;
         try {
             // Perubahan dibandingkan nilai efektif (termasuk default), bukan sekadar
             // keberadaan baris database. Tidak mencatat nilai sensitif pada log.
-            $changedKeys = DB::transaction(function () use ($data, &$oldLogo, &$updatedActiveReports): array {
+            $transactionResult = DB::transaction(function () use (
+                $data,
+                &$oldLogo,
+                &$updatedActiveReports,
+                &$matchingSyncResult,
+                $matchingSynchronizer,
+            ): array {
                 $stored = AppSetting::query()
                     ->whereIn('setting_key', array_keys(AdminSettings::DEFAULTS))
                     ->lockForUpdate()
@@ -123,8 +132,32 @@ class SettingsController extends Controller
                         });
                 }
 
-                return $changed;
+                // A changed threshold is applied to existing candidates as part
+                // of the same database transaction as the setting update. This
+                // keeps the saved threshold and candidate statuses consistent.
+                if (in_array('matching_min_score', $changed, true)) {
+                    $matchingSyncResult = $matchingSynchronizer->synchronize(
+                        max(0, min(100, (int) $data['matching_min_score'])),
+                    );
+
+                    if (!empty($matchingSyncResult['too_many_pairs'])) {
+                        throw \Illuminate\Validation\ValidationException::withMessages([
+                            'matching_min_score' => sprintf(
+                                'Ambang belum diubah karena terdapat %s kombinasi laporan. Batas sinkronisasi saat ini %s kombinasi. Coba lagi setelah jumlah laporan terverifikasi lebih sedikit.',
+                                number_format((int) $matchingSyncResult['total_pairs'], 0, ',', '.'),
+                                number_format(MatchingSynchronizationService::MAX_PAIRS, 0, ',', '.'),
+                            ),
+                        ]);
+                    }
+                }
+
+                return [
+                    'changed_keys' => $changed,
+                    'matching_sync' => $matchingSyncResult,
+                ];
             });
+            $changedKeys = $transactionResult['changed_keys'];
+            $matchingSyncResult = $transactionResult['matching_sync'];
 
         } catch (\Throwable $error) {
             if ($newLogo) {
@@ -147,23 +180,99 @@ class SettingsController extends Controller
             ]);
         }
 
-        if ($request->expectsJson()) {
-            $request->session()->flash('success', 'Pengaturan berhasil disimpan.');
+        $matchingSyncMessage = null;
+        if (is_array($matchingSyncResult)) {
+            if (empty($matchingSyncResult['ready'])) {
+                $matchingSyncMessage = sprintf(
+                    'Ambang %d%% berhasil disimpan. Sinkronisasi kandidat lama belum dapat dilakukan karena ditemukan %d laporan hilang dan %d laporan ditemukan yang terverifikasi.',
+                    (int) $data['matching_min_score'],
+                    (int) ($matchingSyncResult['lost_count'] ?? 0),
+                    (int) ($matchingSyncResult['found_count'] ?? 0),
+                );
+            } else {
+                $changeSummary = [];
+                if ((int) $matchingSyncResult['created'] > 0) {
+                    $changeSummary[] = number_format((int) $matchingSyncResult['created'], 0, ',', '.') . ' kandidat baru';
+                }
+                if ((int) $matchingSyncResult['reactivated'] > 0) {
+                    $changeSummary[] = number_format((int) $matchingSyncResult['reactivated'], 0, ',', '.') . ' aktif kembali';
+                }
+                if ((int) $matchingSyncResult['archived'] > 0) {
+                    $changeSummary[] = number_format((int) $matchingSyncResult['archived'], 0, ',', '.') . ' masuk arsip';
+                }
+                if ($changeSummary === [] && (int) $matchingSyncResult['updated'] > 0) {
+                    $changeSummary[] = number_format((int) $matchingSyncResult['updated'], 0, ',', '.') . ' kandidat diperbarui';
+                }
+                if ($changeSummary === []) {
+                    $changeSummary[] = 'tidak ada perubahan kandidat';
+                }
 
+                $matchingSyncMessage = sprintf(
+                    'Ambang %d%% diterapkan; %s. Keputusan Admin tetap aman.',
+                    (int) $data['matching_min_score'],
+                    implode(', ', $changeSummary),
+                );
+
+                if (!empty($matchingSyncResult['changed'])) {
+                    AdminAlerts::send(
+                        'matching',
+                        'Ambang pencocokan diperbarui',
+                        $matchingSyncMessage,
+                        $matchingSyncResult['match_ids'][0]
+                            ?? $matchingSyncResult['archived_match_ids'][0]
+                            ?? null,
+                        [
+                            'match_ids' => $matchingSyncResult['match_ids'],
+                            'archived_match_ids' => $matchingSyncResult['archived_match_ids'],
+                            'report_ids' => $matchingSyncResult['report_ids'],
+                            'top_matches' => $matchingSyncResult['top_matches'],
+                            'sync_summary' => [
+                                'minimum_score' => (int) $data['matching_min_score'],
+                                'created' => $matchingSyncResult['created'],
+                                'reactivated' => $matchingSyncResult['reactivated'],
+                                'updated' => $matchingSyncResult['updated'],
+                                'archived' => $matchingSyncResult['archived'],
+                                'preserved' => $matchingSyncResult['preserved'],
+                            ],
+                        ],
+                        (int) $request->user()->id,
+                    );
+                }
+            }
+        }
+
+        if ($matchingSyncMessage !== null && $updatedActiveReports > 0) {
+            $matchingSyncMessage .= sprintf(
+                ' Tenggat juga diperbarui untuk %d laporan.',
+                $updatedActiveReports,
+            );
+        }
+
+        if ($request->expectsJson()) {
             $savedDays = AdminSettings::revisionDeadlineDays();
-            $syncMessage = $updatedActiveReports > 0
+            $syncMessage = $matchingSyncMessage ?? ($updatedActiveReports > 0
                 ? "Durasi {$savedDays} hari berhasil diterapkan pada {$updatedActiveReports} laporan yang masih aktif."
-                : "Pengaturan berhasil disimpan. Durasi {$savedDays} hari berlaku untuk laporan yang ditolak berikutnya.";
+                : "Pengaturan berhasil disimpan. Durasi {$savedDays} hari berlaku untuk laporan yang ditolak berikutnya.");
 
             return response()->json([
                 'message' => $syncMessage,
                 'revision_deadline_days' => $savedDays,
                 'updated_active_reports' => $updatedActiveReports,
+                'matching_sync' => $matchingSyncResult ? [
+                    'ready' => (bool) ($matchingSyncResult['ready'] ?? false),
+                    'minimum_score' => (int) $data['matching_min_score'],
+                    'evaluated' => (int) ($matchingSyncResult['evaluated'] ?? 0),
+                    'created' => (int) ($matchingSyncResult['created'] ?? 0),
+                    'reactivated' => (int) ($matchingSyncResult['reactivated'] ?? 0),
+                    'updated' => (int) ($matchingSyncResult['updated'] ?? 0),
+                    'archived' => (int) ($matchingSyncResult['archived'] ?? 0),
+                    'preserved' => (int) ($matchingSyncResult['preserved'] ?? 0),
+                ] : null,
             ]);
         }
 
         return redirect()
             ->route('admin.settings.index')
-            ->with('success', 'Pengaturan berhasil disimpan.');
+            ->with('success', $matchingSyncMessage ?? 'Pengaturan berhasil disimpan.');
     }
 }

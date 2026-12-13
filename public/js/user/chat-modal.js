@@ -1,10 +1,26 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+(function () {
+function initializeUserClaimChat() {
     const $ = id => document.getElementById(id);
 
-    const overlay = $("fb-chat-overlay");
-    if (!overlay) return;
-    document.body.append(overlay);
+    // Modal lama dapat tertinggal di body saat navigasi cepat. Jika halaman
+    // baru juga membawa modal, bersihkan instance lama sebelum memasang yang baru.
+    const pageMain = document.querySelector("main.cu-main");
+    const modalInPage = pageMain?.querySelector("#fb-chat-overlay");
+    const orphanedModal = document.querySelector("body > #fb-chat-overlay");
+
+    if (orphanedModal && modalInPage && orphanedModal !== modalInPage) {
+        orphanedModal.__fbChatCleanup?.();
+        orphanedModal.remove();
+    }
+
+    const overlay = modalInPage || $("fb-chat-overlay");
+    if (!overlay || overlay.dataset.fbChatInitialized === "true") return;
+
+    overlay.dataset.fbChatInitialized = "true";
+    if (overlay.parentElement !== document.body) {
+        document.body.append(overlay);
+    }
 
     const stream = $("fb-modal-stream");
     const form = $("fb-chat-form");
@@ -26,9 +42,6 @@ let busy = false;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    window.addEventListener("pagehide", () => {
-        document.body.style.overflow = originalOverflow;
-    });
 /* ==========================================
    POSISI SCROLL BERDASARKAN PESAN
    ========================================== */
@@ -99,6 +112,42 @@ function saveChatScroll() {
     }
 }
 
+let pollTimer = null;
+let cleanedUp = false;
+const lifecycle = new AbortController();
+const lifecycleSignal = lifecycle.signal;
+
+function cleanupUserChat() {
+    if (cleanedUp) return;
+    cleanedUp = true;
+
+    if (pollTimer !== null) {
+        window.clearInterval(pollTimer);
+        pollTimer = null;
+    }
+
+    if (scrollSaveTimer !== null) {
+        window.clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = null;
+    }
+
+    saveChatScroll();
+    lifecycle.abort();
+    document.body.style.overflow = originalOverflow;
+    overlay.remove();
+}
+
+// Navigasi cepat memanggil event ini sebelum mengganti halaman dan melepas CSS.
+overlay.__fbChatCleanup = cleanupUserChat;
+document.addEventListener("fb:beforepagechange", cleanupUserChat, {
+    once: true,
+    signal: lifecycleSignal
+});
+window.addEventListener("pagehide", cleanupUserChat, {
+    once: true,
+    signal: lifecycleSignal
+});
+
 function getSavedPosition() {
     try {
         const raw = sessionStorage.getItem(chatScrollKey);
@@ -163,16 +212,10 @@ stream.addEventListener("scroll", () => {
     scrollSaveTimer = setTimeout(() => {
         saveChatScroll();
     }, 120);
-}, { passive: true });
+}, { passive: true, signal: lifecycleSignal });
 
 // Pulihkan sekali ketika markup dan stylesheet sudah siap.
 restoreChatScroll();
-
-// Simpan posisi terakhir sebelum halaman ditutup.
-window.addEventListener("pagehide", () => {
-    clearTimeout(scrollSaveTimer);
-    saveChatScroll();
-});
 
 
 
@@ -359,24 +402,24 @@ menu.append(content);
         return updated;
     }
 
-    stream.addEventListener("fb:chat-selected", closeMenu);
+    stream.addEventListener("fb:chat-selected", closeMenu, { signal: lifecycleSignal });
     stream.addEventListener("fb:chat-menu", (event) => {
         openMenu(event.target, event.detail);
         activeMenu?.querySelector("[data-chat-select]")?.focus({ preventScroll: true });
-    });
-    stream.addEventListener("fb:chat-recalled", (event) => updateBubble(event.target, event.detail));
+    }, { signal: lifecycleSignal });
+    stream.addEventListener("fb:chat-recalled", (event) => updateBubble(event.target, event.detail), { signal: lifecycleSignal });
 
     // Menu pesan hanya menyediakan pemilihan untuk tindakan hapus/tarik.
     stream.addEventListener("click", event => {
         const options = event.target.closest("[data-user-chat-options]");
         if (options) openMenu(options.closest(".fb-chat-bubble-row"));
-    });
+    }, { signal: lifecycleSignal });
 
     document.addEventListener("pointerdown", event => {
         if (activeMenu && !activeMenu.contains(event.target)) {
             closeMenu();
         }
-    });
+    }, { signal: lifecycleSignal });
 
     document.addEventListener("keydown", event => {
         if (event.key !== "Escape") return;
@@ -386,12 +429,13 @@ menu.append(content);
         } else {
             closeMenu();
         }
-    });
+    }, { signal: lifecycleSignal });
 
-    window.addEventListener("resize", closeMenu);
-    window.visualViewport?.addEventListener("resize", closeMenu);
+    window.addEventListener("resize", closeMenu, { signal: lifecycleSignal });
+    window.visualViewport?.addEventListener("resize", closeMenu, { signal: lifecycleSignal });
     stream.addEventListener("scroll", closeMenu, {
-        passive: true
+        passive: true,
+        signal: lifecycleSignal
     });
 
     input?.addEventListener("keydown", event => {
@@ -407,7 +451,7 @@ menu.append(content);
                 form.requestSubmit();
             }
         }
-    });
+    }, { signal: lifecycleSignal });
 
     // Kirim pesan tanpa reload.
     form?.addEventListener("submit", async event => {
@@ -496,7 +540,7 @@ menu.append(content);
                 sendButton.disabled = false;
             }
         }
-    });
+    }, { signal: lifecycleSignal });
 
     // Memeriksa pesan terbaru dari Admin.
     let polling = false;
@@ -593,11 +637,20 @@ menu.append(content);
         }
     }
 
-    setInterval(pollMessages, 1500);
+    pollTimer = window.setInterval(pollMessages, 1500);
 
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
             pollMessages();
         }
-    });
-});
+    }, { signal: lifecycleSignal });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeUserClaimChat, { once: true });
+} else {
+    // Jalankan juga setelah konten diganti navigasi cepat; DOMContentLoaded
+    // tidak akan dipicu ulang pada perpindahan halaman semacam ini.
+    initializeUserClaimChat();
+}
+})();

@@ -19,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Use one responsive pagination component across Admin and User pages.
+        \Illuminate\Pagination\Paginator::defaultView('shared.pagination');
+        \Illuminate\Pagination\Paginator::defaultSimpleView('shared.pagination');
+
         \App\Models\LostFoundItem::observe(\App\Observers\LostFoundItemObserver::class);
         \App\Models\ItemClaim::observe(\App\Observers\ItemClaimObserver::class);
         $views = [

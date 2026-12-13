@@ -45,3 +45,163 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* FINDBACK_EMPTY_STATE_RESPONSIVE_FIX_V2
+   Keep the full-width empty state on phones only.
+   Desktop retains the original table layout and column sizing. */
+@media (max-width: 600px) {
+    .fb-v-panel .fb-v25-table tr.fb-empty-row {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .fb-v-panel .fb-v25-table tr.fb-empty-row > td.fb-empty {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 18px 10px !important;
+        white-space: normal !important;
+    }
+
+    .fb-v-panel .fb-v25-table tr.fb-empty-row .fb-report-empty {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        width: 100% !important;
+        max-width: none;
+        min-width: 0;
+        box-sizing: border-box;
+        margin-inline: auto;
+        padding: 12px 8px;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .fb-v-panel .fb-v25-table tr.fb-empty-row .fb-report-empty strong,
+    .fb-v-panel .fb-v25-table tr.fb-empty-row .fb-report-empty p {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-wrap: break-word;
+        word-break: normal;
+        line-height: 1.65;
+    }
+}
+
+
+/* FINDBACK_VERIFICATION_MOBILE_STATS_2X1_AND_HEADING_COPY_V14
+   Desktop keeps the original three-column cards.
+   Mobile uses two cards on the first row and one full-width card below.
+   The revision explanation may use the full panel width to avoid an orphan word. */
+.fb-v-panel--revision .fb-panel-head > div {
+    width: 100%;
+    min-width: 0;
+}
+.fb-v-panel--revision .fb-panel-head p {
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+@media (max-width: 600px) {
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 > .fb-v-stat {
+        min-width: 0 !important;
+        min-height: 126px !important;
+        padding: 16px 13px !important;
+    }
+
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 > .fb-v-stat:last-child {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+
+/* FINDBACK_VERIFICATION_MOBILE_STATS_ORDER_V15
+   Mobile only:
+   Row 1: Antrean Verifikasi | Laporan Terverifikasi
+   Row 2: Menunggu Perbaikan (full width)
+   Desktop and tablet layouts remain unchanged. */
+@media (max-width: 600px) {
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 > .fb-v-stat.pending {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 > .fb-v-stat.approved {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+
+    html body .fb-admin-shell .fb-v-stats.fb-v-stats-v18 > .fb-v-stat.revision {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+    }
+}
+
+/* FINDBACK_FLOW_CARD_MOBILE_LAYOUT_V16
+   Mobile: keep icon and heading on the first row, let the explanation
+   use the full card width, and place the action below at full width.
+   Desktop layout remains unchanged. */
+@media (max-width: 520px) {
+    .fb-v26-flow {
+        display: grid !important;
+        grid-template-columns: 34px minmax(0, 1fr);
+        align-items: start;
+        gap: 9px 10px;
+        padding: 13px;
+    }
+
+    .fb-v26-flow-icon {
+        grid-column: 1;
+        grid-row: 1;
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .fb-v26-flow-copy {
+        display: contents;
+    }
+
+    .fb-v26-flow-copy strong {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .fb-v26-flow-copy p {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+        overflow-wrap: normal;
+        word-break: normal;
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .fb-v26-flow-link {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        min-height: 44px;
+    }
+}

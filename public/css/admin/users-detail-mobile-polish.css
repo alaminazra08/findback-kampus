@@ -1,0 +1,172 @@
+/*
+ * FindBack - Detail Akun mobile refinement
+ * Desktop layout is intentionally untouched.
+ * Scope: /admin/users/{id}
+ */
+
+@media (max-width: 640px) {
+    .fb-detail40 .fb-account-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .fb-detail40 .fb40-identity,
+    .fb-detail40 .fb-account-side,
+    .fb-detail40 .fb-account-side .fb40-card {
+        min-width: 0;
+    }
+
+    .fb-detail40 .fb-account-side {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    /* Identity stays horizontal; account facts sit neatly below it. */
+    .fb-detail40 .fb-account-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .fb-detail40 .fb-account-summary .fb40-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .fb-detail40 .fb40-profile-text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .fb-detail40 .fb40-profile-text > p {
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .fb-detail40 .fb40-name-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px 8px;
+        min-width: 0;
+    }
+
+    .fb-detail40 .fb40-name-row .fb-account-name {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-detail40 .fb40-avatar {
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+    }
+
+    .fb-detail40 .fb-account-login-facts {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .fb-detail40 .fb-account-login-facts > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+        align-items: center;
+        gap: 10px;
+        padding: 11px 0;
+    }
+
+    .fb-detail40 .fb-account-login-facts dt {
+        min-width: 0;
+    }
+
+    .fb-detail40 .fb-account-login-facts dd {
+        max-width: 100%;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-detail40 .fb-account-activity {
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    /* Two compact statistic cards, then one full-width card. */
+    .fb-detail40 .fb42-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .fb-detail40 .fb42-stat {
+        min-width: 0;
+        min-height: 112px;
+        padding: 13px 12px;
+        gap: 7px;
+        border-radius: 14px;
+    }
+
+    .fb-detail40 .fb42-stat:last-child {
+        grid-column: 1 / -1;
+        min-height: 92px;
+    }
+
+    .fb-detail40 .fb42-stat strong {
+        font-size: 25px;
+        line-height: 1.05;
+    }
+
+    .fb-detail40 .fb42-stat > span:last-child {
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .fb-detail40 .fb40-access .fb40-notice {
+        margin-top: 12px;
+    }
+
+    /* History reads vertically on narrow screens. */
+    .fb-detail40 .fb43-history-side .fb40-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+        padding: 12px 0;
+    }
+
+    .fb-detail40 .fb43-history-side .fb40-facts dd {
+        text-align: left;
+    }
+
+    .fb-detail40 .fb40-section-heading {
+        align-items: center;
+    }
+
+    .fb-detail40 .fb40-card {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-detail40 .fb40-card {
+        padding: 14px;
+    }
+
+    .fb-detail40 .fb40-avatar {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    .fb-detail40 .fb-account-login-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .fb-detail40 .fb-account-login-facts dd {
+        text-align: left;
+    }
+}

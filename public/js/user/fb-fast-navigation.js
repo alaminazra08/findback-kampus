@@ -9,7 +9,25 @@
     // Simpan halaman yang telah dimuat selama 15 detik.
     const memory = new Map();
     const pending = new Map();
+    const requestControllers = new Map();
     const lifetime = 15000;
+    const paginationSelector = '[data-fb-pagination], .fb-pagination, .pagination, [aria-label*="Navigasi halaman"]';
+
+    function isPaginationLink(link) {
+        return !!link?.closest?.(paginationSelector) ||
+            link?.rel === 'prev' || link?.rel === 'next' ||
+            link?.matches?.('[aria-label^="Halaman "]');
+    }
+
+    function cancelStaleRequests(keepKey) {
+        for (const [key, controller] of requestControllers) {
+            if (key !== keepKey) {
+                controller.abort();
+                requestControllers.delete(key);
+                pending.delete(key);
+            }
+        }
+    }
 
     // Native scroll restoration can otherwise reapply an old offset after
     // an in-place page swap and make the new page appear to jump.
@@ -71,13 +89,17 @@
             return pending.get(key);
         }
 
+        const controller = new AbortController();
+        requestControllers.set(key, controller);
+
         const task = (async () => {
             const response = await fetch(target.href, {
                 credentials: "same-origin",
                 headers: {
                     Accept: "text/html"
                 },
-                cache: "no-store"
+                cache: "no-store",
+                signal: controller.signal
             });
 
             if (!response.ok || !allowed(response.url)) {
@@ -111,7 +133,8 @@
         try {
             return await task;
         } finally {
-            pending.delete(key);
+            if (pending.get(key) === task) pending.delete(key);
+            if (requestControllers.get(key) === controller) requestControllers.delete(key);
         }
     }
 
@@ -315,7 +338,8 @@
     }
 
     // Ganti konten tanpa memuat ulang seluruh halaman.
-    async function changePage(url, push = true) {
+    // Pagination mempertahankan posisi viewport; perpindahan menu tetap mulai dari atas.
+    async function changePage(url, push = true, restorePosition = null, preserveViewport = false) {
         const target = allowed(url);
 
         if (!target) {
@@ -326,40 +350,57 @@
         if (pageKey(target) === activeKey) return;
 
         const id = ++navigationId;
+        const targetKey = pageKey(target);
+        cancelStaleRequests(targetKey);
+
+        const currentUrl = new URL(location.href);
+        const currentMainBefore = document.querySelector("main.cu-main");
+        const samePath = target.pathname === currentUrl.pathname;
+        const pageQueryChanged = samePath &&
+            (target.searchParams.has("page") || currentUrl.searchParams.has("page")) &&
+            target.searchParams.get("page") !== currentUrl.searchParams.get("page");
+        const keepViewport = preserveViewport || pageQueryChanged;
+        const beforeScroll = {
+            top: window.scrollY,
+            left: window.scrollX
+        };
+        const currentPager = keepViewport
+            ? currentMainBefore?.querySelector(paginationSelector)
+            : null;
+        const pagerTop = currentPager?.getBoundingClientRect().top;
+
+        // Simpan posisi entry lama agar Back/Forward dapat mengembalikan viewport.
+        if (push) {
+            history.replaceState({
+                ...(history.state || {}),
+                fbScrollY: beforeScroll.top,
+                fbScrollX: beforeScroll.left
+            }, "");
+        }
 
         try {
             const doc = await getPage(target.href);
-
-            await prepareStyles(doc);
-
             if (id !== navigationId) return;
 
-            const currentMain = document.querySelector(
-                "main.cu-main"
-            );
+            // Bersihkan overlay yang dipindahkan ke body sebelum stylesheet
+            // route lama dilepas. Tanpa ini, modal chat menjadi elemen yatim
+            // dan muncul di bawah footer setelah navigasi cepat.
+            document.dispatchEvent(new Event("fb:beforepagechange"));
 
-            const nextMain = doc.querySelector(
-                "main.cu-main"
-            );
+            await prepareStyles(doc);
+            if (id !== navigationId) return;
+
+            const currentMain = document.querySelector("main.cu-main");
+            const nextMain = doc.querySelector("main.cu-main");
 
             if (!currentMain || !nextMain) {
                 throw new Error("Konten tidak tersedia");
             }
 
-            const replacement = document.importNode(
-                nextMain,
-                true
-            );
-
-            // Pindah ke posisi awal tepat satu kali sebelum swap DOM.
-            // Menghindari lompatan berulang ketika frame berikutnya
-            // menghitung ulang tinggi gambar, font, dan konten halaman.
-            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-
+            const replacement = document.importNode(nextMain, true);
             currentMain.replaceWith(replacement);
 
-           
-// Samakan seluruh kelas body dengan respons server. Ini penting karena
+            // Samakan seluruh kelas body dengan respons server. Ini penting karena
             // tiap halaman dapat memiliki modifier layout yang berbeda.
             document.body.className = doc.body.className;
 
@@ -373,18 +414,17 @@
             reportButton?.setAttribute("aria-expanded", "false");
 
             document.title = doc.title;
-
             refreshNavigation(doc);
 
             if (push) {
                 history.pushState(
-                    { fbFast: true },
+                    { fbFast: true, fbScrollY: 0, fbScrollX: 0 },
                     "",
                     target.href
                 );
             }
 
-            activeKey = pageKey(target);
+            activeKey = targetKey;
 
             // Kartu yang langsung terlihat dimuat segera; gambar berikutnya
             // tetap lazy agar perpindahan halaman tidak membebani jaringan.
@@ -400,14 +440,30 @@
 
             runContentScripts(replacement);
 
-            // Scroll sudah dikunci sekali sebelum penggantian konten.
-            // Jangan melakukan reset ulang pada frame berikutnya.
+            // Pulihkan scroll setelah DOM diganti. Untuk pagination, jaga posisi
+            // kontrol pagination tetap pada koordinat layar yang sama.
+            let nextScroll = restorePosition;
+            if (!nextScroll && keepViewport) {
+                const nextPager = replacement.querySelector(paginationSelector);
+                const nextPagerTop = nextPager?.getBoundingClientRect().top;
+                const top = Number.isFinite(pagerTop) && Number.isFinite(nextPagerTop)
+                    ? beforeScroll.top + nextPagerTop - pagerTop
+                    : beforeScroll.top;
+                nextScroll = { top, left: beforeScroll.left };
+            }
+            if (!nextScroll) nextScroll = { top: 0, left: 0 };
 
-            document.dispatchEvent(
-                new Event("fb:pagechange")
-            );
-        } catch {
-            // Gunakan navigasi normal jika gagal.
+            window.scrollTo({
+                top: Math.max(0, Number(nextScroll.top) || 0),
+                left: Math.max(0, Number(nextScroll.left) || 0),
+                behavior: "instant"
+            });
+
+            document.dispatchEvent(new Event("fb:pagechange"));
+        } catch (error) {
+            // Navigasi yang sudah digantikan oleh klik terbaru tidak boleh
+            // mengalihkan browser ke halaman lama.
+            if (id !== navigationId || error?.name === "AbortError") return;
             location.assign(target.href);
         }
     }
@@ -435,13 +491,14 @@
         if (!target) return;
 
         event.preventDefault();
-        changePage(target.href);
+        changePage(target.href, true, null, isPaginationLink(link));
     });
 
     // Persiapkan halaman ketika kursor mendekati tautan.
     document.addEventListener("pointerover", (event) => {
         const link = event.target.closest?.("a[href]");
-        const target = link && allowed(link.href);
+        if (!link || isPaginationLink(link)) return;
+        const target = allowed(link.href);
 
         if (target && pageKey(target) !== activeKey) {
             getPage(target.href).catch(() => {});
@@ -451,7 +508,8 @@
     // Persiapkan halaman untuk navigasi keyboard.
     document.addEventListener("focusin", (event) => {
         const link = event.target.closest?.("a[href]");
-        const target = link && allowed(link.href);
+        if (!link || isPaginationLink(link)) return;
+        const target = allowed(link.href);
 
         if (target && pageKey(target) !== activeKey) {
             getPage(target.href).catch(() => {});
@@ -459,11 +517,15 @@
     });
 
     // Mendukung tombol Back dan Forward browser.
-    window.addEventListener("popstate", () => {
+    window.addEventListener("popstate", (event) => {
         const target = allowed(location.href);
 
         if (target) {
-            changePage(target.href, false);
+            const saved = event.state || {};
+            changePage(target.href, false, {
+                top: Number(saved.fbScrollY) || 0,
+                left: Number(saved.fbScrollX) || 0
+            }, false);
         } else {
             location.reload();
         }

@@ -10,6 +10,7 @@ class MatchConfirmedNotification extends Notification
         private int $foundItemId,
         private string $reportTitle,
         private bool $canClaim,
+        private int $matchId,
     ) {
     }
 
@@ -22,11 +23,16 @@ class MatchConfirmedNotification extends Notification
     {
         return [
             'title' => $this->canClaim
-                ? 'Ada barang temuan yang cocok dengan laporanmu'
-                : 'Barang temuanmu telah dicocokkan',
+                ? 'Pasangan barang dikonfirmasi Admin'
+                : 'Barang temuanmu memiliki pasangan yang cocok',
             'message' => $this->canClaim
-                ? "Admin mencocokkan laporan kehilangan \"{$this->reportTitle}\" dengan barang temuan. Periksa detail dan ajukan klaim jika barang itu milikmu."
-                : "Admin mencocokkan laporan temuan \"{$this->reportTitle}\" dengan laporan kehilangan. Tunggu arahan admin untuk serah terima.",
+                ? "Admin telah mengonfirmasi kecocokan antara laporan kehilangan \"{$this->reportTitle}\" dan barang temuan. Buka detail barang temuan untuk memeriksa informasi dan mengajukan klaim jika benar milikmu."
+                : "Admin telah mengonfirmasi bahwa barang temuan \"{$this->reportTitle}\" memiliki pasangan dengan laporan kehilangan. Buka laporanmu untuk melihat informasi selanjutnya.",
+            'category' => 'matching',
+            'status' => 'confirmed',
+            'status_key' => 'confirmed',
+            'status_label' => 'Dikonfirmasi Admin',
+            'match_id' => $this->matchId,
             'item_id' => $this->foundItemId,
             'match_action' => $this->canClaim ? 'claim' : 'view-report',
         ];

@@ -1,0 +1,46 @@
+/*
+ * FindBack V14 — prevent the mobile Filter Laporan launcher from shifting
+ * horizontally when the bottom sheet locks/unlocks page scrolling.
+ * Desktop styles are intentionally untouched.
+ */
+@media (max-width: 700px) {
+    html.fb-items-filter-sheet-open {
+        scrollbar-gutter: stable;
+    }
+
+    .fb-items-page .fb-items-filter-v1 {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:hover,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:active,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:focus,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:focus-visible,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"] {
+        position: relative !important;
+        inset: auto !important;
+        display: flex !important;
+        flex: 0 0 100% !important;
+        align-self: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        translate: none !important;
+        scale: none !important;
+        animation: none !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:active,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"] {
+        left: auto !important;
+        right: auto !important;
+    }
+}

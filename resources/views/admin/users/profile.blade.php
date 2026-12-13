@@ -3,7 +3,7 @@
 @section('breadcrumb', 'Profil Admin')
 
 @section('page-styles')
-    <link rel="stylesheet" href="{{ asset('css/admin/admin-profile-processing.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-profile-processing.css') }}?v=9">
 @endsection
 @section('content')
     @php($account = auth()->user())

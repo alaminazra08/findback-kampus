@@ -1,0 +1,57 @@
+/* Matching feedback CTA and cooldown state, responsive across admin devices. */
+.fb-matching-toast-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 5px;
+    color: #85133f;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.fb-matching-toast-action:hover { text-decoration: underline; }
+.fb-matching-toast-action:focus-visible {
+    outline: 2px solid #a21950;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+.fb-settings-toast.is-warning {
+    border-color: #ecd8a8;
+    color: #77520d;
+}
+.fb-settings-toast.is-warning .fb-settings-toast-icon {
+    background: #fff3d8;
+    color: #8b5c08;
+}
+.fb-settings-toast.is-info {
+    border-color: #cfe0ef;
+    color: #315e80;
+}
+.fb-settings-toast.is-info .fb-settings-toast-icon {
+    background: #eaf4fc;
+    color: #315e80;
+}
+.fb-admin-header-action-group [data-fb-match-generate] button[disabled] {
+    opacity: .72;
+    cursor: wait;
+}
+@media (max-width: 767px) {
+    .fb-settings-toast {
+        top: calc(env(safe-area-inset-top, 0px) + 84px);
+        left: 10px;
+        right: 10px;
+        width: auto;
+        max-width: none;
+        padding: 12px;
+        border-radius: 13px;
+    }
+    .fb-settings-toast-copy { min-width: 0; }
+    .fb-settings-toast-copy strong { font-size: 13px; }
+    .fb-settings-toast-copy small { font-size: 11.5px; line-height: 1.45; }
+    .fb-matching-toast-action { min-height: 28px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fb-settings-toast { transition: none; transform: none; }
+}

@@ -1,0 +1,26 @@
+/* Automatic candidate synchronization guidance in system settings. */
+.fb-settings .fb-settings-auto-sync-note {
+    border-left: 4px solid #a21b50;
+}
+
+.fb-settings .fb-settings-auto-sync-note p {
+    margin: 7px 0 0;
+    max-width: 100%;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .fb-settings .fb-settings-matching-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fb-settings .fb-settings-auto-sync-note {
+        padding: 13px 14px;
+    }
+
+    .fb-settings .fb-settings-auto-sync-note p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}

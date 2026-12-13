@@ -241,9 +241,29 @@ class CampusController extends Controller
     public function notificationFeed(Request $request)
     {
         $user = $request->user();
+        $recentUnread = $user->unreadNotifications()
+            ->latest('created_at')
+            ->limit(30)
+            ->get();
+
         return response()->json([
             'count' => $user->unreadNotifications()->count(),
-            'approvals' => $user->unreadNotifications()->latest()->limit(30)->get()->filter(fn ($n) => ($n->data['status'] ?? null) === 'approved' && !empty($n->data['claim_id']))->map(fn ($n) => ['id' => $n->id, 'url' => route('user.notifications.open', $n->id)])->values(),
+            'notifications' => $recentUnread->map(function ($notification): array {
+                $data = $notification->data ?? [];
+
+                return [
+                    'id' => (string) $notification->id,
+                    'title' => \App\Support\WorkflowStatus::notificationText(
+                        $data['title'] ?? 'Pemberitahuan FindBack',
+                    ),
+                    'message' => \App\Support\WorkflowStatus::notificationText(
+                        $data['message'] ?? 'Ada pembaruan baru pada aktivitasmu.',
+                    ),
+                    'category' => (string) ($data['category'] ?? 'activity'),
+                    'status' => (string) ($data['status'] ?? $data['status_key'] ?? ''),
+                    'url' => route('user.notifications.open', $notification->id),
+                ];
+            })->values(),
             'html' => view('user.components.notification-preview-list', ['navUser' => $user])->render(),
         ])->header('Cache-Control', 'private, no-store');
     }

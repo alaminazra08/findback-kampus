@@ -233,7 +233,7 @@ class AuthController extends Controller
         $publicItems = \App\Services\PublicItemSearch::query($search)
             ->latest('created_at')->orderByDesc('id');
         $latestItems = $search === '' ? $publicItems->limit(4)->get()
-            : $publicItems->paginate(12)->withQueryString()->fragment('barang-terbaru');
+            : $publicItems->paginate(10)->withQueryString()->fragment('barang-terbaru');
         return view(
             'user.dashboard',
             compact(

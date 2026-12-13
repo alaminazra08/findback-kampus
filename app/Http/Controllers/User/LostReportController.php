@@ -24,7 +24,7 @@ class LostReportController extends Controller
                 });
             })
             ->orderBy('event_date', $sort === 'oldest' ? 'asc' : 'desc')
-            ->orderBy('id', 'desc')->paginate(12)->appends(compact('search', 'sort'));
+            ->orderBy('id', 'desc')->paginate(10)->appends(compact('search', 'sort'));
 
         return view('user.reports.gallery', ['items' => $items, 'kind' => 'lost', 'search' => $search, 'sort' => $sort]);
     }

@@ -1,0 +1,99 @@
+/* FindBack Matching V3: consistent action wording and compact responsive heading. */
+.match-wrap .match-index-heading {
+    align-items: flex-start;
+}
+
+.match-wrap .match-index-heading > div:first-child {
+    min-width: 0;
+}
+
+.match-wrap .fb-admin-header-actions {
+    align-self: flex-start;
+    margin: 0;
+}
+
+.match-wrap .fb-admin-header-actions > form {
+    margin: 0;
+}
+
+.match-wrap .fb-admin-header-action-hint {
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 701px) {
+    .match-wrap .match-index-heading > div:first-child {
+        flex: 1 1 520px;
+    }
+
+    .match-wrap .fb-admin-header-actions {
+        flex: 0 1 270px;
+    }
+}
+
+@media (max-width: 700px) {
+    .match-wrap .match-index-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    /* Reset the desktop 520px flex-basis; otherwise it becomes a tall blank block
+       when the heading changes to a vertical column on narrow screens. */
+    .match-wrap .match-index-heading > div:first-child {
+        flex: 0 1 auto;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .match-wrap .fb-admin-header-actions {
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        align-self: stretch;
+        width: 100%;
+        max-width: none;
+        gap: 7px;
+        margin: 0;
+    }
+
+    .match-wrap .fb-admin-header-actions > form {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: none;
+        gap: 7px;
+    }
+
+    .match-wrap .fb-admin-header-actions .fb-admin-header-action {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+    }
+
+    .match-wrap .fb-admin-header-action-hint {
+        max-width: none;
+        margin: 0;
+        text-align: left;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .match-wrap .match-index-heading > div:first-child > p:last-child {
+        max-width: none;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 390px) {
+    .match-wrap .fb-admin-header-actions .fb-admin-header-action {
+        min-height: 46px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-wrap .fb-admin-header-actions .fb-admin-header-action {
+        transition: none !important;
+    }
+}

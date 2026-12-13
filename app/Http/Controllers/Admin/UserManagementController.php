@@ -58,7 +58,7 @@ class UserManagementController extends Controller
             ->orderByRaw("CASE WHEN role = 'admin' THEN 0 ELSE 1 END")
             ->orderByRaw('LOWER(name) ASC')
             ->orderBy('id')
-            ->paginate(12)
+            ->paginate(10)
             ->withQueryString();
 
         $counts = User::query()

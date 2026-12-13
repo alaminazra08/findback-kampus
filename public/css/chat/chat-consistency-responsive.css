@@ -37,3 +37,238 @@
  .fb-chat-bubble{max-width:92%!important}
  .fb-chat-page .chat-messages{padding:9px!important}
 }
+
+/* User claim chat modal: lifecycle-safe overlay and admin-aligned layout.
+   This file is loaded last on the user claim chat route. */
+body > #fb-chat-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147482000 !important;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+}
+
+body > #fb-chat-overlay[hidden] {
+    display: none !important;
+}
+
+body > #fb-chat-overlay.fb-chat-overlay {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.fb-chat-overlay .fb-chat-modal {
+    display: flex;
+    flex-direction: column;
+    width: min(980px, calc(100vw - 48px));
+    height: min(760px, calc(100dvh - 48px));
+    max-height: calc(100dvh - 48px);
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.fb-chat-modal .fb-chat-modal-head,
+.fb-chat-modal .fb-chat-bottom {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.fb-chat-modal .fb-chat-contact-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fb-chat-modal .fb-chat-head-actions {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+}
+
+.fb-chat-modal .fb-chat-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    overflow-anchor: none;
+}
+
+.fb-chat-modal .fb-chat-bubble {
+    min-width: 0;
+    max-width: min(78%, 560px);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.fb-chat-modal .fb-chat-composer {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.fb-chat-modal .fb-chat-composer .fb-chat-attach-plus,
+.fb-chat-modal .fb-chat-composer .fb-chat-primary {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.fb-chat-modal .fb-chat-composer .fb-chat-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+}
+
+.fb-chat-modal .fb-chat-composer #fb-chat-textarea {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    min-height: 48px;
+    max-height: 120px;
+    box-sizing: border-box;
+}
+
+.fb-chat-modal .fb-chat-bottom .fb-pagination {
+    margin: 0 0 10px;
+}
+
+@media (max-width: 680px) {
+    body > #fb-chat-overlay.fb-chat-overlay {
+        place-items: stretch;
+        padding: 0;
+    }
+
+    .fb-chat-overlay .fb-chat-modal {
+        width: 100%;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .fb-chat-modal .fb-chat-modal-head {
+        align-items: center;
+        gap: 10px;
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-right: 14px;
+        padding-bottom: 12px;
+        padding-left: 14px;
+    }
+
+    .fb-chat-modal .fb-chat-modal-head h2 {
+        font-size: 17px;
+        line-height: 1.25;
+        margin-bottom: 3px;
+    }
+
+    .fb-chat-modal .fb-chat-modal-head p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .fb-chat-modal .fb-chat-avatar {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+    }
+
+    .fb-chat-modal .fb-chat-head-actions {
+        flex-direction: row;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .fb-chat-modal .fb-chat-status {
+        min-height: 28px;
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .fb-chat-modal .fb-chat-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 23px;
+    }
+
+    .fb-chat-modal .fb-chat-messages {
+        padding: 12px;
+    }
+
+    .fb-chat-modal .fb-chat-bubble {
+        max-width: min(88%, 440px);
+        padding: 10px 12px;
+        border-radius: 15px;
+    }
+
+    .fb-chat-modal .fb-chat-bottom {
+        padding: 9px 10px max(10px, env(safe-area-inset-bottom));
+    }
+
+    .fb-chat-modal .fb-chat-composer {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 7px;
+    }
+
+    .fb-chat-modal .fb-chat-composer .fb-chat-attach-plus,
+    .fb-chat-modal .fb-chat-composer .fb-chat-primary {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        border-radius: 13px;
+    }
+
+    .fb-chat-modal .fb-chat-composer #fb-chat-textarea {
+        height: 44px;
+        min-height: 44px;
+        max-height: 110px;
+        padding: 10px 11px;
+        font-size: 13px;
+    }
+
+    .fb-chat-modal .fb-chat-bottom .fb-pagination {
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-height: 520px) and (max-width: 680px) {
+    .fb-chat-modal .fb-chat-modal-head {
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: 8px;
+    }
+
+    .fb-chat-modal .fb-chat-bottom {
+        padding-top: 7px;
+        padding-bottom: max(7px, env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-chat-overlay,
+    .fb-chat-modal,
+    .fb-chat-messages {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+

@@ -11,17 +11,15 @@
                 <h2>{{ $revisionMode === 'history' ? 'Menunggu Perbaikan' : 'Antrean Verifikasi' }}</h2>
                 <p>{{ $revisionMode === 'history' ? 'Laporan yang masih memiliki kesempatan perbaikan. Durasi mengikuti pengaturan admin: ' . $revisionDeadlineDays . ' hari kalender sejak penolakan.' : 'Laporan yang perlu diperiksa, diurutkan dari yang paling lama.' }}
                 </p>
-            </div><span class="fb-panel-pill">{{ $items->total() }} hasil</span>
+            </div>
         </div>
         <nav class="fb-v-tabs" aria-label="Jenis antrean verifikasi">
             <a class="{{ $revisionMode === 'ready' ? 'active' : '' }}"
                 href="{{ route('admin.reports.verification', array_filter(['search' => request('search'), 'type' => request('type')])) }}"
-                @if ($revisionMode === 'ready') aria-current="page" @endif>Antrean Verifikasi
-                <span>{{ $pendingReadyCount }}</span></a>
+                @if ($revisionMode === 'ready') aria-current="page" @endif>Antrean Verifikasi</a>
             <a class="{{ $revisionMode === 'history' ? 'active' : '' }}"
                 href="{{ route('admin.reports.verification', array_merge(array_filter(['search' => request('search'), 'type' => request('type')]), ['revision' => 'history'])) }}"
-                @if ($revisionMode === 'history') aria-current="page" @endif>Menunggu Perbaikan
-                <span>{{ $openRevisionCount }}</span></a>
+                @if ($revisionMode === 'history') aria-current="page" @endif>Menunggu Perbaikan</a>
         </nav>
         <form class="fb-v-filters fb-v25-filters fb-v30-filters fb-report-filter" method="GET"
             action="{{ route('admin.reports.verification') }}" role="search">
@@ -94,8 +92,8 @@
                                         <img class="fb-v25-thumb"
                                             src="{{ '/storage/' . ltrim($item->photo_path, '/') }}?v={{ $item->updated_at?->timestamp ?? $item->created_at?->timestamp ?? 0 }}"
                                             alt="Foto barang {{ $item->title }}" loading="lazy" decoding="async"
-                                            data-image-fallback="grid">
-                                        <span class="fb-v25-thumb-empty fb-refactor fb-initially-hidden"
+                                            data-image-fallback="hidden">
+                                        <span class="fb-v25-thumb-empty fb-refactor fb-initially-hidden" hidden
                                             aria-label="Foto tidak tersedia"><svg viewBox="0 0 24 24" fill="none"
                                                 stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                                 <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -112,9 +110,10 @@
                                             </svg></span>
                                     @endif
                                     <div class="fb-v25-item-copy">
-                                        <strong>{{ $item->title }}</strong><small>{{ \App\Support\WorkflowStatus::code($item->id) }}</small><span
-                                            class="fb-v25-date">{{ $item->created_at?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') }}
-                                            WIB</span>
+                                        <strong>{{ $item->title }}</strong><span class="fb-v25-mobile-type fb-v25-type {{ $item->type === 'lost' ? 'is-lost' : 'is-found' }}">{{ $item->type === 'lost' ? 'Hilang' : 'Ditemukan' }}</span><small>{{ \App\Support\WorkflowStatus::code($item->id) }}</small>
+                                        @if ($revisionMode !== 'history')
+                                            <span class="fb-v25-date">{{ $item->created_at?->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') }} WIB</span>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -126,7 +125,7 @@
                             <td data-label="Lokasi"><span class="fb-v25-detail-text">{{ $item->location ?: '—' }}</span>
                             </td>
                             <td data-label="Status"><span
-                                    class="fb-v-status {{ $revisionMode === 'history' ? 'status-revision' : 'status-pending' }}">{{ $revisionMode === 'history' ? 'Ditolak · Menunggu Perbaikan' : ($item->resubmitted ? 'Pemeriksaan Ulang' : 'Menunggu Verifikasi') }}</span>
+                                    class="fb-v-status {{ $revisionMode === 'history' ? 'status-revision' : 'status-pending' }}">{{ $revisionMode === 'history' ? 'Perlu Revisi' : ($item->resubmitted ? 'Pemeriksaan Ulang' : 'Menunggu Verifikasi') }}</span>
                             </td>
                             @if ($revisionMode === 'history')
                                 @php
@@ -152,7 +151,7 @@
                             <td data-label="Aksi">@include('admin.partials.detail-action', ['detailUrl' => route('admin.reports.verification.show', array_merge(request()->only(['search', 'type', 'page']), ['item' => $item, 'from' => $revisionMode === 'history' ? 'history' : 'queue']))])
                             </td>
                         </tr>
-                    @empty<tr>
+                    @empty<tr class="fb-empty-row">
                             <td colspan="{{ $revisionMode === 'history' ? 8 : 6 }}" class="fb-empty">
                                 <div class="fb-empty-state fb-report-empty">
                                     @if ($items->total() > 0)
@@ -174,7 +173,9 @@
                 </tbody>
             </table>
         </div>
-        @if ($items->hasPages())
-            <div class="fb-v-pagination">{{ $items->links() }}</div>
-        @endif
+        @include('shared.pagination', [
+            'paginator' => $items,
+            'wrapperClass' => 'fb-v-pagination',
+            'itemLabel' => 'laporan',
+        ])
     </section>

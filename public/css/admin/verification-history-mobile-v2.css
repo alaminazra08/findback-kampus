@@ -1,0 +1,76 @@
+/* FindBack — Revision History mobile finishing touches.
+   Only affects the revision-history card layout on screens up to 720px.
+   Desktop table geometry and other verification tabs are not modified. */
+@media (max-width: 720px) {
+    .fb-verification-page .fb-v-panel--revision .fb-v25-table tbody tr.fb-v25-row > td:last-child {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .fb-verification-page .fb-v-panel--revision .fb-v25-table .fb-admin-detail-action {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 9px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: 48px !important;
+        margin: 0 !important;
+        padding: 12px 16px !important;
+        box-sizing: border-box !important;
+        border: 1px solid #e9cad5 !important;
+        border-radius: 13px !important;
+        background: #fff8fb !important;
+        color: #86143f !important;
+        text-align: center !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+    }
+
+    .fb-verification-page .fb-v-panel--revision .fb-v25-table .fb-admin-detail-action svg {
+        flex: 0 0 16px !important;
+    }
+
+    .fb-verification-page .fb-v-panel--revision .fb-v25-table .fb-admin-detail-action span {
+        min-width: 0 !important;
+    }
+
+    .fb-verification-page .fb-v-panel--revision .fb-v25-table .fb-admin-detail-action:hover {
+        background: #fbedf3 !important;
+        border-color: #dfb2c4 !important;
+        color: #86143f !important;
+    }
+}
+
+
+/* V3 refinement: one-line countdown on mobile cards as well. */
+@media (max-width: 720px) {
+    .fb-verification-page .fb-v-panel--revision .fb-revision-countdown {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: max-content !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 7px 8px !important;
+        font-size: 9.5px !important;
+        line-height: 1.25 !important;
+        white-space: nowrap !important;
+        overflow-wrap: normal !important;
+        word-break: keep-all !important;
+        box-sizing: border-box !important;
+    }
+
+    .fb-verification-page .fb-v-panel--revision td[data-label="Sisa Waktu"] {
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    /* The report-created timestamp is omitted in revision history at the
+       Blade level; retain compact spacing around the remaining item metadata. */
+    .fb-verification-page .fb-v-panel--revision .fb-v25-item-copy {
+        row-gap: 4px !important;
+    }
+}

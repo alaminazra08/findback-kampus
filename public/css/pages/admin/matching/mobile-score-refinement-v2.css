@@ -1,0 +1,98 @@
+/*
+ * FindBack Kampus — Mobile matching score refinement V2
+ * Mobile-only. Keeps desktop styles and matching logic unchanged.
+ */
+@media (max-width: 700px) {
+    .match-wrap .match-table tbody td:nth-child(4) {
+        display: grid !important;
+        grid-template-columns: max-content auto minmax(68px, 1fr) !important;
+        align-items: center !important;
+        column-gap: 10px !important;
+        row-gap: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 5px !important;
+        padding: 12px 12px !important;
+        border: 1px solid #ebe4f3 !important;
+        border-radius: 13px !important;
+        background: #f8f5fc !important;
+        box-sizing: border-box !important;
+    }
+
+    .match-wrap .match-table tbody td:nth-child(4)::before {
+        content: "SKOR KEMIRIPAN" !important;
+        display: block !important;
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        margin: 0 !important;
+        color: #81758f !important;
+        font-size: 9px !important;
+        line-height: 1.25 !important;
+        font-weight: 800 !important;
+        letter-spacing: .45px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Flatten the wrapper so the percentage and meter share the score row. */
+    .match-wrap .match-table tbody td:nth-child(4) .match-score-wrap {
+        display: contents !important;
+    }
+
+    .match-wrap .match-table tbody td:nth-child(4) .match-score {
+        display: block !important;
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        justify-self: end !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        color: #60418a !important;
+        font-size: 20px !important;
+        line-height: 1 !important;
+        font-weight: 850 !important;
+        white-space: nowrap !important;
+    }
+
+    .match-wrap .match-table tbody td:nth-child(4) .match-score-track {
+        display: block !important;
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 8px !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        background: #e9e1f1 !important;
+        box-shadow: none !important;
+    }
+
+    .match-wrap .match-table tbody td:nth-child(4) .match-score-fill {
+        display: block !important;
+        height: 100% !important;
+        border: 0 !important;
+        border-radius: inherit !important;
+        background: linear-gradient(90deg, #9a72c7 0%, #70449f 100%) !important;
+        box-shadow: none !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .match-wrap .match-table tbody td:nth-child(4) {
+        grid-template-columns: max-content auto minmax(52px, 1fr) !important;
+        column-gap: 7px !important;
+        padding: 11px 9px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(4)::before {
+        font-size: 8px !important;
+        letter-spacing: .25px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(4) .match-score {
+        font-size: 18px !important;
+    }
+    .match-wrap .match-table tbody td:nth-child(4) .match-score-track {
+        height: 7px !important;
+    }
+}

@@ -51,7 +51,7 @@
                 @endforelse
             </div>
             @if($search !== '')
-                @include('user.components.search-pagination', ['items' => $latestItems])
+                @include('user.components.search-pagination', ['items' => $latestItems, 'itemLabel' => 'barang'])
             @endif
         </section>
 

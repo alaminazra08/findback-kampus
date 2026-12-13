@@ -1,0 +1,16 @@
+/*
+ * FindBack Admin > Laporan Barang — diagnostic no-blur backdrop V12.
+ * Mobile only. Temporarily disables backdrop blur so the page remains sharp
+ * while the admin checks whether the launcher card or the sheet is moving.
+ * The dim overlay is retained at a moderate opacity for contrast.
+ * Desktop styles are untouched.
+ */
+@media (max-width: 700px) {
+    #fb-items-filter-backdrop,
+    .fb-items-filter-backdrop {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background: rgba(35, 19, 28, .28) !important;
+        filter: none !important;
+    }
+}

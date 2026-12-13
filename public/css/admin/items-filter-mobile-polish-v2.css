@@ -1,0 +1,51 @@
+/* FindBack Admin > Laporan Barang — Mobile filter polish V2.
+   Mobile-only overrides. Desktop filter layout and styling are untouched. */
+@media (max-width: 700px) {
+    /* The disclosure is a neutral launcher, not a selected/active filter chip. */
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"] {
+        background: #fff8fb !important;
+        border: 1px solid #ead3de !important;
+        box-shadow: none !important;
+        color: #4a1a30 !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:active,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"]:active {
+        background: #fff8fb !important;
+        border-color: #ead3de !important;
+        box-shadow: none !important;
+    }
+
+    /* No visual pressed/focus marker on touch. Keep a clear keyboard focus. */
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:focus:not(:focus-visible) {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle:focus-visible {
+        outline: 2px solid #c987a4 !important;
+        outline-offset: 2px !important;
+    }
+
+    /* Chevron stays neutral; opening is communicated by the bottom sheet itself. */
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-chevron,
+    .fb-items-page .fb-items-filter-v1 .fb-items-filter-toggle[aria-expanded="true"] .fb-items-filter-chevron {
+        transform: translateY(-50%) !important;
+        transition: none !important;
+    }
+
+    /* Slightly softened page backdrop, without hiding the page context. */
+    .fb-items-page .fb-items-filter-backdrop,
+    .fb-items-filter-backdrop {
+        background: rgba(29, 20, 25, .30) !important;
+        -webkit-backdrop-filter: blur(3px) saturate(.88) !important;
+        backdrop-filter: blur(3px) saturate(.88) !important;
+    }
+
+    /* A select should only show its focus treatment after the admin taps it. */
+    .fb-items-page .fb-items-filter-panel select {
+        outline-offset: 2px;
+    }
+}

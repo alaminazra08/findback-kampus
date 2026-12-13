@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/admin/account-detail-layout.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/admin/account-profile-photo.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/admin/users-selective-text.css') }}?v=20261206-1">
+    <link rel="stylesheet" href="{{ asset('css/admin/users-detail-mobile-polish.css') }}?v=1">
 @endsection
 
 @section('content')
@@ -40,7 +41,7 @@
                                 <span
                                     class="fb-users-pill {{ $user->role === 'admin' ? 'is-admin' : '' }}">{{ $user->role === 'admin' ? 'Administrator' : 'Pengguna' }}</span>
                             </div>
-                            <p>{{ $user->email }}</p>
+                            <p><!--email_off-->{{ $user->email }}<!--/email_off--></p>
                             <span class="fb40-id">ID akun {{ $user->id }}</span>
                         </div>
                     </div>

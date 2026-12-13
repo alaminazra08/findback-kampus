@@ -22,7 +22,7 @@
             $title = strtolower((string) ($n->data['title'] ?? ''));
             if (str_contains($status, 'reject') || str_contains($title, 'ditolak')) return 'danger';
             if (str_contains($status, 'requested') || str_contains($title, 'revisi') || str_contains($title, 'bukti')) return 'warn';
-            if (str_contains($status, 'approved') || str_contains($title, 'disetujui') || str_contains($title, 'selesai')) return 'success';
+            if (in_array($status, ['approved', 'confirmed'], true) || str_contains($title, 'disetujui') || str_contains($title, 'dikonfirmasi') || str_contains($title, 'selesai')) return 'success';
             return 'info';
         };
         $iconOf = ['danger' => 'box', 'warn' => 'clock', 'success' => 'check', 'info' => 'bell'];
@@ -1684,6 +1684,10 @@ a.nf-pg:hover{border-color:var(--w);color:var(--w);background:var(--w-soft)}
                         @php
                             $tone = $toneOf($notification);
                             $isUnread = is_null($notification->read_at);
+                            $badgeLabel = ($notification->data['category'] ?? null) === 'matching'
+                                && ($notification->data['status_key'] ?? null) === 'confirmed'
+                                    ? 'Dikonfirmasi Admin'
+                                    : $badgeOf[$tone];
                         @endphp
                         <article class="nf-item tone-{{ $tone }} {{ $isUnread ? 'is-unread' : '' }}"
                             data-state="{{ $isUnread ? 'unread' : 'read' }}">
@@ -1692,7 +1696,7 @@ a.nf-pg:hover{border-color:var(--w);color:var(--w);background:var(--w-soft)}
                                 <div class="nf-line">
                                     <div class="nf-title">
                                         <h3>{{ \App\Support\WorkflowStatus::notificationText($notification->data['title'] ?? 'Pemberitahuan') }}</h3>
-                                        <span class="nf-badge">{{ $badgeOf[$tone] }}</span>
+                                        <span class="nf-badge">{{ $badgeLabel }}</span>
                                     </div>
                                     <time datetime="{{ $notification->created_at->toIso8601String() }}"
                                         title="{{ $notification->created_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('j M Y, H:i') }}">
@@ -1737,30 +1741,12 @@ a.nf-pg:hover{border-color:var(--w);color:var(--w);background:var(--w-soft)}
             </div>
 
             @if ($notifications->total() > 0)
-                <div class="nf-pager" id="nf-pager">
-                    <span class="nf-pager-info">Menampilkan {{ $notifications->firstItem() }}–{{ $notifications->lastItem() }} dari {{ $notifications->total() }} notifikasi</span>
-                    <nav class="nf-pager-nav" aria-label="Halaman notifikasi">
-                        @if ($notifications->onFirstPage())
-                            <span class="nf-pg is-off" aria-disabled="true">‹</span>
-                        @else
-                            <a class="nf-pg" href="{{ $notifications->previousPageUrl() }}" rel="prev" aria-label="Sebelumnya">‹</a>
-                        @endif
-
-                        @foreach ($notifications->getUrlRange(max(1, $notifications->currentPage() - 2), min($notifications->lastPage(), $notifications->currentPage() + 2)) as $page => $url)
-                            @if ($page == $notifications->currentPage())
-                                <span class="nf-pg is-on" aria-current="page">{{ $page }}</span>
-                            @else
-                                <a class="nf-pg" href="{{ $url }}">{{ $page }}</a>
-                            @endif
-                        @endforeach
-
-                        @if ($notifications->hasMorePages())
-                            <a class="nf-pg" href="{{ $notifications->nextPageUrl() }}" rel="next" aria-label="Berikutnya">›</a>
-                        @else
-                            <span class="nf-pg is-off" aria-disabled="true">›</span>
-                        @endif
-                    </nav>
-                </div>
+                @include('shared.pagination', [
+                    'paginator' => $notifications,
+                    'wrapperClass' => 'nf-pager',
+                    'navClass' => 'nf-pager-nav',
+                    'itemLabel' => 'notifikasi',
+                ])
             @endif
         </section>
     </div>

@@ -1,0 +1,292 @@
+/* FindBack Kampus — shared mobile report-card language
+   Applied only to Admin > Laporan Barang and Admin > Statistik. Desktop is untouched. */
+@media (max-width: 700px) {
+    /* Laporan Barang: align its mobile table-card with the Statistics report card. */
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr:not(:has(.fb-items-empty)) {
+        position: relative !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        align-items: start !important;
+        column-gap: 14px !important;
+        row-gap: 12px !important;
+        padding: 15px !important;
+        border: 1px solid #eee1e7 !important;
+        border-radius: 18px !important;
+        background: #fff !important;
+        box-shadow: 0 5px 18px rgba(73, 20, 43, .045) !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] {
+        grid-column: 1 / -1 !important;
+        min-width: 0 !important;
+        padding: 0 92px 12px 0 !important;
+        margin: 0 !important;
+        border-bottom: 1px solid #f0e7ec !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-v20-item-cell {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        min-width: 0 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-v20-thumb,
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-v20-thumb-placeholder {
+        flex: 0 0 68px !important;
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+        max-width: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+        object-fit: cover !important;
+        border: 1px solid #eee1e7 !important;
+        border-radius: 13px !important;
+        background: #fcf5f8 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-items-name {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 5px !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-items-name strong {
+        display: -webkit-box !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        color: #321927 !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+        -webkit-box-orient: vertical !important;
+        -webkit-line-clamp: 2 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-items-name small {
+        color: #9a8791 !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-mobile-item-type {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: fit-content !important;
+        min-height: 27px !important;
+        margin: 1px 0 0 !important;
+        padding: 5px 11px !important;
+        border: 1px solid transparent !important;
+        border-radius: 999px !important;
+        font-size: 11px !important;
+        font-weight: 750 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-mobile-item-type.is-found {
+        color: #247653 !important;
+        background: #eaf6ef !important;
+        border-color: #d5ecdf !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] .fb-mobile-item-type.is-lost {
+        color: #a52b50 !important;
+        background: #fff0f4 !important;
+        border-color: #f4d9e2 !important;
+    }
+
+    /* Status becomes a quiet top-right badge, matching Statistics. */
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] {
+        position: absolute !important;
+        top: 15px !important;
+        right: 14px !important;
+        z-index: 2 !important;
+        display: block !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] .fb-v34-label {
+        display: none !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] .fb-items-badge[class*="status-"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        max-width: 94px !important;
+        min-width: 0 !important;
+        min-height: 27px !important;
+        margin: 0 !important;
+        padding: 5px 9px !important;
+        border: 1px solid #d8eee1 !important;
+        border-radius: 999px !important;
+        background: #eaf7ef !important;
+        color: #24734e !important;
+        font-size: 10.5px !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] .fb-items-badge.status-rejected,
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] .fb-items-badge.status-revision_requested,
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] .fb-items-badge.status-needs_revision {
+        border-color: #f2d5de !important;
+        background: #fff0f3 !important;
+        color: #a52b50 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] .fb-items-badge.status-pending {
+        border-color: #f0e1bd !important;
+        background: #fff8e8 !important;
+        color: #94671c !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="jenis"] {
+        display: none !important;
+    }
+
+    /* Two balanced metadata columns and one full-width action. */
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="lokasi"],
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="waktu"] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+        min-height: 54px !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table .fb-v34-label {
+        margin: 0 !important;
+        color: #9a8791 !important;
+        font-size: 9.5px !important;
+        font-weight: 800 !important;
+        letter-spacing: .55px !important;
+        line-height: 1.35 !important;
+        text-transform: uppercase !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table .fb-v34-text,
+    .fb-items-page .fb-items-panel .fb-items-table .fb-v16-date {
+        color: #503445 !important;
+        font-size: 11.5px !important;
+        font-weight: 650 !important;
+        line-height: 1.45 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="aksi"] {
+        grid-column: 1 / -1 !important;
+        min-width: 0 !important;
+        margin-top: 0 !important;
+        padding: 12px 0 0 !important;
+        border-top: 1px solid #f0e7ec !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="aksi"] .fb-v15-actions {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        gap: 0 !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="aksi"] .fb-v15-actions > a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        padding: 10px 14px !important;
+        border: 1px solid #efcbd9 !important;
+        border-radius: 13px !important;
+        background: #fff7fa !important;
+        color: #86143f !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        text-decoration: none !important;
+    }
+
+    /* Statistics uses the same photo, spacing, card and metadata rhythm. */
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-card {
+        padding: 15px !important;
+        border: 1px solid #eee1e7 !important;
+        border-radius: 18px !important;
+        background: #fff !important;
+        box-shadow: 0 5px 18px rgba(73, 20, 43, .045) !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-photo {
+        flex: 0 0 68px !important;
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+        border: 1px solid #eee1e7 !important;
+        border-radius: 13px !important;
+        background: #fcf5f8 !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 10px 14px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details .fb-mobile-location,
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-details .fb-mobile-date {
+        min-width: 0 !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr:not(:has(.fb-items-empty)) {
+        column-gap: 10px !important;
+        padding: 13px !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="barang"] {
+        padding-right: 86px !important;
+    }
+
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="status"] {
+        top: 13px !important;
+        right: 12px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-card {
+        padding: 13px !important;
+    }
+
+    .fs-page .fb-recent-reports .fb-dashboard-mobile-photo {
+        flex-basis: 68px !important;
+        width: 68px !important;
+        height: 68px !important;
+        min-width: 68px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-items-page .fb-items-panel .fb-items-table tbody tr > td[data-fb-v34="aksi"] .fb-v15-actions > a {
+        transition: none !important;
+    }
+}

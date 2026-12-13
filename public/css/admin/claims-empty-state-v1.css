@@ -1,0 +1,199 @@
+/*
+ * FindBack Admin — Claims empty state
+ * Consistent with the maroon / soft-pink admin visual system.
+ * Page-scoped via .fb-claim-empty; responsive on desktop and mobile.
+ */
+.fb-claim-panel .fb-claim-table td:has(.fb-claim-empty) {
+    padding: 0 !important;
+    border-bottom: 0 !important;
+    background: #fff !important;
+}
+
+.fb-claim-panel .fb-claim-empty {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 238px;
+    padding: 30px 24px !important;
+    margin: 0 auto;
+    text-align: center;
+    background: #fff;
+}
+
+.fb-claim-panel .fb-claim-empty .fb-claim-empty-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 0 16px !important;
+    border-radius: 50%;
+    color: #89113f !important;
+    background: #f9eaf0;
+    font-size: initial !important;
+    line-height: 1;
+}
+
+.fb-claim-panel .fb-claim-empty-icon svg {
+    display: block;
+    width: 31px;
+    height: 31px;
+    stroke: currentColor;
+}
+
+.fb-claim-panel .fb-claim-empty strong {
+    display: block;
+    margin: 0 0 8px !important;
+    color: #391426 !important;
+    font-size: 15px !important;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.fb-claim-panel .fb-claim-empty p {
+    max-width: 520px;
+    margin: 0 !important;
+    color: #887780 !important;
+    font-size: 12.5px !important;
+    line-height: 1.7;
+}
+
+.fb-claim-panel .fb-claim-empty .fb-claim-empty-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    margin-top: 17px !important;
+    padding: 0 17px !important;
+    border: 1px solid #ead5df;
+    border-radius: 11px;
+    color: #89113f !important;
+    background: #fffafd !important;
+    font-size: 12px !important;
+    font-weight: 750;
+    line-height: 1;
+    text-decoration: none;
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.fb-claim-panel .fb-claim-empty-action svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+}
+
+.fb-claim-panel .fb-claim-empty-action:hover {
+    background: #fdf1f6 !important;
+    border-color: #d9b4c4;
+}
+
+.fb-claim-panel .fb-claim-empty-action:focus-visible {
+    outline: 3px solid #e7bfd0;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .fb-claim-panel .fb-claim-table td:has(.fb-claim-empty) {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .fb-claim-panel .fb-claim-empty {
+        min-height: 210px;
+        padding: 28px 16px !important;
+    }
+
+    .fb-claim-panel .fb-claim-empty .fb-claim-empty-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 14px !important;
+    }
+
+    .fb-claim-panel .fb-claim-empty-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .fb-claim-panel .fb-claim-empty strong {
+        font-size: 14px !important;
+    }
+
+    .fb-claim-panel .fb-claim-empty p {
+        max-width: 340px;
+        font-size: 12px !important;
+    }
+
+    .fb-claim-panel .fb-claim-empty .fb-claim-empty-action {
+        min-height: 42px;
+        margin-top: 15px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-claim-panel .fb-claim-empty-action {
+        transition: none;
+    }
+}
+
+
+/* V2 FIX: prevent legacy .fb-claim-empty span { font-size: 35px }
+   from enlarging the reset-action label. Keep the action visually balanced. */
+.fb-claim-panel .fb-claim-empty .fb-claim-empty-action {
+    box-sizing: border-box !important;
+    min-height: 42px !important;
+    height: auto !important;
+    max-width: 100%;
+    padding: 0 17px !important;
+    gap: 8px !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+}
+
+.fb-claim-panel .fb-claim-empty .fb-claim-empty-action > span {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: normal !important;
+    white-space: nowrap !important;
+}
+
+.fb-claim-panel .fb-claim-empty .fb-claim-empty-action > svg {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+    max-width: 17px !important;
+    flex: 0 0 17px !important;
+}
+
+@media (max-width: 700px) {
+    .fb-claim-panel .fb-claim-empty .fb-claim-empty-action {
+        min-height: 42px !important;
+        max-width: 100%;
+        padding: 0 15px !important;
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .fb-claim-panel .fb-claim-empty .fb-claim-empty-action {
+        white-space: normal;
+        text-align: center;
+    }
+
+    .fb-claim-panel .fb-claim-empty .fb-claim-empty-action > span {
+        white-space: normal !important;
+    }
+}

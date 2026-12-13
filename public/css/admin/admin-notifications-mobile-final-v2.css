@@ -1,0 +1,72 @@
+/*
+ * FindBack Admin — notification mobile final polish V2
+ * Scope: Pusat Notifikasi only. Desktop layout is intentionally unchanged.
+ * Mobile: status badge starts at the left edge; detail action spans the card content width.
+ */
+@media (max-width: 760px) {
+    .fb-notif-center .fb-notif-center-row {
+        min-width: 0 !important;
+    }
+
+    .fb-notif-center .fb-notif-center-meta {
+        grid-column: 2 / -1 !important;
+        grid-row: 2 !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding-top: 10px !important;
+        border-top: 1px solid #f0e7eb !important;
+    }
+
+    .fb-notif-center .fb-notif-center-badges {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        justify-self: start !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .fb-notif-center .fb-notif-center-action,
+    .fb-notif-center .fb-notif-center-action form {
+        display: flex !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .fb-notif-center .fb-notif-center-action .fb-admin-detail-action {
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        padding: 10px 14px !important;
+        white-space: nowrap !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-notif-center .fb-notif-center-meta {
+        gap: 8px !important;
+        padding-top: 9px !important;
+    }
+
+    .fb-notif-center .fb-notif-center-action .fb-admin-detail-action {
+        min-height: 42px !important;
+        font-size: 11px !important;
+    }
+}

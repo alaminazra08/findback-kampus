@@ -1,54 +1,74 @@
 (() => {
     let scope;
-    let known;
-    let toast;
+    let known = new Map();
+    let lastRefreshAt = 0;
 
     function dismiss() {
-        toast?.remove();
-        toast = null;
+        window.FindBackAdminToast?.dismissAll();
     }
 
     function announce(rows, wrapper) {
-        dismiss();
         if (!rows.length) return;
+
         const first = rows[0];
-        const notice = document.createElement('div');
-        notice.className = 'fb-notif-toast';
-        const action = document.createElement('button');
-        action.type = 'button';
         const single = rows.length === 1;
-        const noun = { reports: 'laporan', claims: 'klaim', users: 'akun baru' }[first.dataset.category];
-        const message = rows.every(row => row.dataset.category === first.dataset.category)
-            ? `${rows.length}${rows.length === 8 ? '+' : ''} ${noun} baru`
-            : `${rows.length}${rows.length === 8 ? '+' : ''} notifikasi baru`;
-        const icon = wrapper.querySelector('#fb-notif-trigger svg')?.cloneNode(true);
-        if (icon) action.append(icon);
-        action.append(document.createTextNode(message));
-        action.setAttribute('aria-label', message + (single ? ', buka detail' : ', buka daftar notifikasi'));
-        const close = document.createElement('button');
-        close.type = 'button';
-        close.textContent = '×';
-        close.setAttribute('aria-label', 'Tutup pemberitahuan');
-        action.addEventListener('click', event => {
-            event.stopPropagation();
+        const summarize = (row) => {
+            const copy = row.querySelector('.fb-notice-preview-copy, .fb-notif-content');
+            return {
+                title: copy?.querySelector('strong')?.textContent?.trim() || 'Pembaruan FindBack',
+                message: copy?.querySelector('.fb-notice-preview-message, p, span')?.textContent?.trim()
+                    || 'Ada aktivitas baru yang perlu diperiksa.',
+                category: row.dataset.category || 'activity',
+                id: row.dataset.notificationId,
+            };
+        };
+
+        const firstSummary = summarize(first);
+        const activity = ({
+            reports: 'report',
+            matching: 'matching',
+            claims: 'claim',
+            users: 'user',
+            registrations: 'user',
+        })[firstSummary.category] || 'activity';
+
+        const title = single
+            ? firstSummary.title
+            : `${rows.length} aktivitas baru`;
+
+        const message = single
+            ? firstSummary.message
+            : rows.slice(0, 2).map(row => summarize(row).title).filter(Boolean).join(' · ')
+                + (rows.length > 2 ? `, dan ${rows.length - 2} lainnya.` : '.');
+
+        const onAction = () => {
             const row = [...wrapper.querySelectorAll('[data-notification-id]')]
                 .find(item => item.dataset.notificationId === first.dataset.notificationId);
             const form = row?.querySelector('form');
-            dismiss();
             if (single && form?.isConnected) form.requestSubmit();
             else wrapper.querySelector('#fb-notif-trigger')?.click();
-        });
-        close.addEventListener('click', dismiss);
-        notice.append(action, close);
-        const header = wrapper.closest('.fb-topbar');
-        notice.style.setProperty('--fb-notif-top', Math.max(8, header?.getBoundingClientRect().bottom ?? 0) + 8 + 'px');
-        document.body.append(notice);
-        toast = notice;
-        setTimeout(() => { if (toast === notice) dismiss(); }, 5000);
+        };
+
+        if (window.FindBackAdminToast?.show) {
+            window.FindBackAdminToast.show({
+                title,
+                message,
+                activity,
+                tone: 'info',
+                actionLabel: single ? 'Lihat detail' : 'Lihat notifikasi',
+                onAction,
+            });
+            return;
+        }
+
+        // All admin activity toasts use the shared component. The standard
+        // component is loaded before this file by the admin layout.
+        return;
     }
 
     function bind() {
         scope?.abort();
+        lastRefreshAt = 0;
         dismiss();
         scope = new AbortController();
         const { signal } = scope;
@@ -74,7 +94,15 @@
         }
         updateClaimBadges(wrapper);
         const rows = root => [...root.querySelectorAll('[data-notification-id]')];
-        if (!known) known = new Set(rows(wrapper).map(row => row.dataset.notificationId));
+        function notificationSignature(row) {
+            const copy = row.querySelector('.fb-notice-preview-copy, .fb-notif-content');
+            const title = copy?.querySelector('strong')?.textContent?.trim() ?? '';
+            const message = copy?.querySelector('.fb-notice-preview-message, p, span')?.textContent?.trim() ?? '';
+            return [row.classList.contains('is-unread') ? 'unread' : 'read', title, message].join('|');
+        }
+        if (!known.size) {
+            known = new Map(rows(wrapper).map(row => [row.dataset.notificationId, notificationSignature(row)]));
+        }
         const setOpen = open => {
             if (open) {
                 const header = wrapper.closest('.fb-topbar');
@@ -86,7 +114,7 @@
         };
         button.addEventListener('click', () => setOpen(panel.hidden), { signal });
         document.addEventListener('click', event => {
-            if (!wrapper.contains(event.target) && !toast?.contains(event.target)) setOpen(false);
+            if (!wrapper.contains(event.target) && !event.target.closest?.('.fb-activity-toast')) setOpen(false);
         }, { signal });
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && !panel.hidden) {
@@ -205,14 +233,26 @@
                 if (signal.aborted || !wrapper.isConnected || opening || version !== readVersion) return;
                 const next = doc.getElementById('fb-notif');
                 if (!next) return;
+                lastRefreshAt = Date.now();
                 updateClaimBadges(next);
                 const nextRows = rows(next);
-                const unreadArrivals = nextRows.filter(row => !known.has(row.dataset.notificationId) &&
-                    row.classList.contains('is-unread'));
-                const arrivals = unreadArrivals.filter(row => ['reports', 'claims', 'users'].includes(row.dataset.category));
-                if (unreadArrivals.length) button.dispatchEvent(new Event('fb:notification-arrived', { bubbles: true }));
-                // Keep a bounded list of recent IDs per document.
-                known = new Set(nextRows.map(row => row.dataset.notificationId));
+                const unreadArrivals = nextRows.filter(row => {
+                    if (!row.classList.contains('is-unread')) return false;
+                    const id = row.dataset.notificationId;
+                    return !known.has(id) || known.get(id) !== notificationSignature(row);
+                });
+                const arrivals = unreadArrivals.filter(row =>
+                    ['reports', 'claims', 'users', 'matching'].includes(row.dataset.category)
+                );
+                if (unreadArrivals.length) {
+                    button.dispatchEvent(new CustomEvent('fb:notification-arrived', {
+                        bubbles: true,
+                        detail: { count: unreadArrivals.length },
+                    }));
+                }
+                // Track the latest content as well as IDs. Report notifications may
+                // update an existing row when a report changes status.
+                known = new Map(nextRows.map(row => [row.dataset.notificationId, notificationSignature(row)]));
                 const nextButton = next.querySelector('#fb-notif-trigger');
                 if (button.getAttribute('aria-label') !== nextButton.getAttribute('aria-label')) {
                     button.setAttribute('aria-label', nextButton.getAttribute('aria-label'));
@@ -222,7 +262,7 @@
                 }
                 const nextPanel = next.querySelector('#fb-notif-panel');
                 const signature = root => rows(root).map(row => {
-                    const message = row.querySelector('.fb-notif-content p')?.textContent?.trim() ?? '';
+                    const message = row.querySelector('.fb-notice-preview-message, .fb-notif-content p')?.textContent?.trim() ?? '';
                     const title = row.querySelector('.fb-notif-content strong')?.textContent?.trim() ?? '';
                     return row.dataset.notificationId + ':' + row.classList.contains('is-unread') + ':' + title + ':' + message;
                 }).join(',');
@@ -244,11 +284,25 @@
             }
         }
         document.addEventListener('fb:claim-chat-read', refresh, { signal });
-        const timer = setInterval(refresh, 5000);
+        document.addEventListener('fb:admin-notification-refresh', refresh, { signal });
+        // A short interval keeps the shared bell responsive on every admin page.
+        // The central heartbeat also triggers an immediate refresh when data changes.
+        const timer = setInterval(() => {
+            if (!document.hidden && Date.now() - lastRefreshAt >= 5000) refresh();
+        }, 5000);
         signal.addEventListener('abort', () => clearInterval(timer), { once: true });
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); }, { signal });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && Date.now() - lastRefreshAt >= 5000) refresh();
+        }, { signal });
+        refresh();
     }
 
+    // Abort polling and in-flight requests as soon as SPA navigation starts.
+    document.addEventListener('fb:admin-navigation-start', () => {
+        scope?.abort();
+        scope = undefined;
+        dismiss();
+    });
     document.addEventListener('DOMContentLoaded', bind, { once: true });
     document.addEventListener('fb:admin-page', bind);
 })();

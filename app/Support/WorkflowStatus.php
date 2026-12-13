@@ -31,6 +31,7 @@ final class WorkflowStatus
             'pending' => 'Perlu Pemeriksaan',
             'confirmed' => 'Dikonfirmasi Cocok',
             'rejected' => 'Tidak Cocok',
+            'below_threshold' => 'Diarsipkan · di bawah ambang',
         ];
     }
 

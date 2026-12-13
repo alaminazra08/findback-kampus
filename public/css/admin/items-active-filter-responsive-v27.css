@@ -1,0 +1,140 @@
+/*
+ * FindBack V27 — Active filter summary responsive repair.
+ * Fixes oversized "Hapus Semua" SVG and restores compact chip layout.
+ * Scoped to the admin items page; filter drawer behavior is untouched.
+ */
+.fb-items-page .fb-items-active-filters {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 10px 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 10px 0 14px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.fb-items-page .fb-items-active-filter-list {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.fb-items-page .fb-items-active-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 28px !important;
+    max-width: 100% !important;
+    padding: 5px 10px !important;
+    border: 1px solid #f0d4df !important;
+    border-radius: 999px !important;
+    background: #fff3f7 !important;
+    color: #86143f !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+
+.fb-items-page .fb-items-active-filters > .fb-items-clear-all {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 30px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    border: 1px solid #ead5df !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: #86143f !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+.fb-items-page .fb-items-active-filters > .fb-items-clear-all > svg {
+    display: block !important;
+    flex: 0 0 15px !important;
+    width: 15px !important;
+    min-width: 15px !important;
+    max-width: 15px !important;
+    height: 15px !important;
+    min-height: 15px !important;
+    max-height: 15px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.fb-items-page .fb-items-active-filters > .fb-items-clear-all:hover {
+    border-color: #d9b5c5 !important;
+    background: #fff6f9 !important;
+    text-decoration: none !important;
+}
+
+.fb-items-page .fb-items-active-filters > .fb-items-clear-all:focus-visible {
+    outline: 2px solid #c77a9b !important;
+    outline-offset: 2px !important;
+}
+
+@media (max-width: 700px) {
+    .fb-items-page .fb-items-active-filters {
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin: 9px 0 13px !important;
+    }
+
+    .fb-items-page .fb-items-active-filter-list {
+        gap: 6px !important;
+    }
+
+    .fb-items-page .fb-items-active-chip {
+        min-height: 26px !important;
+        padding: 4px 9px !important;
+        font-size: 10px !important;
+    }
+
+    .fb-items-page .fb-items-active-filters > .fb-items-clear-all {
+        min-height: 28px !important;
+        padding: 5px 9px !important;
+        font-size: 10px !important;
+    }
+
+    .fb-items-page .fb-items-active-filters > .fb-items-clear-all > svg {
+        flex-basis: 14px !important;
+        width: 14px !important;
+        min-width: 14px !important;
+        max-width: 14px !important;
+        height: 14px !important;
+        min-height: 14px !important;
+        max-height: 14px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .fb-items-page .fb-items-active-filters {
+        align-items: flex-start !important;
+    }
+
+    .fb-items-page .fb-items-active-filters > .fb-items-clear-all {
+        margin-left: auto !important;
+    }
+}

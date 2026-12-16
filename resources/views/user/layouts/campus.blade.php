@@ -237,7 +237,7 @@ href="{{ route('dashboard') }}"
 
                 <span>
                     {{ $siteName }}
-                    <small>{{ $institutionName }}</small>
+                    <small>{{ $institutionName }}@if (\App\Support\AdminSettings::tagline($fbBrand) !== '') · {{ \App\Support\AdminSettings::tagline($fbBrand) }}@endif</small>
                 </span>
             </a>
 

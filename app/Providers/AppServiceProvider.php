@@ -19,6 +19,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Customize presentation only; Laravel still issues and validates auth tokens.
+        \Illuminate\Auth\Notifications\VerifyEmail::toMailUsing(
+            [\App\Support\AuthEmail::class, 'verification'],
+        );
+        \Illuminate\Auth\Notifications\ResetPassword::toMailUsing(
+            [\App\Support\AuthEmail::class, 'passwordReset'],
+        );
+
         // Use one responsive pagination component across Admin and User pages.
         \Illuminate\Pagination\Paginator::defaultView('shared.pagination');
         \Illuminate\Pagination\Paginator::defaultSimpleView('shared.pagination');
@@ -29,6 +37,8 @@ class AppServiceProvider extends ServiceProvider
             'welcome',
             'auth.login',
             'auth.register',
+            'auth.verify-email',
+            'user.reports.gallery',
             'auth.forgot-password',
             'auth.reset-password',
             'user.dashboard',

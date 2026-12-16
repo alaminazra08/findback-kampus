@@ -20,7 +20,7 @@
         .filter(([key]) => !['_token', '_method'].includes(key))
         .map(([key, value]) => [
           key,
-          value instanceof File ? [value.name, value.size, value.lastModified] : value
+          value instanceof File ? (value.name ? [value.name, value.size, value.lastModified] : '') : value
         ])
     );
 
@@ -110,6 +110,22 @@
         }
 
         // Tetap di halaman yang sama: scroll, accordion, dan nilai input tidak di-reset.
+        // Banner upload/reset is a one-shot action; preserve any newer selection.
+        const bannerInput = form.elements.namedItem('social_banner_upload');
+        const bannerReset = form.elements.namedItem('social_banner_reset');
+        const submittedBanner = payload.get('social_banner_upload');
+        if (bannerInput instanceof HTMLInputElement && submittedBanner instanceof File) {
+          const current = bannerInput.files?.[0];
+          if (!current || (current.name === submittedBanner.name && current.size === submittedBanner.size
+              && current.lastModified === submittedBanner.lastModified)) {
+            bannerInput.value = '';
+          }
+          payload.set('social_banner_upload', '');
+        }
+        if (bannerReset instanceof HTMLInputElement && payload.has('social_banner_reset')) {
+          if (bannerReset.checked) bannerReset.checked = false;
+          payload.delete('social_banner_reset');
+        }
         savedSnapshot = snapshot(payload);
         if (thresholdInput) savedThreshold = thresholdInput.value;
         updateState();

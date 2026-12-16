@@ -4,7 +4,7 @@
 @php($label = $kind === 'found' ? 'Ditemukan' : 'Hilang')
 <section class="fb-catalog fb-report-kind-{{ $kind }}" data-catalog>
     <header class="fbc-banner">
-        <div><small>LOST &amp; FOUND KAMPUS</small><h1>Barang {{ $label }} di Kampus</h1>
+        <div>@if (\App\Support\AdminSettings::tagline($fbBrand) !== '')<small>{{ \App\Support\AdminSettings::tagline($fbBrand) }}</small>@endif<h1>Barang {{ $label }} di Kampus</h1>
         <p>{{ $kind === 'found' ? 'Temukan kembali barangmu atau laporkan barang yang kamu temukan.' : 'Periksa daftar barang hilang sebelum membuat laporan baru.' }}</p>
         <a class="fbc-primary" href="{{ route('user.reports.' . $kind . '.form') }}">+ Laporkan Barang {{ $label }}</a></div>
         <svg class="fbc-art" viewBox="0 0 150 140" aria-hidden="true"><circle cx="75" cy="70" r="67" fill="var(--fbc-soft)"/><circle cx="75" cy="70" r="48" fill="var(--fbc-line)"/><g fill="var(--fbc-bg)" stroke="var(--fbc-main)" stroke-width="3"><rect x="25" y="35" width="78" height="75" rx="9"/><path d="M25 57H103M54 35V57H75V35"/><circle cx="104" cy="94" r="23"/><path d="m121 111 19 19" stroke-width="7" stroke-linecap="round"/>@if($kind === 'found')<path d="m94 94 7 7 13-15" fill="none"/>@else<path d="M98 87a7 7 0 1 1 9 7q-3 2-3 6m0 5v1" fill="none" stroke-linecap="round"/>@endif</g></svg>

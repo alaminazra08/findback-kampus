@@ -72,7 +72,7 @@
             {{ $fpSiteName }}
 
             <span class="fp-brand-sub">
-                {{ $fpInstitutionName }}
+                {{ $fpInstitutionName }}@if (\App\Support\AdminSettings::tagline($fbBrand) !== '') · {{ \App\Support\AdminSettings::tagline($fbBrand) }}@endif
             </span>
         </span>
 

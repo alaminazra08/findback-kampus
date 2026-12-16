@@ -62,8 +62,10 @@
                         loading="eager" decoding="async">
                 </span>
                 <span class="fb-login-visual__identity">
-                    <strong>FindBack <span>Kampus</span></strong>
-                    <small>LOST &amp; FOUND <span aria-hidden="true">•</span> FST UIN IB</small>
+                    <strong class="fb-wrap-anywhere">@if ($fbBrand['site_name'] === 'FindBack Kampus')FindBack <span>Kampus</span>@else{{ $fbBrand['site_name'] }}@endif</strong>
+                    @if (\App\Support\AdminSettings::tagline($fbBrand) !== '')
+                        <small>{{ \App\Support\AdminSettings::tagline($fbBrand) }}</small>
+                    @endif
                 </span>
             </div>
             <div class="fb-login-visual__message">
@@ -89,7 +91,7 @@
                 <div class="fb-login-mobile-brand" aria-label="FindBack Kampus">
                     <img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="" width="30" height="30"
                         loading="lazy" decoding="async">
-                    <span>FINDBACK KAMPUS</span>
+                    <span>{{ $fbBrand['site_name'] }}</span>
                 </div>
                 <header class="fb-auth-heading">
                     <span class="fb-auth-heading__eyebrow">SELAMAT DATANG KEMBALI</span>

@@ -5,11 +5,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#7A0F2B">
-    <meta name="description"
-        content="{{ trim((string) ($fbBrand['site_description'] ?? '')) ?: 'Sistem informasi barang hilang dan ditemukan di kampus' }}">
+    @php
+        $fbShareSiteName = trim((string) ($fbBrand['site_name'] ?? '')) ?: 'FindBack Kampus';
+        $fbShareDescription = trim((string) ($fbBrand['site_description'] ?? ''))
+            ?: 'Laporkan, cari, dan temukan kembali barang hilang di lingkungan kampus.';
+        $fbShareUrl = rtrim((string) (config('app.url') ?: url('/')), '/') . '/';
+        $fbTagline = \App\Support\AdminSettings::tagline($fbBrand);
+        $fbShareTitle = $fbShareSiteName . ($fbTagline !== '' ? ' | ' . $fbTagline : '');
+        $fbCustomBanner = \App\Support\AdminSettings::socialBannerUrl($fbBrand);
 
-    <title>FindBack Kampus</title>
+        // Landscape artwork uses the default identity. If the identity changes,
+        // prefer the configured logo instead of showing stale branding.
+        $fbShareDefaultArtwork = empty($fbBrand['brand_logo'])
+            && \App\Support\AdminSettings::brandColor($fbBrand) === '';
+        $fbShareLandscape = $fbCustomBanner !== null || $fbShareDefaultArtwork;
+        $fbShareImage = $fbCustomBanner ?? ($fbShareDefaultArtwork
+            ? $fbShareUrl . ($fbShareSiteName === 'FindBack Kampus'
+                ? 'images/findback-social-preview.jpg?v=2' : 'images/findback-social-preview-neutral.jpg')
+            : url(\App\Support\AdminSettings::logoUrl($fbBrand)));
+        $fbShareImageAlt = $fbShareLandscape ? 'Banner ' . $fbShareSiteName : 'Logo ' . $fbShareSiteName;
+        $fbShareImageMime = $fbCustomBanner && str_ends_with(strtolower($fbCustomBanner), '.png')
+            ? 'image/png' : 'image/jpeg';
+    @endphp
+
+    <meta name="theme-color" content="#7A0F2B">
+    <meta name="description" content="{{ $fbShareDescription }}">
+
+    <title>{{ $fbShareTitle }}</title>
+
+    {{-- One canonical set of public social preview metadata. --}}
+    <link rel="canonical" href="{{ $fbShareUrl }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $fbShareSiteName }}">
+    <meta property="og:title" content="{{ $fbShareTitle }}">
+    <meta property="og:description" content="{{ $fbShareDescription }}">
+    <meta property="og:url" content="{{ $fbShareUrl }}">
+    <meta property="og:image" content="{{ $fbShareImage }}">
+    @if (str_starts_with($fbShareImage, 'https://'))
+        <meta property="og:image:secure_url" content="{{ $fbShareImage }}">
+    @endif
+    @if ($fbShareLandscape)
+        <meta property="og:image:type" content="{{ $fbShareImageMime }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+    @endif
+    <meta property="og:image:alt" content="{{ $fbShareImageAlt }}">
+    <meta name="twitter:card" content="{{ $fbShareLandscape ? 'summary_large_image' : 'summary' }}">
+    <meta name="twitter:title" content="{{ $fbShareTitle }}">
+    <meta name="twitter:description" content="{{ $fbShareDescription }}">
+    <meta name="twitter:image" content="{{ $fbShareImage }}">
+    <meta name="twitter:image:alt" content="{{ $fbShareImageAlt }}">
 
     <link rel="icon" href="{{ \App\Support\AdminSettings::logoUrl($fbBrand, 'favicon.png') }}">
 
@@ -41,12 +87,16 @@
             </p>
 
             <h1>
-                FindBack <span>Kampus</span>
+                @if ($fbShareSiteName === 'FindBack Kampus')
+                    FindBack <span>Kampus</span>
+                @else
+                    {{ $fbShareSiteName }}
+                @endif
             </h1>
 
-            <p class="splash-tagline">
-                Lost &amp; Found Kampus
-            </p>
+            @if ($fbTagline !== '')
+                <p class="splash-tagline fb-wrap-anywhere">{{ $fbTagline }}</p>
+            @endif
 
             <div class="splash-loader" role="progressbar" aria-label="Memuat halaman">
                 <span></span>
@@ -72,7 +122,9 @@
 
                 <span class="brand-text">
                     <span class="brand-name">{{ $fbBrand['site_name'] }}</span>
-                    <span class="brand-caption">Lost &amp; Found Kampus</span>
+                    @if ($fbTagline !== '')
+                        <span class="brand-caption fb-wrap-anywhere">{{ $fbTagline }}</span>
+                    @endif
                 </span>
             </a>
 
@@ -639,7 +691,7 @@
                         <a href="{{ url('/') }}" class="footer-brand">
                             <img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="Logo FindBack Kampus"
                                 class="footer-logo" width="42" height="42">
-                            FindBack Kampus
+                            {{ $fbShareSiteName }}
                         </a>
 
                         <p class="footer-description fb-wrap-anywhere">
@@ -678,8 +730,8 @@
                                 <span>Instagram FST</span>
                             </a>
 
-                            <a href="mailto:lab-publikasi.saintek@uinib.ac.id"
-                                aria-label="Kirim email ke Lab Publikasi Saintek">
+                            <a href="{{ \App\Support\AdminSettings::contactMailto($fbBrand) }}"
+                                aria-label="Kirim email ke kontak FST">
                                 <img src="{{ asset('images/email.png') }}" alt="Email" class="social-logo">
                                 <span>Email FST</span>
                             </a>

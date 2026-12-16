@@ -9,6 +9,8 @@ final class AdminSettings
 {
     public const DEFAULTS = [
         'site_name' => 'FindBack Kampus',
+        'site_tagline' => '',
+        'social_banner' => '',
         'site_description' => 'Sistem informasi barang hilang dan ditemukan di kampus',
         'institution_name' => 'Fakultas Sains dan Teknologi',
         'contact_email' => '',
@@ -51,6 +53,39 @@ final class AdminSettings
         $color = (string) ($settings['brand_color'] ?? '');
 
         return preg_match('/^#[0-9a-f]{6}$/iD', $color) ? $color : '';
+    }
+
+    public const DEFAULT_CONTACT_EMAIL = 'lab-publikasi.saintek@uinib.ac.id';
+
+    public static function tagline(array $settings): string
+    {
+        return trim((string) ($settings['site_tagline'] ?? ''));
+    }
+
+    public static function contactEmail(array $settings): string
+    {
+        $email = trim((string) ($settings['contact_email'] ?? ''));
+
+        return filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : self::DEFAULT_CONTACT_EMAIL;
+    }
+
+    public static function contactMailto(array $settings): string
+    {
+        return 'mailto:' . str_replace('%40', '@', rawurlencode(self::contactEmail($settings)));
+    }
+
+    public static function isSocialBannerPath(string $path): bool
+    {
+        return (bool) preg_match('~\Abranding/social/[A-Za-z0-9]+\.(png|jpg|jpeg)\z~i', $path);
+    }
+
+    public static function socialBannerUrl(array $settings): ?string
+    {
+        $path = (string) ($settings['social_banner'] ?? '');
+
+        return self::isSocialBannerPath($path)
+            ? url(\Illuminate\Support\Facades\Storage::disk('public')->url($path))
+            : null;
     }
 
     public static function minimumScore(): int

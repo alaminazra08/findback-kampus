@@ -413,7 +413,7 @@
     @endunless
     <script src="{{ asset('js/admin/notification-stats-live.js') }}?v=13-latest-page-wins" defer></script>
     <script src="{{ asset('js/admin/settings-score.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/admin/settings-smart-save.js') }}?v=20-auto-matching-sync" defer></script>
+    <script src="{{ asset('js/admin/settings-smart-save.js') }}?v=21-identity-banner" defer></script>
     <script src="{{ asset('js/revision-deadline-live.js') }}?v=1" defer></script>
     <script src="{{ asset('js/admin/claim-handover-camera.js') }}?v=1" defer></script>
     <script defer src="{{ asset('js/admin/statistics-cards-consistency.js') }}?v=1"></script>

@@ -7,6 +7,9 @@
         <strong>FindBack</strong>
         <small>
             {{ $adminSettings['institution_name'] }}
+            @if (\App\Support\AdminSettings::tagline($fbBrand) !== '')
+                · {{ \App\Support\AdminSettings::tagline($fbBrand) }}
+            @endif
             <span>· Admin</span>
         </small>
     </span>

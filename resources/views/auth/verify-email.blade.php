@@ -447,11 +447,13 @@
 <body>
 <main class="verify-page">
     <div class="verify-wrap">
-        <header class="brand" aria-label="FindBack Kampus">
-            <img src="{{ asset('images/logo-findback.png') }}" alt="Logo FindBack Kampus">
+        <header class="brand" aria-label="{{ $fbBrand['site_name'] }}">
+            <img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="Logo {{ $fbBrand['site_name'] }}">
             <span class="brand-copy">
-                <strong>FindBack Kampus</strong>
-                <span>LOST &amp; FOUND · FST UIN IB</span>
+                <strong>{{ $fbBrand['site_name'] }}</strong>
+                @if (\App\Support\AdminSettings::tagline($fbBrand) !== '')
+                    <span>{{ \App\Support\AdminSettings::tagline($fbBrand) }}</span>
+                @endif
             </span>
         </header>
 

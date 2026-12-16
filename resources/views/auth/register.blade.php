@@ -57,8 +57,7 @@
                 <span class="fb-register-desktop-logo"><img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt=""
                         width="62" height="62"></span>
 
-                <span class="fb-register-desktop-identity"><strong>FindBack <em>Kampus</em></strong><small>LOST &amp;
-                        FOUND · FST UIN IB</small></span>
+                <span class="fb-register-desktop-identity"><strong class="fb-wrap-anywhere">@if ($fbBrand['site_name'] === 'FindBack Kampus')FindBack <em>Kampus</em>@else{{ $fbBrand['site_name'] }}@endif</strong>@if (\App\Support\AdminSettings::tagline($fbBrand) !== '')<small>{{ \App\Support\AdminSettings::tagline($fbBrand) }}</small>@endif</span>
 
             </div>
 
@@ -87,7 +86,7 @@
 
                 <img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="" width="36" height="36">
 
-                <span><strong>{{ $fbBrand['site_name'] }}</strong><small>LOST &amp; FOUND · FST UIN IB</small></span>
+                <span><strong>{{ $fbBrand['site_name'] }}</strong>@if (\App\Support\AdminSettings::tagline($fbBrand) !== '')<small>{{ \App\Support\AdminSettings::tagline($fbBrand) }}</small>@endif</span>
 
             </div>
 
@@ -134,7 +133,7 @@
 
                 {{-- Identitas alternatif lama disembunyikan karena mobile sudah memiliki brand pada hero --}}
 
-                <div class="fb-login-mobile-brand" aria-label="FindBack Kampus"><img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="" width="30" height="30"><span>FINDBACK KAMPUS</span></div>
+                <div class="fb-login-mobile-brand" aria-label="FindBack Kampus"><img src="{{ \App\Support\AdminSettings::logoUrl($fbBrand) }}" alt="" width="30" height="30"><span>{{ $fbBrand['site_name'] }}</span></div>
 
                 <header class="fb-auth-heading">
 

@@ -40,41 +40,60 @@ class SettingsController extends Controller
 
         $data = $request->validate([
             'site_name' => ['required', 'string', 'max:100'],
+            'site_tagline' => ['nullable', 'string', 'max:60'],
             'home_heading' => ['nullable', 'string', 'max:120'],
             'site_description' => ['present', 'nullable', 'string', 'max:500'],
             'institution_name' => ['required', 'string', 'max:150'],
             'contact_email' => ['nullable', 'email', 'max:255'],
             'brand_logo_upload' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:max_width=1600,max_height=1600'],
             'brand_logo_reset' => ['nullable', 'boolean'],
+            'social_banner_upload' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048', 'dimensions:width=1200,height=630'],
+            'social_banner_reset' => ['nullable', 'boolean'],
             'matching_min_score' => ['required', 'integer', 'between:0,100'],
             'revision_deadline_days' => ['required', 'integer', 'between:1,365'],
         ]);
 
         $upload = $request->file('brand_logo_upload');
+        $bannerUpload = $request->file('social_banner_upload');
         $newLogo = null;
-        if ($upload) {
-            $newLogo = $upload->store('branding', 'public');
-            if (!$newLogo) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
-                    'brand_logo_upload' => 'Logo gagal disimpan. Coba lagi.',
-                ]);
-            }
-            $data['brand_logo'] = $newLogo;
-        } elseif ($request->boolean('brand_logo_reset')) {
-            $data['brand_logo'] = '';
-        }
-
-        unset($data['brand_logo_upload'], $data['brand_logo_reset']);
-
+        $newBanner = null;
+        $oldBanner = null;
         $oldLogo = null;
         $updatedActiveReports = 0;
         $matchingSyncResult = null;
         try {
+            if ($upload) {
+                $newLogo = $upload->store('branding', 'public');
+                if (!$newLogo) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'brand_logo_upload' => 'Logo gagal disimpan. Coba lagi.',
+                    ]);
+                }
+                $data['brand_logo'] = $newLogo;
+            } elseif ($request->boolean('brand_logo_reset')) {
+                $data['brand_logo'] = '';
+            }
+
+            if ($bannerUpload) {
+                $newBanner = $bannerUpload->store('branding/social', 'public');
+                if (!$newBanner) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'social_banner_upload' => 'Banner gagal disimpan. Coba lagi.',
+                    ]);
+                }
+                $data['social_banner'] = $newBanner;
+            } elseif ($request->boolean('social_banner_reset')) {
+                $data['social_banner'] = '';
+            }
+
+            unset($data['brand_logo_upload'], $data['brand_logo_reset'],
+                $data['social_banner_upload'], $data['social_banner_reset']);
             // Perubahan dibandingkan nilai efektif (termasuk default), bukan sekadar
             // keberadaan baris database. Tidak mencatat nilai sensitif pada log.
             $transactionResult = DB::transaction(function () use (
                 $data,
                 &$oldLogo,
+                &$oldBanner,
                 &$updatedActiveReports,
                 &$matchingSyncResult,
                 $matchingSynchronizer,
@@ -86,6 +105,7 @@ class SettingsController extends Controller
                     ->all();
                 $previous = array_replace(AdminSettings::DEFAULTS, $stored);
                 $oldLogo = $previous['brand_logo'];
+                $oldBanner = $previous['social_banner'];
                 $changed = [];
 
                 foreach ($data as $key => $submittedValue) {
@@ -163,12 +183,20 @@ class SettingsController extends Controller
             if ($newLogo) {
                 Storage::disk('public')->delete($newLogo);
             }
+            if ($newBanner) {
+                Storage::disk('public')->delete($newBanner);
+            }
             throw $error;
         }
 
         if (in_array('brand_logo', $changedKeys, true)
             && preg_match('~\Abranding/[A-Za-z0-9]+\.(png|jpg|jpeg|webp)\z~i', (string) $oldLogo)) {
             Storage::disk('public')->delete($oldLogo);
+        }
+
+        if (in_array('social_banner', $changedKeys, true)
+            && AdminSettings::isSocialBannerPath((string) $oldBanner)) {
+            Storage::disk('public')->delete($oldBanner);
         }
 
         // Log sesudah commit database supaya perubahan yang gagal tidak tercatat sukses.

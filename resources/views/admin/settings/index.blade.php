@@ -187,6 +187,14 @@
                         </label>
 
                         <label class="fb-settings-field">
+                            <span>Tagline aplikasi (opsional)</span>
+                            <input type="text" name="site_tagline" maxlength="60"
+                                   value="{{ old('site_tagline', $settings['site_tagline']) }}"
+                                   placeholder="Masukkan tagline aplikasi">
+                            <small class="fb-settings-help">Kosongkan untuk menyembunyikan tagline pada website, preview tautan, dan email akun.</small>
+                        </label>
+
+                        <label class="fb-settings-field">
                             <span>Judul Beranda</span>
                             <input type="text" name="home_heading" maxlength="120"
                                    value="{{ old('home_heading', $settings['home_heading']) }}"
@@ -212,6 +220,7 @@
            maxlength="255"
            value="{{ old('contact_email', $settings['contact_email'] ?? '') }}"
            placeholder="email@institusi.ac.id">
+    <small class="fb-settings-help">Tujuan ikon Email FST dan alamat bantuan email akun. Kosongkan untuk memakai email resmi FST.</small>
 </label>
 <div class="fb-settings-field fb-settings-logo-field">
                             <label for="brand-logo-upload" class="fb-settings-logo-label">Logo situs</label>
@@ -220,6 +229,14 @@
                             <small>PNG, JPG, atau WebP. Maksimal 2 MB dan 1600 × 1600 piksel.</small>
                             <label class="fb-brand-reset"><input type="checkbox" name="brand_logo_reset" value="1" @checked(old('brand_logo_reset'))> Gunakan logo bawaan</label>
                         </div>
+                    </div>
+
+                    <div class="fb-settings-field full fb-settings-logo-field">
+                        <label for="social-banner-upload" class="fb-settings-logo-label">Banner media sosial (opsional)</label>
+                        <input id="social-banner-upload" type="file" name="social_banner_upload"
+                               accept="image/jpeg,image/png">
+                        <small class="fb-settings-help">JPG atau PNG, tepat 1200 × 630 piksel, maksimal 2 MB. Gambar digunakan saat tautan beranda dibagikan; judul dan tagline preview tetap mengikuti pengaturan.</small>
+                        <label class="fb-brand-reset"><input type="checkbox" name="social_banner_reset" value="1" @checked(old('social_banner_reset'))> Gunakan preview bawaan</label>
                     </div>
 
                     <label class="fb-settings-field full">
